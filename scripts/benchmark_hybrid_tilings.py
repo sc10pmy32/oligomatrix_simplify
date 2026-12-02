@@ -1,17 +1,19 @@
 """Generate alternating DNA oligo tilings and compare matrix APIs with ViennaRNA.
 
 Example:
-    python3 scripts/benchmark_hybrid_tilings.py --fasta target.fasta
+    python3 scripts/generate_duplex_vienna_cases.py
+    python3 scripts/benchmark_hybrid_tilings.py
 
-The script requires the oligomatrix Python extension, NumPy, and ViennaRNA 2.8.0.
+The benchmark reads its saved fixture and requires the oligomatrix Python
+extension, NumPy, and ViennaRNA 2.8.0.
 """
 
 import argparse
+import csv
 from dataclasses import dataclass
 from html import escape
 import json
 from pathlib import Path
-import random
 import time
 
 import RNA
@@ -23,10 +25,8 @@ from oligomatrix import energy_matrix, hybrid_matrix
 
 MIN_OLIGO_LENGTH = 40
 MAX_OLIGO_LENGTH = 60
-MIN_OVERLAP = 20
-MAX_OVERLAP = 25
-MAX_SAME_STRAND_GAP = 10
 ERROR_THRESHOLD_KCAL_MOL = 0.2
+DEFAULT_TILINGS = Path("scripts/data/duplex_vienna_cases.csv")
 
 
 @dataclass(frozen=True)
@@ -43,131 +43,6 @@ def reverse_complement(sequence):
     return sequence.translate(str.maketrans("ACGT", "TGCA"))[::-1]
 
 
-def random_target(length, seed):
-    if length < MIN_OLIGO_LENGTH:
-        raise ValueError(f"Random target length must be at least {MIN_OLIGO_LENGTH} nt")
-    return "".join(random.Random(seed).choices("ACGT", k=length))
-
-
-def read_fasta(path):
-    records = []
-    current = []
-    for line in Path(path).read_text(encoding="ascii").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        if line.startswith(">"):
-            if current:
-                records.append("".join(current))
-                current = []
-        else:
-            current.append("".join(line.split()).upper())
-    if current:
-        records.append("".join(current))
-    if len(records) != 1:
-        raise ValueError(f"Expected exactly one FASTA sequence, found {len(records)}")
-    return validate_target(records[0])
-
-
-def validate_target(sequence):
-    sequence = "".join(sequence.split()).upper()
-    if len(sequence) < MIN_OLIGO_LENGTH:
-        raise ValueError(f"Target must be at least {MIN_OLIGO_LENGTH} nt long")
-    if any(base not in "ACGT" for base in sequence):
-        raise ValueError("Target must contain only DNA bases A, C, G and T")
-    return sequence
-
-
-def choices_for_extension(extension):
-    low = max(MIN_OVERLAP, MIN_OLIGO_LENGTH - extension)
-    high = min(MAX_OVERLAP, MAX_OLIGO_LENGTH - extension)
-    return range(low, high + 1)
-
-
-def generate_tiling(sequence_length, rng, max_attempts=10_000):
-    """Create intervals covering both ends with valid overlap and same-strand gaps."""
-    for _ in range(max_attempts):
-        first_length = rng.randint(MIN_OLIGO_LENGTH, MAX_OLIGO_LENGTH)
-        if first_length >= sequence_length:
-            return [Segment(0, sequence_length)]
-
-        segments = [Segment(0, first_length)]
-        while segments[-1].end < sequence_length:
-            covered_end = segments[-1].end
-            remaining = sequence_length - covered_end
-            extensions = list(range(15, 41))
-            rng.shuffle(extensions)
-            accepted = False
-
-            for extension in extensions:
-                after_extension = remaining - extension
-                if after_extension < 0:
-                    continue
-                if after_extension == 0:
-                    overlaps = list(choices_for_extension(extension))
-                    rng.shuffle(overlaps)
-                    for overlap in overlaps:
-                        start = covered_end - overlap
-                        if len(segments) >= 2 and start - segments[-2].end > MAX_SAME_STRAND_GAP:
-                            continue
-                        segments.append(Segment(start, sequence_length))
-                        return segments
-                if after_extension < 15:
-                    continue
-
-                overlaps = list(choices_for_extension(extension))
-                rng.shuffle(overlaps)
-                for overlap in overlaps:
-                    start = covered_end - overlap
-                    end = covered_end + extension
-                    candidate = Segment(start, end)
-
-                    if len(segments) >= 2:
-                        same_strand_gap = start - segments[-2].end
-                        if same_strand_gap > MAX_SAME_STRAND_GAP:
-                            continue
-
-                    if end > sequence_length:
-                        continue
-
-                    segments.append(candidate)
-                    accepted = True
-                    break
-                if accepted:
-                    break
-
-            if not accepted:
-                break
-
-            remaining = sequence_length - segments[-1].end
-            if remaining == 0:
-                return segments
-            if 15 <= remaining <= 40:
-                final_extensions = [remaining]
-                rng.shuffle(final_extensions)
-                appended = False
-                for extension in final_extensions:
-                    overlaps = list(choices_for_extension(extension))
-                    rng.shuffle(overlaps)
-                    for overlap in overlaps:
-                        start = segments[-1].end - overlap
-                        end = sequence_length
-                        if len(segments) >= 2 and start - segments[-2].end > MAX_SAME_STRAND_GAP:
-                            continue
-                        segments.append(Segment(start, end))
-                        appended = True
-                        break
-                    if appended:
-                        break
-                if appended:
-                    return segments
-
-    raise RuntimeError(
-        f"Could not generate a valid tiling of {sequence_length} nt "
-        f"after {max_attempts} attempts"
-    )
-
-
 def make_oligos(sequence, segments):
     """Alternate oligos between target and reverse-complement strands."""
     oligos = []
@@ -177,29 +52,6 @@ def make_oligos(sequence, segments):
             fragment = reverse_complement(fragment)
         oligos.append(fragment)
     return oligos
-
-
-def validate_tiling(sequence, segments):
-    if not segments or segments[0].start != 0 or segments[-1].end != len(sequence):
-        raise AssertionError("Tiling does not cover both target ends")
-
-    for index, segment in enumerate(segments):
-        if not MIN_OLIGO_LENGTH <= segment.length <= MAX_OLIGO_LENGTH:
-            raise AssertionError(f"Oligo {index} length is out of range: {segment.length}")
-        if index == 0:
-            continue
-        previous = segments[index - 1]
-        overlap = previous.end - segment.start
-        if not MIN_OVERLAP <= overlap <= MAX_OVERLAP:
-            raise AssertionError(f"Adjacent overlap is out of range: {overlap}")
-        if index >= 2:
-            gap = segment.start - segments[index - 2].end
-            if gap > MAX_SAME_STRAND_GAP:
-                raise AssertionError(f"Same-strand gap is too large: {gap}")
-            if gap > 0:
-                bridge = segments[index - 1]
-                if bridge.start > segments[index - 2].end or bridge.end < segment.start:
-                    raise AssertionError("Opposite-strand oligo does not cover the same-strand gap")
 
 
 def validate_oligos(sequence, segments, oligos):
@@ -216,6 +68,74 @@ def validate_oligos(sequence, segments, oligos):
             reverse_overlap = reverse_complement(oligos[index][:overlap])
         if forward_overlap != target_overlap or reverse_overlap != target_overlap:
             raise AssertionError(f"Adjacent oligos {index} and {index + 1} are not complementary")
+
+
+def validate_tiling(sequence, segments):
+    if not sequence or set(sequence) - set("ACGT"):
+        raise ValueError("Target must contain only A, C, G, and T")
+    if not segments or segments[0].start != 0 or segments[-1].end != len(sequence):
+        raise ValueError("Tiling does not cover both target ends")
+
+    for index, segment in enumerate(segments):
+        if not 0 <= segment.start < segment.end <= len(sequence):
+            raise ValueError(f"Oligo {index} is outside the target")
+        if not MIN_OLIGO_LENGTH <= segment.length <= MAX_OLIGO_LENGTH:
+            raise ValueError(f"Oligo {index} has an invalid length")
+        if index == 0:
+            continue
+        previous = segments[index - 1]
+        overlap = previous.end - segment.start
+        if not 20 <= overlap <= 25:
+            raise ValueError(f"Adjacent overlap out of range: {overlap}")
+        if index >= 2:
+            same_strand_gap = segment.start - segments[index - 2].end
+            if same_strand_gap > 10:
+                raise ValueError(f"Same-strand gap out of range: {same_strand_gap}")
+            if same_strand_gap > 0:
+                bridge = previous
+                if bridge.start > segments[index - 2].end or bridge.end < segment.start:
+                    raise ValueError("Opposite strand does not bridge the gap")
+
+
+def load_tilings(path):
+    with path.open(encoding="ascii", newline="") as source:
+        metadata_line = source.readline().strip()
+        if not metadata_line.startswith("# "):
+            raise ValueError(f"{path} is missing the tiling fixture metadata header")
+        metadata = {}
+        for item in metadata_line[2:].split(";"):
+            if "=" in item:
+                key, value = item.strip().split("=", 1)
+                metadata[key] = value
+        tilings = []
+        sequence = None
+        for line_number, row in enumerate(csv.reader(source), start=2):
+            if not row or row[0] == "tiling":
+                continue
+            if len(row) != 3:
+                raise ValueError(f"Invalid tiling fixture row {line_number}")
+            tiling_index = int(row[0])
+            if tiling_index != len(tilings):
+                raise ValueError(f"Unexpected tiling index {tiling_index} on row {line_number}")
+            if sequence is None:
+                sequence = row[1]
+            elif row[1] != sequence:
+                raise ValueError("Tiling fixture contains multiple target sequences")
+            segments = [
+                Segment(int(start), int(end))
+                for start, end in (field.split(":", 1) for field in row[2].split("|"))
+            ]
+            validate_tiling(sequence, segments)
+            tilings.append(segments)
+
+    if sequence is None or not tilings:
+        raise ValueError(f"{path} contains no tilings")
+    expected_cases = int(metadata["cases"])
+    if len(tilings) != expected_cases:
+        raise ValueError(f"Expected {expected_cases} tilings, found {len(tilings)}")
+    if int(metadata["target_length"]) != len(sequence):
+        raise ValueError("Fixture target_length metadata does not match target sequence")
+    return sequence, tilings, int(metadata["seed"])
 
 
 def vienna_matrix(oligos, temperature):
@@ -341,27 +261,8 @@ def summarize_selection_errors(reference_results, candidate_results):
     }
 
 
-def run_benchmark(sequence, cases, seed, temperatures, parallel_threads):
-    rng = random.Random(seed)
-    tilings = []
-    seen = set()
-    attempts = 0
-    max_unique_attempts = max(cases * 10, 1_000)
-    while len(tilings) < cases:
-        attempts += 1
-        if attempts > max_unique_attempts:
-            raise RuntimeError(
-                f"Could generate only {len(tilings)} unique tilings for this sequence "
-                f"after {max_unique_attempts} attempts"
-            )
-        segments = generate_tiling(len(sequence), rng)
-        signature = tuple((segment.start, segment.end) for segment in segments)
-        if signature in seen:
-            continue
-        validate_tiling(sequence, segments)
-        seen.add(signature)
-        tilings.append(segments)
-
+def run_benchmark(sequence, tilings, seed, temperatures, parallel_threads):
+    cases = len(tilings)
     results = {
         "sequence_length": len(sequence),
         "target_sequence": sequence,
@@ -427,7 +328,6 @@ def run_benchmark(sequence, cases, seed, temperatures, parallel_threads):
 
         for case_number, segments in enumerate(tilings):
             oligos = make_oligos(sequence, segments)
-            validate_tiling(sequence, segments)
             validate_oligos(sequence, segments, oligos)
 
             start = time.perf_counter()
@@ -1064,22 +964,12 @@ def write_per_matrix_scatter_svg(results, path):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--sequence", help="Target DNA sequence, A/C/G/T only")
-    source.add_argument("--fasta", type=Path, help="FASTA file containing exactly one DNA sequence")
-    source.add_argument(
-        "--random-sequence",
-        action="store_true",
-        help="Generate a reproducible random DNA target using --seed",
-    )
     parser.add_argument(
-        "--sequence-length",
-        type=int,
-        default=600,
-        help="Length of generated target in nt (default: 600; only with --random-sequence)",
+        "--tilings",
+        type=Path,
+        default=DEFAULT_TILINGS,
+        help=f"Saved fixture from generate_duplex_vienna_cases.py (default: {DEFAULT_TILINGS})",
     )
-    parser.add_argument("--cases", type=int, default=500, help="Number of distinct tilings (default: 500)")
-    parser.add_argument("--seed", type=int, default=20261202, help="Random seed")
     parser.add_argument(
         "--temperature",
         type=float,
@@ -1113,14 +1003,8 @@ def parse_args():
         help="Path for the per-matrix MAE/RMSE scatter plot",
     )
     args = parser.parse_args()
-    if args.cases < 1:
-        parser.error("--cases must be at least 1")
     if args.threads < 0:
         parser.error("--threads must be non-negative")
-    if args.sequence_length < MIN_OLIGO_LENGTH:
-        parser.error(f"--sequence-length must be at least {MIN_OLIGO_LENGTH}")
-    if not args.random_sequence and args.sequence_length != 600:
-        parser.error("--sequence-length can only be used with --random-sequence")
     args.temperatures = args.temperatures or [37.0, 60.0]
     if len(set(args.temperatures)) != len(args.temperatures):
         parser.error("Do not repeat the same temperature")
@@ -1131,19 +1015,14 @@ def parse_args():
 
 def main():
     args = parse_args()
-    if args.random_sequence:
-        sequence = random_target(args.sequence_length, args.seed)
-    elif args.sequence:
-        sequence = validate_target(args.sequence)
-    else:
-        sequence = read_fasta(args.fasta)
     if RNA.__version__ != "2.8.0":
         raise RuntimeError(f"Expected ViennaRNA 2.8.0, found {RNA.__version__}")
 
+    sequence, tilings, seed = load_tilings(args.tilings)
     report = run_benchmark(
         sequence,
-        args.cases,
-        args.seed,
+        tilings,
+        seed,
         args.temperatures,
         args.threads,
     )
