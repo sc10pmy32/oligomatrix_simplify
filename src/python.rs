@@ -100,6 +100,20 @@ impl EnergyCalculator {
         Ok(array.into_pyarray(py))
     }
 
+    /// Return a symmetric hybrid matrix for one ordered sequence list.
+    #[pyo3(signature = (sequences, *, gap=5.0))]
+    fn hybrid_matrix<'py>(
+        &mut self,
+        py: Python<'py>,
+        sequences: Vec<String>,
+        gap: f32,
+    ) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        let result = py.detach(|| self.inner.hybrid_matrix_with_gap(&sequences, gap))?;
+        let array = Array2::from_shape_vec(result.shape(), result.into_values())
+            .map_err(|e| PyValueError::new_err(e.to_string()))?;
+        Ok(array.into_pyarray(py))
+    }
+
     /// Compute matching groups in parallel. Optionally keep only strict row and column diagonal minima.
     #[pyo3(signature = (rows, columns=None, *, diagonal_min_only=false))]
     fn matrices<'py>(
@@ -148,6 +162,24 @@ fn energy_matrix<'py>(
         .matrix(py, rows, columns)
 }
 
+/// Build one symmetric hybrid matrix on the CPU.
+#[pyfunction]
+#[pyo3(signature = (sequences, *, temperature=37.0, min_loop_size=0, model="turner2004", threads=0, gap=5.0))]
+#[allow(clippy::too_many_arguments)]
+fn hybrid_matrix<'py>(
+    py: Python<'py>,
+    sequences: Vec<String>,
+    temperature: f64,
+    min_loop_size: i64,
+    model: &str,
+    threads: u16,
+    gap: f32,
+) -> PyResult<Bound<'py, PyArray2<f32>>> {
+    let mut calculator =
+        EnergyCalculator::new(py, temperature, min_loop_size, model, threads, "cpu")?;
+    calculator.hybrid_matrix(py, sequences, gap)
+}
+
 /// Return a float32 stack of MFE matrices for matching rows and columns of two sequence arrays.
 #[pyfunction]
 #[pyo3(signature = (rows, columns=None, *, temperature=37.0, min_loop_size=0, model="turner2004", threads=0, backend="cpu", diagonal_min_only=false))]
@@ -176,6 +208,7 @@ fn oligomatrix(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("OPENMP_ENABLED", false)?;
     m.add_class::<EnergyCalculator>()?;
     m.add_function(wrap_pyfunction!(energy_matrix, m)?)?;
+    m.add_function(wrap_pyfunction!(hybrid_matrix, m)?)?;
     m.add_function(wrap_pyfunction!(energy_matrices, m)?)?;
     Ok(())
 }

@@ -60,6 +60,20 @@ Each worker batch can contain pairs from several input groups. On CPU the pairs 
 
 Set `diagonal_min_only=True` to keep only square matrices where every diagonal entry is strictly lower than every other entry in its row and its column. Equal energies fail. A one-pair matrix passes and a zero-pair matrix is skipped. If no group passes, the return shape is `(0, R, R)`. The filter compares signed energies in kcal/mol and preserves the original values.
 
+## Hybrid symmetric matrix in Python
+
+The hybrid matrix API uses the CPU and accepts one sequence list. Adjacent pairs are evaluated with the full MFE calculation; other pairs and the diagonal use the simplified duplex calculation. The upper triangle is computed and mirrored to guarantee symmetry. If a simplified energy minus `gap` is lower than both neighboring exact MFE energies, that cell is recalculated with full MFE. The default gap is 5 kcal/mol.
+
+```python
+from oligomatrix import EnergyCalculator, hybrid_matrix
+
+sequences = ["AAAAAA", "TTTTTT", "CCCCCC"]
+matrix = hybrid_matrix(sequences, model="mathews2004", threads=8)
+
+calc = EnergyCalculator(model="mathews2004", threads=8)
+matrix = calc.hybrid_matrix(sequences, gap=4.0)
+```
+
 For an oligo-by-target matrix, the diagonal represents the intended partners only if both lists use the same partner order. Off-diagonal entries describe alternative oligo–target pairs. An oligo-by-oligo matrix describes pairings within the oligo pool. The score includes separately folded strands and does not give the concentration of bound duplexes.
 
 ## NVIDIA GPU acceleration with CUDA
