@@ -7,7 +7,10 @@ use pyo3::{
     prelude::*,
 };
 
-use crate::{MatrixCalculator, MatrixError};
+use crate::{
+    MatrixCalculator, MatrixError, Model,
+    folding_simple::duplex_fold_with_max_interior,
+};
 
 struct GroupInput {
     groups: Vec<Vec<String>>,
@@ -203,6 +206,30 @@ fn energy_matrices<'py>(
     )
 }
 
+/// Fold two DNA strands with the simplified duplex dynamic program.
+#[pyfunction]
+#[pyo3(signature = (a, b, *, temperature=37.0, model="turner2004", max_interior=15))]
+fn duplex_fold_simple(
+    py: Python<'_>,
+    a: String,
+    b: String,
+    temperature: f64,
+    model: &str,
+    max_interior: usize,
+) -> PyResult<f32> {
+    let model = model.parse::<Model>()?;
+    py.detach(|| {
+        duplex_fold_with_max_interior(
+            a.as_bytes(),
+            b.as_bytes(),
+            temperature,
+            model,
+            max_interior,
+        )
+    })
+    .map_err(Into::into)
+}
+
 #[pymodule]
 fn oligomatrix(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("OPENMP_ENABLED", false)?;
@@ -210,5 +237,6 @@ fn oligomatrix(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(energy_matrix, m)?)?;
     m.add_function(wrap_pyfunction!(hybrid_matrix, m)?)?;
     m.add_function(wrap_pyfunction!(energy_matrices, m)?)?;
+    m.add_function(wrap_pyfunction!(duplex_fold_simple, m)?)?;
     Ok(())
 }
