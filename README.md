@@ -74,19 +74,29 @@ calc = EnergyCalculator(model="mathews2004", threads=8)
 matrix = calc.hybrid_matrix(sequences, gap=4.0)
 ```
 
-To compare hybrid matrices with ViennaRNA `mfe_dimer()` for generated alternating oligo tilings, run `scripts/benchmark_hybrid_tilings.py`. It tests gaps 2, 5 and 10 kcal/mol at 37 °C and 60 °C by default. It also times the full `energy_matrix()` API, both serially and with the requested parallel thread count, using the same tilings. Timings are reported per matrix and per computed pair; `energy_matrix()` computes ordered pairs (`u * u`, where `u` is the number of unique oligos), while ViennaRNA and hybrid use unique upper-triangle pairs. The report records each hybrid matrix's MAE/RMSE over all cells and separately over cells with absolute error at least 0.2 kcal/mol (smaller errors are excluded from the thresholded metric), compares one-thread with parallel timings, and evaluates each permitted pair `(i, i+1)` against competitors in its row and column (including the diagonal). Margin is `competitor_energy - permitted_energy`; with sigma 1 kcal/mol, margins in `[-1, 1]` are classified as close/bad. It separately counts “good” matrices where every permitted pair's worst row/column margin exceeds 10 kcal/mol, for both ViennaRNA and hybrid, and reports disagreements. The script writes per-case results to JSON, an MAE histogram SVG showing matrix counts per MAE interval, and a per-matrix MAE/RMSE scatter SVG. Both plots have separate temperature panels and gap 2/5/10 groups; thresholded error metrics exclude cells whose absolute error is below 0.2 kcal/mol. The target is supplied as a FASTA file and ViennaRNA 2.8.0 is required:
+To compare hybrid matrices with ViennaRNA `mfe_dimer()` for generated alternating oligo tilings, run `scripts/benchmark_hybrid_tilings.py`. It tests gaps 2, 5 and 10 kcal/mol at 37 °C and 60 °C by default. It also times the full `energy_matrix()` API, both serially and with the requested parallel thread count, using the same tilings. Timings are reported per matrix and per computed pair; `energy_matrix()` computes ordered pairs (`u * u`, where `u` is the number of unique oligos), while ViennaRNA and hybrid use unique upper-triangle pairs. The report records each hybrid matrix's MAE/RMSE over all cells and separately over cells with absolute error at least 0.2 kcal/mol (smaller errors are excluded from the thresholded metric), compares one-thread with parallel timings, and evaluates each permitted pair `(i, i+1)` against competitors in its row and column (including the diagonal). Margin is `competitor_energy - permitted_energy`; with sigma 1 kcal/mol, margins in `[-1, 1]` are classified as close/bad. It separately counts “good” matrices where every permitted pair's worst row/column margin exceeds 10 kcal/mol, for both ViennaRNA and hybrid, and reports disagreements. The script writes per-case results to JSON, an MAE histogram SVG showing matrix counts per MAE interval, and a per-matrix MAE/RMSE scatter SVG. Both plots have separate temperature panels and gap 2/5/10 groups; thresholded error metrics exclude cells whose absolute error is below 0.2 kcal/mol. It loads the target and tilings from the shared CSV fixture and requires ViennaRNA 2.8.0:
 
 ```sh
-python3 scripts/benchmark_hybrid_tilings.py \
-  --random-sequence \
-  --sequence-length 600 \
-  --cases 500 \
-  --seed 20261202 \
-  --threads 8 \
-  --json hybrid-report.json
+python3 scripts/generate_duplex_vienna_cases.py
+python3 scripts/benchmark_hybrid_tilings.py --threads 8 --name first-run
 ```
 
-Generated oligos are 40–60 nt, adjacent intervals overlap by 20–25 nt, and same-strand gaps are limited to 10 nt while being covered by the intervening opposite-strand oligo. Use `--temperature 37` or `--temperature 60` to run only one temperature; the default runs both. Accuracy is reported for review; the script does not impose a tolerance threshold.
+Hybrid benchmark reports and plots are saved together under `test_results/hybrid/<name>/`. If `--name` is omitted, the script creates a timestamp-named folder. Existing run folders and explicitly chosen output files are never overwritten.
+
+The standalone generator uses only Python's standard library. It defaults to the original benchmark settings: a 600-nt reproducible random target, 100 unique tilings, and seed `20261202`. It saves only the target and intervals in `scripts/data/duplex_vienna_cases.csv`; it does not call either folding implementation. Both comparison scripts load those same saved tilings. Regenerate them only when intentionally changing generator arguments. Generated oligos are 40–60 nt, adjacent intervals overlap by 20–25 nt, and same-strand gaps are limited to 10 nt while being covered by the intervening opposite-strand oligo.
+
+To compare the simplified Rust `duplex_fold_simple` with ViennaRNA `RNA.duplexfold()` on the saved tilings, build/install the Python extension and run:
+
+```sh
+python3 scripts/compare_folding_simple_vs_duplexfold.py --name first-run
+```
+
+The checker calculates nine representative oligo pairs from every tiling in both implementations, using DNA Mathews 2004 parameters at 37 °C. It calls Rust with a 30-nt internal-loop limit to match ViennaRNA's limit; the normal Rust folding and Hybrid paths retain their 15-nt limit. Unlike `benchmark_hybrid_tilings.py`, this comparison uses `duplexfold()`, not the full `mfe_dimer()` calculation. Pair energies, summary metrics, and total/average call timings for both implementations are saved as JSON in `test_results/duplex_fold_simple/<name>/`; if `--name` is omitted, a timestamp is used. Existing run folders are never overwritten. For a smaller smoke test, generate a temporary 10-tiling fixture and pass it to the checker with `--tilings`:
+
+```sh
+python3 scripts/generate_duplex_vienna_cases.py --cases 10 --output /tmp/tilings-10.csv
+python3 scripts/compare_folding_simple_vs_duplexfold.py --tilings /tmp/tilings-10.csv
+```
 
 For an oligo-by-target matrix, the diagonal represents the intended partners only if both lists use the same partner order. Off-diagonal entries describe alternative oligo–target pairs. An oligo-by-oligo matrix describes pairings within the oligo pool. The score includes separately folded strands and does not give the concentration of bound duplexes.
 

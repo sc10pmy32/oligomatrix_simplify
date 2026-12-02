@@ -1,4 +1,4 @@
-"""Generate alternating DNA oligo tilings and compare matrix APIs with ViennaRNA.
+"""Compare saved alternating DNA oligo tilings with ViennaRNA matrix APIs.
 
 Example:
     python3 scripts/generate_duplex_vienna_cases.py
@@ -11,6 +11,7 @@ extension, NumPy, and ViennaRNA 2.8.0.
 import argparse
 import csv
 from dataclasses import dataclass
+from datetime import datetime
 from html import escape
 import json
 from pathlib import Path
@@ -965,6 +966,10 @@ def write_per_matrix_scatter_svg(results, path):
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--name",
+        help="Run folder name under test_results/hybrid/ (default: current timestamp)",
+    )
+    parser.add_argument(
         "--tilings",
         type=Path,
         default=DEFAULT_TILINGS,
@@ -987,22 +992,23 @@ def parse_args():
     parser.add_argument(
         "--json",
         type=Path,
-        default=Path("hybrid_accuracy_report.json"),
-        help="Path to save all per-case metrics (default: hybrid_accuracy_report.json)",
+        help="Path to save all per-case metrics (default: <run folder>/hybrid_accuracy_report.json)",
     )
     parser.add_argument(
         "--plot",
         type=Path,
-        default=Path("hybrid_accuracy_distribution.svg"),
-        help="Path for the matrix-count-by-MAE histogram",
+        help="Path for the matrix-count-by-MAE histogram (default: <run folder>/hybrid_accuracy_distribution.svg)",
     )
     parser.add_argument(
         "--scatter-plot",
         type=Path,
-        default=Path("hybrid_per_matrix_errors.svg"),
-        help="Path for the per-matrix MAE/RMSE scatter plot",
+        help="Path for the per-matrix MAE/RMSE scatter plot (default: <run folder>/hybrid_per_matrix_errors.svg)",
     )
     args = parser.parse_args()
+    if args.name is not None and (
+        not args.name or Path(args.name).name != args.name or args.name in {".", ".."}
+    ):
+        parser.error("--name must be a single folder name, not a path")
     if args.threads < 0:
         parser.error("--threads must be non-negative")
     args.temperatures = args.temperatures or [37.0, 60.0]
@@ -1010,11 +1016,26 @@ def parse_args():
         parser.error("Do not repeat the same temperature")
     if len(args.temperatures) > 2:
         parser.error("At most two temperatures can be plotted; choose 37 and/or 60 C")
+    run_name = args.name or datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    args.output_dir = Path("test_results") / "hybrid" / run_name
+    args.json = args.json or args.output_dir / "hybrid_accuracy_report.json"
+    args.plot = args.plot or args.output_dir / "hybrid_accuracy_distribution.svg"
+    args.scatter_plot = (
+        args.scatter_plot or args.output_dir / "hybrid_per_matrix_errors.svg"
+    )
     return args
 
 
 def main():
     args = parse_args()
+    if args.output_dir.exists():
+        raise FileExistsError(f"Run output directory already exists: {args.output_dir}")
+    existing_outputs = [
+        path for path in (args.json, args.plot, args.scatter_plot) if path.exists()
+    ]
+    if existing_outputs:
+        paths = ", ".join(str(path) for path in existing_outputs)
+        raise FileExistsError(f"Refusing to overwrite existing output file(s): {paths}")
     if RNA.__version__ != "2.8.0":
         raise RuntimeError(f"Expected ViennaRNA 2.8.0, found {RNA.__version__}")
 
@@ -1026,6 +1047,9 @@ def main():
         args.temperatures,
         args.threads,
     )
+    args.output_dir.mkdir(parents=True, exist_ok=False)
+    for output_path in (args.json, args.plot, args.scatter_plot):
+        output_path.parent.mkdir(parents=True, exist_ok=True)
     args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     write_mae_count_distribution_svg(report, args.plot)
     write_per_matrix_scatter_svg(report, args.scatter_plot)
