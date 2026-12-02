@@ -6,7 +6,7 @@ Each entry gives the MFE in kcal/mol for one row strand and one column strand. I
 
 ## Hybrid symmetric matrix in Rust
 
-The CPU Rust API also provides `MatrixCalculator::hybrid_matrix()` for a square matrix from one sequence list. Adjacent sequence indices are evaluated with the full MFE calculation; the diagonal and other pairs use the simplified duplex calculation. It computes the upper triangle and mirrors each result to keep the matrix symmetric. The default gap is 5 kcal/mol; `hybrid_matrix_with_gap()` accepts another non-negative gap. An approximate pair `(i, j)` is recalculated with full MFE when `E_simple(i,j) - gap` is lower than both exact neighboring energies `E(i,i+1)` and `E(j-1,j)`.
+The CPU Rust API also provides `MatrixCalculator::hybrid_matrix()` for a square matrix from one sequence list. Adjacent sequence indices are evaluated with the full MFE calculation; the diagonal and other pairs use the simplified duplex calculation, which limits each internal-loop transition to at most 15 unpaired nucleotides across both strands. It computes the upper triangle and mirrors each result to keep the matrix symmetric. The default gap is 5 kcal/mol; `hybrid_matrix_with_gap()` accepts another non-negative gap. An approximate pair `(i, j)` is recalculated with full MFE when `E_simple(i,j) - gap` is lower than both exact neighboring energies `E(i,i+1)` and `E(j-1,j)`.
 
 ```rust
 use oligomatrix::{MatrixCalculator, Model};
@@ -62,7 +62,7 @@ Set `diagonal_min_only=True` to keep only square matrices where every diagonal e
 
 ## Hybrid symmetric matrix in Python
 
-The hybrid matrix API uses the CPU and accepts one sequence list. Adjacent pairs are evaluated with the full MFE calculation; other pairs and the diagonal use the simplified duplex calculation. The upper triangle is computed and mirrored to guarantee symmetry. If a simplified energy minus `gap` is lower than both neighboring exact MFE energies, that cell is recalculated with full MFE. The default gap is 5 kcal/mol.
+The hybrid matrix API uses the CPU and accepts one sequence list. Adjacent pairs are evaluated with the full MFE calculation; other pairs and the diagonal use the simplified duplex calculation, which limits each internal-loop transition to at most 15 unpaired nucleotides across both strands. The upper triangle is computed and mirrored to guarantee symmetry. If a simplified energy minus `gap` is lower than both neighboring exact MFE energies, that cell is recalculated with full MFE. The default gap is 5 kcal/mol.
 
 ```python
 from oligomatrix import EnergyCalculator, hybrid_matrix
@@ -73,6 +73,20 @@ matrix = hybrid_matrix(sequences, model="mathews2004", threads=8)
 calc = EnergyCalculator(model="mathews2004", threads=8)
 matrix = calc.hybrid_matrix(sequences, gap=4.0)
 ```
+
+To compare hybrid matrices with ViennaRNA `mfe_dimer()` for generated alternating oligo tilings, run `scripts/benchmark_hybrid_tilings.py`. It tests gaps 2, 5 and 10 kcal/mol at 37 °C and 60 °C by default. It also times the full `energy_matrix()` API, both serially and with the requested parallel thread count, using the same tilings. Timings are reported per matrix and per computed pair; `energy_matrix()` computes ordered pairs (`u * u`, where `u` is the number of unique oligos), while ViennaRNA and hybrid use unique upper-triangle pairs. The report records each hybrid matrix's MAE/RMSE over all cells and separately over cells with absolute error at least 0.2 kcal/mol (smaller errors are excluded from the thresholded metric), compares one-thread with parallel timings, and evaluates each permitted pair `(i, i+1)` against competitors in its row and column (including the diagonal). Margin is `competitor_energy - permitted_energy`; with sigma 1 kcal/mol, margins in `[-1, 1]` are classified as close/bad. It separately counts “good” matrices where every permitted pair's worst row/column margin exceeds 10 kcal/mol, for both ViennaRNA and hybrid, and reports disagreements. The script writes per-case results to JSON, an MAE histogram SVG showing matrix counts per MAE interval, and a per-matrix MAE/RMSE scatter SVG. Both plots have separate temperature panels and gap 2/5/10 groups; thresholded error metrics exclude cells whose absolute error is below 0.2 kcal/mol. The target is supplied as a FASTA file and ViennaRNA 2.8.0 is required:
+
+```sh
+python3 scripts/benchmark_hybrid_tilings.py \
+  --random-sequence \
+  --sequence-length 600 \
+  --cases 500 \
+  --seed 20261202 \
+  --threads 8 \
+  --json hybrid-report.json
+```
+
+Generated oligos are 40–60 nt, adjacent intervals overlap by 20–25 nt, and same-strand gaps are limited to 10 nt while being covered by the intervening opposite-strand oligo. Use `--temperature 37` or `--temperature 60` to run only one temperature; the default runs both. Accuracy is reported for review; the script does not impose a tolerance threshold.
 
 For an oligo-by-target matrix, the diagonal represents the intended partners only if both lists use the same partner order. Off-diagonal entries describe alternative oligo–target pairs. An oligo-by-oligo matrix describes pairings within the oligo pool. The score includes separately folded strands and does not give the concentration of bound duplexes.
 
