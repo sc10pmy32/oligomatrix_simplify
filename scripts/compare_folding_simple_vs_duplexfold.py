@@ -15,7 +15,7 @@ from oligomatrix import duplex_fold_simple
 DEFAULT_TILINGS = Path("scripts/data/duplex_vienna_cases.csv")
 DEFAULT_RESULTS_DIR = Path("test_results/duplex_fold_simple")
 TEMPERATURE = 37.0
-MAX_INTERIOR = 30
+MAX_INTERIOR_LIMITS = (15, 30)
 MAX_ERROR_KCAL_MOL = 0.0051
 
 
@@ -115,11 +115,16 @@ def main():
 
     sequence, tilings = load_tilings(args.tilings)
     cases = 0
-    mismatches = []
-    max_error = 0.0
-    folding_simple_seconds = 0.0
     vienna_duplexfold_seconds = 0.0
-    comparisons = []
+    results = {
+        limit: {
+            "mismatches": [],
+            "maximum_absolute_error_kcal_mol": 0.0,
+            "folding_simple_seconds": 0.0,
+            "comparisons": [],
+        }
+        for limit in MAX_INTERIOR_LIMITS
+    }
     for tiling_index, segments in enumerate(tilings):
         oligos = make_oligos(sequence, segments)
         for first_index, second_index in pairs_to_check(len(oligos)):
@@ -127,35 +132,38 @@ def main():
             started = perf_counter()
             expected = RNA.duplexfold(first, second).energy
             vienna_duplexfold_seconds += perf_counter() - started
-            started = perf_counter()
-            actual = duplex_fold_simple(
-                first,
-                second,
-                temperature=TEMPERATURE,
-                model="mathews2004",
-                max_interior=MAX_INTERIOR,
-            )
-            folding_simple_seconds += perf_counter() - started
-            error = abs(actual - expected)
-            max_error = max(max_error, error)
             cases += 1
-            comparisons.append(
-                {
-                    "tiling": tiling_index,
-                    "first_oligo_index": first_index,
-                    "second_oligo_index": second_index,
-                    "first_oligo": first,
-                    "second_oligo": second,
-                    "folding_simple_kcal_mol": actual,
-                    "vienna_duplexfold_kcal_mol": expected,
-                    "absolute_error_kcal_mol": error,
-                    "within_tolerance": error <= MAX_ERROR_KCAL_MOL,
-                }
-            )
-            if error > MAX_ERROR_KCAL_MOL:
-                mismatches.append(
-                    (error, tiling_index, first_index, second_index, actual, expected)
+            for limit, result in results.items():
+                started = perf_counter()
+                actual = duplex_fold_simple(
+                    first,
+                    second,
+                    temperature=TEMPERATURE,
+                    model="mathews2004",
+                    max_interior=limit,
                 )
+                result["folding_simple_seconds"] += perf_counter() - started
+                error = abs(actual - expected)
+                result["maximum_absolute_error_kcal_mol"] = max(
+                    result["maximum_absolute_error_kcal_mol"], error
+                )
+                result["comparisons"].append(
+                    {
+                        "tiling": tiling_index,
+                        "first_oligo_index": first_index,
+                        "second_oligo_index": second_index,
+                        "first_oligo": first,
+                        "second_oligo": second,
+                        "folding_simple_kcal_mol": actual,
+                        "vienna_duplexfold_kcal_mol": expected,
+                        "absolute_error_kcal_mol": error,
+                        "within_tolerance": error <= MAX_ERROR_KCAL_MOL,
+                    }
+                )
+                if error > MAX_ERROR_KCAL_MOL:
+                    result["mismatches"].append(
+                        (error, tiling_index, first_index, second_index, actual, expected)
+                    )
 
     report = {
         "comparison": "folding_simple_vs_vienna_duplexfold",
@@ -163,48 +171,72 @@ def main():
         "tiling_count": len(tilings),
         "temperature_celsius": TEMPERATURE,
         "model": "mathews2004",
-        "max_interior_loop": MAX_INTERIOR,
+        "max_interior_loop_limits": list(MAX_INTERIOR_LIMITS),
         "tolerance_kcal_mol": MAX_ERROR_KCAL_MOL,
         "compared_pairs": cases,
-        "maximum_absolute_error_kcal_mol": max_error,
-        "timings_seconds": {
-            "vienna_duplexfold": {
-                "total": vienna_duplexfold_seconds,
-                "average_per_pair": vienna_duplexfold_seconds / cases,
-            },
-            "folding_simple": {
-                "total": folding_simple_seconds,
-                "average_per_pair": folding_simple_seconds / cases,
-            },
+        "results_by_max_interior": {
+            str(limit): {
+                "maximum_absolute_error_kcal_mol": result[
+                    "maximum_absolute_error_kcal_mol"
+                ],
+                "mismatch_count": len(result["mismatches"]),
+                "passed": not result["mismatches"],
+                "timings_seconds": {
+                    "vienna_duplexfold": {
+                        "total": vienna_duplexfold_seconds,
+                        "average_per_pair": vienna_duplexfold_seconds / cases,
+                    },
+                    "folding_simple": {
+                        "total": result["folding_simple_seconds"],
+                        "average_per_pair": result["folding_simple_seconds"] / cases,
+                    },
+                },
+                "comparisons": result["comparisons"],
+            }
+            for limit, result in results.items()
         },
-        "mismatch_count": len(mismatches),
-        "passed": not mismatches,
-        "comparisons": comparisons,
     }
     output_dir.mkdir(parents=True, exist_ok=False)
     report_path = output_dir / "duplex_fold_simple_vs_duplexfold.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Compared {cases} pairs across {len(tilings)} saved tilings")
-    print(f"Maximum absolute error: {max_error:.4f} kcal/mol")
-    print(
-        "ViennaRNA duplexfold: "
-        f"{vienna_duplexfold_seconds:.6f} s total, "
-        f"{vienna_duplexfold_seconds / cases:.6f} s/pair"
-    )
-    print(
-        "folding_simple: "
-        f"{folding_simple_seconds:.6f} s total, "
-        f"{folding_simple_seconds / cases:.6f} s/pair"
-    )
+    for limit, result in results.items():
+        print(
+            f"max_interior={limit}: maximum absolute error "
+            f"{result['maximum_absolute_error_kcal_mol']:.6f} kcal/mol; "
+            f"{len(result['mismatches'])} mismatches"
+        )
+        print(
+            "  ViennaRNA duplexfold: "
+            f"{vienna_duplexfold_seconds:.6f} s total, "
+            f"{vienna_duplexfold_seconds / cases:.6f} s/pair"
+        )
+        print(
+            "  folding_simple: "
+            f"{result['folding_simple_seconds']:.6f} s total, "
+            f"{result['folding_simple_seconds'] / cases:.6f} s/pair"
+        )
     print(f"JSON report saved to {report_path}")
-    if mismatches:
-        for error, tiling, first, second, actual, expected in sorted(mismatches, reverse=True)[:10]:
+    failed_results = [
+        (limit, result)
+        for limit, result in results.items()
+        if result["mismatches"]
+    ]
+    for limit, result in failed_results:
+        for error, tiling, first, second, actual, expected in sorted(
+            result["mismatches"], reverse=True
+        )[:10]:
             print(
-                f"tiling {tiling}, oligos {first}/{second}: folding_simple={actual:.2f}, "
-                f"ViennaRNA={expected:.2f}, error={error:.4f}"
+                f"max_interior={limit}, tiling {tiling}, oligos {first}/{second}: "
+                f"folding_simple={actual:.2f}, ViennaRNA={expected:.2f}, error={error:.6f}"
             )
-        raise SystemExit(f"{len(mismatches)} comparisons exceeded the tolerance")
-    print("All comparisons are within tolerance.")
+    if failed_results:
+        mismatch_counts = ", ".join(
+            f"{limit}: {len(result['mismatches'])}"
+            for limit, result in failed_results
+        )
+        raise SystemExit(f"Comparisons exceeded tolerance (mismatches by limit: {mismatch_counts})")
+    print("Both loop limits are within tolerance.")
 
 
 if __name__ == "__main__":

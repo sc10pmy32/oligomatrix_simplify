@@ -45,6 +45,15 @@ fn validate(sequence: &[u8]) -> Result<(), MatrixError> {
 }
 
 pub(crate) fn fold_with_params(a: &[u8], b: &[u8], params: &Params) -> f32 {
+    fold_with_params_limit(a, b, params, MAX_INTERIOR)
+}
+
+fn fold_with_params_limit(
+    a: &[u8],
+    b: &[u8],
+    params: &Params,
+    max_interior: usize,
+) -> f32 {
     let n = a.len();
     let m = b.len();
     let first: Vec<_> = a.iter().map(|&value| base(value)).collect();
@@ -59,13 +68,13 @@ pub(crate) fn fold_with_params(a: &[u8], b: &[u8], params: &Params) -> f32 {
             }
 
             let mut best = params.duplex_init + params.exterior(REVERSE[pair as usize], 0, 0);
-            let first_k = i.saturating_sub(MAX_INTERIOR + 1);
-            let first_l = j.saturating_sub(MAX_INTERIOR + 1);
+            let first_k = i.saturating_sub(max_interior + 1);
+            let first_l = j.saturating_sub(max_interior + 1);
             for k in first_k..i {
                 let gap_i = i - k - 1;
                 for l in first_l..j {
                     let gap_j = j - l - 1;
-                    if gap_i + gap_j > MAX_INTERIOR {
+                    if gap_i + gap_j > max_interior {
                         continue;
                     }
                     let previous = paired[k * m + l];
@@ -99,10 +108,20 @@ pub(crate) fn fold_with_params(a: &[u8], b: &[u8], params: &Params) -> f32 {
 /// nearest-neighbor parameter model. It does not include independent folding
 /// of each strand.
 pub fn duplex_fold(a: &[u8], b: &[u8], temperature: f64, model: Model) -> Result<f32, MatrixError> {
+    duplex_fold_with_max_interior(a, b, temperature, model, MAX_INTERIOR)
+}
+
+pub(crate) fn duplex_fold_with_max_interior(
+    a: &[u8],
+    b: &[u8],
+    temperature: f64,
+    model: Model,
+    max_interior: usize,
+) -> Result<f32, MatrixError> {
     validate(a)?;
     validate(b)?;
     let params = Params::shared(model, temperature)?;
-    Ok(fold_with_params(a, b, &params))
+    Ok(fold_with_params_limit(a, b, &params, max_interior))
 }
 
 /// Fold many strand pairs in parallel with Rayon.
