@@ -4,6 +4,19 @@ oligomatrix computes pairwise minimum free energy (MFE) matrices for DNA and RNA
 
 Each entry gives the MFE in kcal/mol for one row strand and one column strand. It reproduces ViennaRNA 2.8.0’s `mfe_dimer()` for two linear strands written with A, C, G and T and with `min_loop_size=0`. The calculation considers both a bound structure and two independently folded strands. Use `model="mathews2004"` for DNA. The default is the Turner 2004 RNA model.
 
+## Hybrid symmetric matrix in Rust
+
+The CPU Rust API also provides `MatrixCalculator::hybrid_matrix()` for a square matrix from one sequence list. Adjacent sequence indices are evaluated with the full MFE calculation; the diagonal and other pairs use the simplified duplex calculation. It computes the upper triangle and mirrors each result to keep the matrix symmetric. The default gap is 5 kcal/mol; `hybrid_matrix_with_gap()` accepts another non-negative gap. An approximate pair `(i, j)` is recalculated with full MFE when `E_simple(i,j) - gap` is lower than both exact neighboring energies `E(i,i+1)` and `E(j-1,j)`.
+
+```rust
+use oligomatrix::{MatrixCalculator, Model};
+
+let sequences = vec!["AAAAAA".to_owned(), "TTTTTT".to_owned(), "CCCCCC".to_owned()];
+let mut calculator = MatrixCalculator::new(37.0, Model::Mathews2004, 0)?;
+let matrix = calculator.hybrid_matrix(&sequences)?;
+assert_eq!(matrix.shape(), (sequences.len(), sequences.len()));
+```
+
 ## Install from PyPI
 
 ```sh

@@ -7,7 +7,7 @@ use rayon::prelude::*;
 use crate::gpu::{GpuFold, MAX_BASES};
 use crate::params::Params;
 use crate::workers::Workers;
-use crate::{MatrixError, Model, folding};
+use crate::{MatrixError, Model, folding, hybrid_matrix};
 
 const BATCH_SIZE: usize = 512;
 const MAX_PAIR_LENGTH: usize = 32_700;
@@ -37,8 +37,8 @@ impl FromStr for Backend {
 
 /// An owned, row-major matrix in kcal/mol.
 pub struct EnergyMatrix {
-    shape: (usize, usize),
-    values: Vec<f32>,
+    pub(crate) shape: (usize, usize),
+    pub(crate) values: Vec<f32>,
 }
 
 impl EnergyMatrix {
@@ -182,6 +182,30 @@ impl MatrixCalculator {
         axes.assemble(&self.pairs)
     }
 
+    /// Build a symmetric matrix using exact MFE for adjacent input indices.
+    ///
+    /// Other off-diagonal cells use the simplified duplex fold, with exact
+    /// MFE recalculation when `simple_energy - gap` is lower than both
+    /// neighboring exact energies.
+    pub fn hybrid_matrix(&mut self, sequences: &[String]) -> Result<EnergyMatrix, MatrixError> {
+        self.hybrid_matrix_with_gap(sequences, hybrid_matrix::DEFAULT_HYBRID_GAP)
+    }
+
+    /// Build a hybrid symmetric matrix with a caller-provided energy gap.
+    pub fn hybrid_matrix_with_gap(
+        &mut self,
+        sequences: &[String],
+        gap: f32,
+    ) -> Result<EnergyMatrix, MatrixError> {
+        hybrid_matrix::calculate(
+            sequences,
+            gap,
+            &self.params,
+            &mut self.workers,
+            self.gpu.is_some(),
+        )
+    }
+
     /// Fold each row group against its corresponding column group in input order.
     pub fn matrices(
         &mut self,
@@ -300,7 +324,7 @@ impl MatrixCalculator {
     }
 }
 
-fn validate_axis(sequences: &[String]) -> Result<usize, MatrixError> {
+pub(crate) fn validate_axis(sequences: &[String]) -> Result<usize, MatrixError> {
     let mut longest = 0;
     for sequence in sequences {
         if sequence.is_empty()
@@ -362,6 +386,37 @@ mod tests {
         assert_eq!(calc.matrix(&[], &["A".into()]).unwrap().shape(), (0, 1));
         assert!(matches!(
             calc.matrix(&["?".into()], &[]),
+            Err(MatrixError::InvalidInput(_))
+        ));
+    }
+
+    #[test]
+    fn hybrid_matrix_is_symmetric_and_uses_exact_adjacent_pairs() {
+        let sequences = ["AAAAAA".into(), "TTTTTT".into(), "CCCCCC".into()];
+        let mut hybrid = MatrixCalculator::new(37.0, Model::Mathews2004, 2).unwrap();
+        let actual = hybrid.hybrid_matrix(&sequences).unwrap();
+        let values = actual.as_slice();
+        assert_eq!(actual.shape(), (3, 3));
+        assert_eq!(values[1], values[3]);
+        assert_eq!(values[2], values[6]);
+        assert_eq!(values[5], values[7]);
+
+        let mut exact = MatrixCalculator::new(37.0, Model::Mathews2004, 1).unwrap();
+        let expected = exact.matrix(&sequences[..2], &sequences[1..]).unwrap();
+        assert_eq!(values[1], expected.as_slice()[0]);
+        assert_eq!(values[5], expected.as_slice()[3]);
+    }
+
+    #[test]
+    fn hybrid_matrix_rejects_invalid_gap() {
+        let mut calc = MatrixCalculator::new(37.0, Model::Mathews2004, 1).unwrap();
+        let sequences = ["A".into()];
+        assert!(matches!(
+            calc.hybrid_matrix_with_gap(&sequences, f32::NAN),
+            Err(MatrixError::InvalidInput(_))
+        ));
+        assert!(matches!(
+            calc.hybrid_matrix_with_gap(&sequences, -1.0),
             Err(MatrixError::InvalidInput(_))
         ));
     }
