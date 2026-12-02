@@ -10,7 +10,7 @@ use rayon::prelude::*;
 use crate::{MatrixError, Model, params::Params};
 
 const INF: i32 = 10_000_000;
-const MAX_INTERIOR: usize = 30;
+const MAX_INTERIOR: usize = 15;
 
 const PAIR: [[u8; 5]; 5] = [
     [0, 0, 0, 0, 0],
