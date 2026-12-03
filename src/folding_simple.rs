@@ -45,6 +45,10 @@ fn validate(sequence: &[u8]) -> Result<(), MatrixError> {
 }
 
 pub(crate) fn fold_with_params(a: &[u8], b: &[u8], params: &Params) -> f32 {
+    fold_with_params_limit(a, b, params, MAX_INTERIOR)
+}
+
+fn fold_with_params_limit(a: &[u8], b: &[u8], params: &Params, max_interior: usize) -> f32 {
     let n = a.len();
     let m = b.len();
     let first: Vec<_> = a.iter().map(|&value| base(value)).collect();
@@ -78,9 +82,6 @@ pub(crate) fn fold_with_params(a: &[u8], b: &[u8], params: &Params) -> f32 {
                 let after_last_candidate = previous_pairs.partition_point(|&(l, _)| l < j);
                 for &(l, previous_pair) in &previous_pairs[first_candidate..after_last_candidate] {
                     let gap_j = j - l - 1;
-                    if gap_i + gap_j > MAX_INTERIOR {
-                        continue;
-                    }
                     let previous = paired[k * m + l];
                     let local = params.internal(
                         gap_i,
