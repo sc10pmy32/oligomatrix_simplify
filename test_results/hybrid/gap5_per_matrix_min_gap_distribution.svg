@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="100%" height="100%" fill="white"/>
+<text x="600" y="28" text-anchor="middle" font-family="sans-serif" font-size="19">Per-matrix minimum gaps for matrices with errors &gt;5</text>
+<text x="600" y="49" text-anchor="middle" font-family="sans-serif" font-size="11">Derived from saved per-matrix minima; no energy recalculation. Delta = hybrid minimum − matrix minimum.</text>
+<text x="383.0" y="111" text-anchor="middle" font-family="sans-serif" font-size="14">T=37 °C: Matrix vs Hybrid</text>
+<line x1="133" y1="343.0" x2="633" y2="343.0" stroke="#ddd"/>
+<text x="126" y="347.0" text-anchor="end" font-family="sans-serif" font-size="9">0</text>
+<line x1="133" y1="288.0" x2="633" y2="288.0" stroke="#ddd"/>
+<text x="126" y="292.0" text-anchor="end" font-family="sans-serif" font-size="9">6</text>
+<line x1="133" y1="233.0" x2="633" y2="233.0" stroke="#ddd"/>
+<text x="126" y="237.0" text-anchor="end" font-family="sans-serif" font-size="9">12</text>
+<line x1="133" y1="178.0" x2="633" y2="178.0" stroke="#ddd"/>
+<text x="126" y="182.0" text-anchor="end" font-family="sans-serif" font-size="9">18</text>
+<line x1="133" y1="123.0" x2="633" y2="123.0" stroke="#ddd"/>
+<text x="126" y="127.0" text-anchor="end" font-family="sans-serif" font-size="9">24</text>
+<rect x="135.73" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [0, 1.0); 0 matrices</title></rect>
+<rect x="144.36" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [0, 1.0); 0 matrices</title></rect>
+<text x="144.4" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">0</text>
+<rect x="158.45" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [1, 2.0); 0 matrices</title></rect>
+<rect x="167.09" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [1, 2.0); 0 matrices</title></rect>
+<rect x="181.18" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [2, 3.0); 0 matrices</title></rect>
+<rect x="189.82" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [2, 3.0); 0 matrices</title></rect>
+<text x="189.8" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">2</text>
+<rect x="203.91" y="333.83" width="7.84" height="9.17" fill="#4477aa"><title>matrix: [3, 4.0); 1 matrices</title></rect>
+<rect x="212.55" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [3, 4.0); 0 matrices</title></rect>
+<rect x="226.64" y="306.33" width="7.84" height="36.67" fill="#4477aa"><title>matrix: [4, 5.0); 4 matrices</title></rect>
+<rect x="235.27" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [4, 5.0); 0 matrices</title></rect>
+<text x="235.3" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">4</text>
+<rect x="249.36" y="324.67" width="7.84" height="18.33" fill="#4477aa"><title>matrix: [5, 6.0); 2 matrices</title></rect>
+<rect x="258.00" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [5, 6.0); 0 matrices</title></rect>
+<rect x="272.09" y="269.67" width="7.84" height="73.33" fill="#4477aa"><title>matrix: [6, 7.0); 8 matrices</title></rect>
+<rect x="280.73" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [6, 7.0); 0 matrices</title></rect>
+<text x="280.7" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">6</text>
+<rect x="294.82" y="196.33" width="7.84" height="146.67" fill="#4477aa"><title>matrix: [7, 8.0); 16 matrices</title></rect>
+<rect x="303.45" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [7, 8.0); 0 matrices</title></rect>
+<rect x="317.55" y="178.00" width="7.84" height="165.00" fill="#4477aa"><title>matrix: [8, 9.0); 18 matrices</title></rect>
+<rect x="326.18" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [8, 9.0); 0 matrices</title></rect>
+<text x="326.2" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">8</text>
+<rect x="340.27" y="150.50" width="7.84" height="192.50" fill="#4477aa"><title>matrix: [9, 10.0); 21 matrices</title></rect>
+<rect x="348.91" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [9, 10.0); 0 matrices</title></rect>
+<rect x="363.00" y="178.00" width="7.84" height="165.00" fill="#4477aa"><title>matrix: [10, 11.0); 18 matrices</title></rect>
+<rect x="371.64" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [10, 11.0); 0 matrices</title></rect>
+<text x="371.6" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">10</text>
+<rect x="385.73" y="288.00" width="7.84" height="55.00" fill="#4477aa"><title>matrix: [11, 12.0); 6 matrices</title></rect>
+<rect x="394.36" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [11, 12.0); 0 matrices</title></rect>
+<rect x="408.45" y="288.00" width="7.84" height="55.00" fill="#4477aa"><title>matrix: [12, 13.0); 6 matrices</title></rect>
+<rect x="417.09" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [12, 13.0); 0 matrices</title></rect>
+<text x="417.1" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">12</text>
+<rect x="431.18" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [13, 14.0); 0 matrices</title></rect>
+<rect x="439.82" y="297.17" width="7.84" height="45.83" fill="#ee6677"><title>hybrid: [13, 14.0); 5 matrices</title></rect>
+<rect x="453.91" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [14, 15.0); 0 matrices</title></rect>
+<rect x="462.55" y="251.33" width="7.84" height="91.67" fill="#ee6677"><title>hybrid: [14, 15.0); 10 matrices</title></rect>
+<text x="462.5" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">14</text>
+<rect x="476.64" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [15, 16.0); 0 matrices</title></rect>
+<rect x="485.27" y="187.17" width="7.84" height="155.83" fill="#ee6677"><title>hybrid: [15, 16.0); 17 matrices</title></rect>
+<rect x="499.36" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [16, 17.0); 0 matrices</title></rect>
+<rect x="508.00" y="168.83" width="7.84" height="174.17" fill="#ee6677"><title>hybrid: [16, 17.0); 19 matrices</title></rect>
+<text x="508.0" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">16</text>
+<rect x="522.09" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [17, 18.0); 0 matrices</title></rect>
+<rect x="530.73" y="132.17" width="7.84" height="210.83" fill="#ee6677"><title>hybrid: [17, 18.0); 23 matrices</title></rect>
+<rect x="544.82" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [18, 19.0); 0 matrices</title></rect>
+<rect x="553.45" y="150.50" width="7.84" height="192.50" fill="#ee6677"><title>hybrid: [18, 19.0); 21 matrices</title></rect>
+<text x="553.5" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">18</text>
+<rect x="567.55" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [19, 20.0); 0 matrices</title></rect>
+<rect x="576.18" y="306.33" width="7.84" height="36.67" fill="#ee6677"><title>hybrid: [19, 20.0); 4 matrices</title></rect>
+<rect x="590.27" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [20, 21.0); 0 matrices</title></rect>
+<rect x="598.91" y="333.83" width="7.84" height="9.17" fill="#ee6677"><title>hybrid: [20, 21.0); 1 matrices</title></rect>
+<text x="598.9" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">20</text>
+<rect x="613.00" y="343.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [21, 22.0); 0 matrices</title></rect>
+<rect x="621.64" y="343.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [21, 22.0); 0 matrices</title></rect>
+<line x1="133" y1="123" x2="133" y2="343" stroke="#333"/>
+<line x1="133" y1="343" x2="633" y2="343" stroke="#333"/>
+<text x="383.0" y="373" text-anchor="middle" font-family="sans-serif" font-size="10">Minimum allowed-pair gap (kcal/mol)</text>
+<rect x="145" y="383" width="10" height="10" fill="#4477aa"/>
+<text x="160" y="392" font-family="sans-serif" font-size="9">matrix (n=100)</text>
+<rect x="365" y="383" width="10" height="10" fill="#ee6677"/>
+<text x="380" y="392" font-family="sans-serif" font-size="9">hybrid (n=100)</text>
+<text x="973.0" y="111" text-anchor="middle" font-family="sans-serif" font-size="14">T=37 °C: paired minimum-gap difference</text>
+<line x1="723" y1="343.0" x2="1223" y2="343.0" stroke="#ddd"/>
+<text x="716" y="347.0" text-anchor="end" font-family="sans-serif" font-size="9">0</text>
+<line x1="723" y1="288.0" x2="1223" y2="288.0" stroke="#ddd"/>
+<text x="716" y="292.0" text-anchor="end" font-family="sans-serif" font-size="9">7</text>
+<line x1="723" y1="233.0" x2="1223" y2="233.0" stroke="#ddd"/>
+<text x="716" y="237.0" text-anchor="end" font-family="sans-serif" font-size="9">14</text>
+<line x1="723" y1="178.0" x2="1223" y2="178.0" stroke="#ddd"/>
+<text x="716" y="182.0" text-anchor="end" font-family="sans-serif" font-size="9">21</text>
+<line x1="723" y1="123.0" x2="1223" y2="123.0" stroke="#ddd"/>
+<text x="716" y="127.0" text-anchor="end" font-family="sans-serif" font-size="9">28</text>
+<rect x="730.00" y="272.29" width="35.20" height="70.71" fill="#228833"><title>delta: [5, 6.0); 9 matrices</title></rect>
+<text x="748.0" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">5</text>
+<rect x="780.00" y="178.00" width="35.20" height="165.00" fill="#228833"><title>delta: [6, 7.0); 21 matrices</title></rect>
+<rect x="830.00" y="130.86" width="35.20" height="212.14" fill="#228833"><title>delta: [7, 8.0); 27 matrices</title></rect>
+<text x="848.0" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">7</text>
+<rect x="880.00" y="209.43" width="35.20" height="133.57" fill="#228833"><title>delta: [8, 9.0); 17 matrices</title></rect>
+<rect x="930.00" y="225.14" width="35.20" height="117.86" fill="#228833"><title>delta: [9, 10.0); 15 matrices</title></rect>
+<text x="948.0" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">9</text>
+<rect x="980.00" y="295.86" width="35.20" height="47.14" fill="#228833"><title>delta: [10, 11.0); 6 matrices</title></rect>
+<rect x="1030.00" y="319.43" width="35.20" height="23.57" fill="#228833"><title>delta: [11, 12.0); 3 matrices</title></rect>
+<text x="1048.0" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">11</text>
+<rect x="1080.00" y="335.14" width="35.20" height="7.86" fill="#228833"><title>delta: [12, 13.0); 1 matrices</title></rect>
+<rect x="1130.00" y="335.14" width="35.20" height="7.86" fill="#228833"><title>delta: [13, 14.0); 1 matrices</title></rect>
+<text x="1148.0" y="357" text-anchor="middle" font-family="sans-serif" font-size="8">13</text>
+<rect x="1180.00" y="343.00" width="35.20" height="0.00" fill="#228833"><title>delta: [14, 15.0); 0 matrices</title></rect>
+<line x1="723" y1="123" x2="723" y2="343" stroke="#333"/>
+<line x1="723" y1="343" x2="1223" y2="343" stroke="#333"/>
+<text x="973.0" y="373" text-anchor="middle" font-family="sans-serif" font-size="10">Hybrid minimum − Matrix minimum (kcal/mol)</text>
+<rect x="735" y="383" width="10" height="10" fill="#228833"/>
+<text x="750" y="392" font-family="sans-serif" font-size="9">delta (n=100)</text>
+<text x="383.0" y="441" text-anchor="middle" font-family="sans-serif" font-size="14">T=60 °C: Matrix vs Hybrid</text>
+<line x1="133" y1="673.0" x2="633" y2="673.0" stroke="#ddd"/>
+<text x="126" y="677.0" text-anchor="end" font-family="sans-serif" font-size="9">0</text>
+<line x1="133" y1="618.0" x2="633" y2="618.0" stroke="#ddd"/>
+<text x="126" y="622.0" text-anchor="end" font-family="sans-serif" font-size="9">5</text>
+<line x1="133" y1="563.0" x2="633" y2="563.0" stroke="#ddd"/>
+<text x="126" y="567.0" text-anchor="end" font-family="sans-serif" font-size="9">10</text>
+<line x1="133" y1="508.0" x2="633" y2="508.0" stroke="#ddd"/>
+<text x="126" y="512.0" text-anchor="end" font-family="sans-serif" font-size="9">15</text>
+<line x1="133" y1="453.0" x2="633" y2="453.0" stroke="#ddd"/>
+<text x="126" y="457.0" text-anchor="end" font-family="sans-serif" font-size="9">20</text>
+<rect x="135.73" y="662.00" width="7.84" height="11.00" fill="#4477aa"><title>matrix: [0, 1.0); 1 matrices</title></rect>
+<rect x="144.36" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [0, 1.0); 0 matrices</title></rect>
+<text x="144.4" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">0</text>
+<rect x="158.45" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [1, 2.0); 0 matrices</title></rect>
+<rect x="167.09" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [1, 2.0); 0 matrices</title></rect>
+<rect x="181.18" y="618.00" width="7.84" height="55.00" fill="#4477aa"><title>matrix: [2, 3.0); 5 matrices</title></rect>
+<rect x="189.82" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [2, 3.0); 0 matrices</title></rect>
+<text x="189.8" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">2</text>
+<rect x="203.91" y="607.00" width="7.84" height="66.00" fill="#4477aa"><title>matrix: [3, 4.0); 6 matrices</title></rect>
+<rect x="212.55" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [3, 4.0); 0 matrices</title></rect>
+<rect x="226.64" y="486.00" width="7.84" height="187.00" fill="#4477aa"><title>matrix: [4, 5.0); 17 matrices</title></rect>
+<rect x="235.27" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [4, 5.0); 0 matrices</title></rect>
+<text x="235.3" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">4</text>
+<rect x="249.36" y="596.00" width="7.84" height="77.00" fill="#4477aa"><title>matrix: [5, 6.0); 7 matrices</title></rect>
+<rect x="258.00" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [5, 6.0); 0 matrices</title></rect>
+<rect x="272.09" y="585.00" width="7.84" height="88.00" fill="#4477aa"><title>matrix: [6, 7.0); 8 matrices</title></rect>
+<rect x="280.73" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [6, 7.0); 0 matrices</title></rect>
+<text x="280.7" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">6</text>
+<rect x="294.82" y="585.00" width="7.84" height="88.00" fill="#4477aa"><title>matrix: [7, 8.0); 8 matrices</title></rect>
+<rect x="303.45" y="662.00" width="7.84" height="11.00" fill="#ee6677"><title>hybrid: [7, 8.0); 1 matrices</title></rect>
+<rect x="317.55" y="585.00" width="7.84" height="88.00" fill="#4477aa"><title>matrix: [8, 9.0); 8 matrices</title></rect>
+<rect x="326.18" y="640.00" width="7.84" height="33.00" fill="#ee6677"><title>hybrid: [8, 9.0); 3 matrices</title></rect>
+<text x="326.2" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">8</text>
+<rect x="340.27" y="651.00" width="7.84" height="22.00" fill="#4477aa"><title>matrix: [9, 10.0); 2 matrices</title></rect>
+<rect x="348.91" y="629.00" width="7.84" height="44.00" fill="#ee6677"><title>hybrid: [9, 10.0); 4 matrices</title></rect>
+<rect x="363.00" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [10, 11.0); 0 matrices</title></rect>
+<rect x="371.64" y="552.00" width="7.84" height="121.00" fill="#ee6677"><title>hybrid: [10, 11.0); 11 matrices</title></rect>
+<text x="371.6" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">10</text>
+<rect x="385.73" y="651.00" width="7.84" height="22.00" fill="#4477aa"><title>matrix: [11, 12.0); 2 matrices</title></rect>
+<rect x="394.36" y="508.00" width="7.84" height="165.00" fill="#ee6677"><title>hybrid: [11, 12.0); 15 matrices</title></rect>
+<rect x="408.45" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [12, 13.0); 0 matrices</title></rect>
+<rect x="417.09" y="552.00" width="7.84" height="121.00" fill="#ee6677"><title>hybrid: [12, 13.0); 11 matrices</title></rect>
+<text x="417.1" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">12</text>
+<rect x="431.18" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [13, 14.0); 0 matrices</title></rect>
+<rect x="439.82" y="563.00" width="7.84" height="110.00" fill="#ee6677"><title>hybrid: [13, 14.0); 10 matrices</title></rect>
+<rect x="453.91" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [14, 15.0); 0 matrices</title></rect>
+<rect x="462.55" y="607.00" width="7.84" height="66.00" fill="#ee6677"><title>hybrid: [14, 15.0); 6 matrices</title></rect>
+<text x="462.5" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">14</text>
+<rect x="476.64" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [15, 16.0); 0 matrices</title></rect>
+<rect x="485.27" y="662.00" width="7.84" height="11.00" fill="#ee6677"><title>hybrid: [15, 16.0); 1 matrices</title></rect>
+<rect x="499.36" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [16, 17.0); 0 matrices</title></rect>
+<rect x="508.00" y="662.00" width="7.84" height="11.00" fill="#ee6677"><title>hybrid: [16, 17.0); 1 matrices</title></rect>
+<text x="508.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">16</text>
+<rect x="522.09" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [17, 18.0); 0 matrices</title></rect>
+<rect x="530.73" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [17, 18.0); 0 matrices</title></rect>
+<rect x="544.82" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [18, 19.0); 0 matrices</title></rect>
+<rect x="553.45" y="662.00" width="7.84" height="11.00" fill="#ee6677"><title>hybrid: [18, 19.0); 1 matrices</title></rect>
+<text x="553.5" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">18</text>
+<rect x="567.55" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [19, 20.0); 0 matrices</title></rect>
+<rect x="576.18" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [19, 20.0); 0 matrices</title></rect>
+<rect x="590.27" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [20, 21.0); 0 matrices</title></rect>
+<rect x="598.91" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [20, 21.0); 0 matrices</title></rect>
+<text x="598.9" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">20</text>
+<rect x="613.00" y="673.00" width="7.84" height="0.00" fill="#4477aa"><title>matrix: [21, 22.0); 0 matrices</title></rect>
+<rect x="621.64" y="673.00" width="7.84" height="0.00" fill="#ee6677"><title>hybrid: [21, 22.0); 0 matrices</title></rect>
+<line x1="133" y1="453" x2="133" y2="673" stroke="#333"/>
+<line x1="133" y1="673" x2="633" y2="673" stroke="#333"/>
+<text x="383.0" y="703" text-anchor="middle" font-family="sans-serif" font-size="10">Minimum allowed-pair gap (kcal/mol)</text>
+<rect x="145" y="713" width="10" height="10" fill="#4477aa"/>
+<text x="160" y="722" font-family="sans-serif" font-size="9">matrix (n=64)</text>
+<rect x="365" y="713" width="10" height="10" fill="#ee6677"/>
+<text x="380" y="722" font-family="sans-serif" font-size="9">hybrid (n=64)</text>
+<text x="973.0" y="441" text-anchor="middle" font-family="sans-serif" font-size="14">T=60 °C: paired minimum-gap difference</text>
+<line x1="723" y1="673.0" x2="1223" y2="673.0" stroke="#ddd"/>
+<text x="716" y="677.0" text-anchor="end" font-family="sans-serif" font-size="9">0</text>
+<line x1="723" y1="618.0" x2="1223" y2="618.0" stroke="#ddd"/>
+<text x="716" y="622.0" text-anchor="end" font-family="sans-serif" font-size="9">9</text>
+<line x1="723" y1="563.0" x2="1223" y2="563.0" stroke="#ddd"/>
+<text x="716" y="567.0" text-anchor="end" font-family="sans-serif" font-size="9">18</text>
+<line x1="723" y1="508.0" x2="1223" y2="508.0" stroke="#ddd"/>
+<text x="716" y="512.0" text-anchor="end" font-family="sans-serif" font-size="9">27</text>
+<line x1="723" y1="453.0" x2="1223" y2="453.0" stroke="#ddd"/>
+<text x="716" y="457.0" text-anchor="end" font-family="sans-serif" font-size="9">36</text>
+<rect x="730.00" y="465.22" width="35.20" height="207.78" fill="#228833"><title>delta: [5, 6.0); 34 matrices</title></rect>
+<text x="748.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">5</text>
+<rect x="780.00" y="587.44" width="35.20" height="85.56" fill="#228833"><title>delta: [6, 7.0); 14 matrices</title></rect>
+<rect x="830.00" y="636.33" width="35.20" height="36.67" fill="#228833"><title>delta: [7, 8.0); 6 matrices</title></rect>
+<text x="848.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">7</text>
+<rect x="880.00" y="611.89" width="35.20" height="61.11" fill="#228833"><title>delta: [8, 9.0); 10 matrices</title></rect>
+<rect x="930.00" y="673.00" width="35.20" height="0.00" fill="#228833"><title>delta: [9, 10.0); 0 matrices</title></rect>
+<text x="948.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">9</text>
+<rect x="980.00" y="673.00" width="35.20" height="0.00" fill="#228833"><title>delta: [10, 11.0); 0 matrices</title></rect>
+<rect x="1030.00" y="673.00" width="35.20" height="0.00" fill="#228833"><title>delta: [11, 12.0); 0 matrices</title></rect>
+<text x="1048.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">11</text>
+<rect x="1080.00" y="673.00" width="35.20" height="0.00" fill="#228833"><title>delta: [12, 13.0); 0 matrices</title></rect>
+<rect x="1130.00" y="673.00" width="35.20" height="0.00" fill="#228833"><title>delta: [13, 14.0); 0 matrices</title></rect>
+<text x="1148.0" y="687" text-anchor="middle" font-family="sans-serif" font-size="8">13</text>
+<rect x="1180.00" y="673.00" width="35.20" height="0.00" fill="#228833"><title>delta: [14, 15.0); 0 matrices</title></rect>
+<line x1="723" y1="453" x2="723" y2="673" stroke="#333"/>
+<line x1="723" y1="673" x2="1223" y2="673" stroke="#333"/>
+<text x="973.0" y="703" text-anchor="middle" font-family="sans-serif" font-size="10">Hybrid minimum − Matrix minimum (kcal/mol)</text>
+<rect x="735" y="713" width="10" height="10" fill="#228833"/>
+<text x="750" y="722" font-family="sans-serif" font-size="9">delta (n=64)</text>
+</svg>

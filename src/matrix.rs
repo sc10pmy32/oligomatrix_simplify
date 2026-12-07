@@ -184,9 +184,9 @@ impl MatrixCalculator {
 
     /// Build a symmetric matrix using exact MFE for adjacent input indices.
     ///
-    /// Other off-diagonal cells use the simplified duplex fold, with exact
-    /// MFE recalculation when `simple_energy - gap` is lower than both
-    /// neighboring exact energies.
+    /// Other off-diagonal cells use the simplified duplex fold only when
+    /// `simple_energy - gap` is lower than both neighboring exact energies;
+    /// otherwise they are recalculated with exact MFE.
     pub fn hybrid_matrix(&mut self, sequences: &[String]) -> Result<EnergyMatrix, MatrixError> {
         self.hybrid_matrix_with_gap(sequences, hybrid_matrix::DEFAULT_HYBRID_GAP)
     }

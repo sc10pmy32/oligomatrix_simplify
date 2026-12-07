@@ -1,0 +1,417 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800">
+<rect width="100%" height="100%" fill="white"/>
+<text x="750" y="32" text-anchor="middle" font-family="sans-serif" font-size="20">Paired minimum gaps for every gap=5 error cell</text>
+<text x="750" y="56" text-anchor="middle" font-family="sans-serif" font-size="12">First 50 tilings; each pair is the same cell (i,j) with |Hybrid−Matrix| &gt; 5; sorted by Matrix gap ascending, then Hybrid gap descending</text>
+<text x="410.0" y="82" text-anchor="middle" font-family="sans-serif" font-size="16">T=37 °C</text>
+<line x1="85" y1="650.0" x2="735" y2="650.0" stroke="#ddd"/>
+<text x="77" y="654.0" text-anchor="end" font-family="sans-serif" font-size="10">0</text>
+<line x1="85" y1="540.0" x2="735" y2="540.0" stroke="#ddd"/>
+<text x="77" y="544.0" text-anchor="end" font-family="sans-serif" font-size="10">6</text>
+<line x1="85" y1="430.0" x2="735" y2="430.0" stroke="#ddd"/>
+<text x="77" y="434.0" text-anchor="end" font-family="sans-serif" font-size="10">12</text>
+<line x1="85" y1="320.0" x2="735" y2="320.0" stroke="#ddd"/>
+<text x="77" y="324.0" text-anchor="end" font-family="sans-serif" font-size="10">18</text>
+<line x1="85" y1="210.0" x2="735" y2="210.0" stroke="#ddd"/>
+<text x="77" y="214.0" text-anchor="end" font-family="sans-serif" font-size="10">24</text>
+<line x1="85" y1="100.0" x2="735" y2="100.0" stroke="#ddd"/>
+<text x="77" y="104.0" text-anchor="end" font-family="sans-serif" font-size="10">30</text>
+<rect x="86.012" y="523.500" width="1.527" height="126.500" fill="#4477aa"><title>Tiling 43, cell (15,15); Matrix minimum gap=6.9000 kcal/mol; paired Hybrid gap=14.8000</title></rect>
+<rect x="87.540" y="378.667" width="1.527" height="271.333" fill="#ee6677"><title>Tiling 43, cell (15,15); Hybrid minimum gap=14.8000 kcal/mol; paired Matrix gap=6.9000</title></rect>
+<rect x="89.564" y="490.500" width="1.527" height="159.500" fill="#4477aa"><title>Tiling 1, cell (5,5); Matrix minimum gap=8.7000 kcal/mol; paired Hybrid gap=16.9000</title></rect>
+<rect x="91.092" y="340.167" width="1.527" height="309.833" fill="#ee6677"><title>Tiling 1, cell (5,5); Hybrid minimum gap=16.9000 kcal/mol; paired Matrix gap=8.7000</title></rect>
+<rect x="93.116" y="485.000" width="1.527" height="165.000" fill="#4477aa"><title>Tiling 17, cell (16,16); Matrix minimum gap=9.0000 kcal/mol; paired Hybrid gap=14.7000</title></rect>
+<rect x="94.643" y="380.500" width="1.527" height="269.500" fill="#ee6677"><title>Tiling 17, cell (16,16); Hybrid minimum gap=14.7000 kcal/mol; paired Matrix gap=9.0000</title></rect>
+<rect x="96.668" y="475.833" width="1.527" height="174.167" fill="#4477aa"><title>Tiling 22, cell (13,13); Matrix minimum gap=9.5000 kcal/mol; paired Hybrid gap=17.6000</title></rect>
+<rect x="98.195" y="327.333" width="1.527" height="322.667" fill="#ee6677"><title>Tiling 22, cell (13,13); Hybrid minimum gap=17.6000 kcal/mol; paired Matrix gap=9.5000</title></rect>
+<rect x="100.220" y="472.167" width="1.527" height="177.833" fill="#4477aa"><title>Tiling 11, cell (3,3); Matrix minimum gap=9.7000 kcal/mol; paired Hybrid gap=15.5000</title></rect>
+<rect x="101.747" y="365.833" width="1.527" height="284.167" fill="#ee6677"><title>Tiling 11, cell (3,3); Hybrid minimum gap=15.5000 kcal/mol; paired Matrix gap=9.7000</title></rect>
+<rect x="103.772" y="470.333" width="1.527" height="179.667" fill="#4477aa"><title>Tiling 20, cell (5,5); Matrix minimum gap=9.8000 kcal/mol; paired Hybrid gap=19.6000</title></rect>
+<rect x="105.299" y="290.667" width="1.527" height="359.333" fill="#ee6677"><title>Tiling 20, cell (5,5); Hybrid minimum gap=19.6000 kcal/mol; paired Matrix gap=9.8000</title></rect>
+<rect x="107.324" y="464.833" width="1.527" height="185.167" fill="#4477aa"><title>Tiling 17, cell (5,5); Matrix minimum gap=10.1000 kcal/mol; paired Hybrid gap=17.9000</title></rect>
+<rect x="108.851" y="321.833" width="1.527" height="328.167" fill="#ee6677"><title>Tiling 17, cell (5,5); Hybrid minimum gap=17.9000 kcal/mol; paired Matrix gap=10.1000</title></rect>
+<rect x="110.876" y="464.833" width="1.527" height="185.167" fill="#4477aa"><title>Tiling 50, cell (3,3); Matrix minimum gap=10.1000 kcal/mol; paired Hybrid gap=16.1000</title></rect>
+<rect x="112.403" y="354.833" width="1.527" height="295.167" fill="#ee6677"><title>Tiling 50, cell (3,3); Hybrid minimum gap=16.1000 kcal/mol; paired Matrix gap=10.1000</title></rect>
+<rect x="114.428" y="461.167" width="1.527" height="188.833" fill="#4477aa"><title>Tiling 23, cell (5,5); Matrix minimum gap=10.3000 kcal/mol; paired Hybrid gap=18.1000</title></rect>
+<rect x="115.955" y="318.167" width="1.527" height="331.833" fill="#ee6677"><title>Tiling 23, cell (5,5); Hybrid minimum gap=18.1000 kcal/mol; paired Matrix gap=10.3000</title></rect>
+<rect x="117.980" y="453.833" width="1.527" height="196.167" fill="#4477aa"><title>Tiling 42, cell (8,8); Matrix minimum gap=10.7000 kcal/mol; paired Hybrid gap=16.7000</title></rect>
+<rect x="119.507" y="343.833" width="1.527" height="306.167" fill="#ee6677"><title>Tiling 42, cell (8,8); Hybrid minimum gap=16.7000 kcal/mol; paired Matrix gap=10.7000</title></rect>
+<rect x="121.531" y="453.833" width="1.527" height="196.167" fill="#4477aa"><title>Tiling 39, cell (5,5); Matrix minimum gap=10.7000 kcal/mol; paired Hybrid gap=18.1000</title></rect>
+<rect x="123.059" y="318.167" width="1.527" height="331.833" fill="#ee6677"><title>Tiling 39, cell (5,5); Hybrid minimum gap=18.1000 kcal/mol; paired Matrix gap=10.7000</title></rect>
+<rect x="125.083" y="452.000" width="1.527" height="198.000" fill="#4477aa"><title>Tiling 24, cell (8,8); Matrix minimum gap=10.8000 kcal/mol; paired Hybrid gap=16.8000</title></rect>
+<rect x="126.611" y="342.000" width="1.527" height="308.000" fill="#ee6677"><title>Tiling 24, cell (8,8); Hybrid minimum gap=16.8000 kcal/mol; paired Matrix gap=10.8000</title></rect>
+<rect x="128.635" y="452.000" width="1.527" height="198.000" fill="#4477aa"><title>Tiling 35, cell (12,12); Matrix minimum gap=10.8000 kcal/mol; paired Hybrid gap=17.4000</title></rect>
+<rect x="130.163" y="331.000" width="1.527" height="319.000" fill="#ee6677"><title>Tiling 35, cell (12,12); Hybrid minimum gap=17.4000 kcal/mol; paired Matrix gap=10.8000</title></rect>
+<rect x="132.187" y="450.167" width="1.527" height="199.833" fill="#4477aa"><title>Tiling 5, cell (5,5); Matrix minimum gap=10.9000 kcal/mol; paired Hybrid gap=18.7000</title></rect>
+<rect x="133.714" y="307.167" width="1.527" height="342.833" fill="#ee6677"><title>Tiling 5, cell (5,5); Hybrid minimum gap=18.7000 kcal/mol; paired Matrix gap=10.9000</title></rect>
+<rect x="135.739" y="444.667" width="1.527" height="205.333" fill="#4477aa"><title>Tiling 10, cell (16,16); Matrix minimum gap=11.2000 kcal/mol; paired Hybrid gap=19.5000</title></rect>
+<rect x="137.266" y="292.500" width="1.527" height="357.500" fill="#ee6677"><title>Tiling 10, cell (16,16); Hybrid minimum gap=19.5000 kcal/mol; paired Matrix gap=11.2000</title></rect>
+<rect x="139.291" y="442.833" width="1.527" height="207.167" fill="#4477aa"><title>Tiling 9, cell (5,5); Matrix minimum gap=11.3000 kcal/mol; paired Hybrid gap=19.5000</title></rect>
+<rect x="140.818" y="292.500" width="1.527" height="357.500" fill="#ee6677"><title>Tiling 9, cell (5,5); Hybrid minimum gap=19.5000 kcal/mol; paired Matrix gap=11.3000</title></rect>
+<rect x="142.843" y="441.000" width="1.527" height="209.000" fill="#4477aa"><title>Tiling 22, cell (2,2); Matrix minimum gap=11.4000 kcal/mol; paired Hybrid gap=16.6000</title></rect>
+<rect x="144.370" y="345.667" width="1.527" height="304.333" fill="#ee6677"><title>Tiling 22, cell (2,2); Hybrid minimum gap=16.6000 kcal/mol; paired Matrix gap=11.4000</title></rect>
+<rect x="146.395" y="441.000" width="1.527" height="209.000" fill="#4477aa"><title>Tiling 18, cell (5,5); Matrix minimum gap=11.4000 kcal/mol; paired Hybrid gap=19.2000</title></rect>
+<rect x="147.922" y="298.000" width="1.527" height="352.000" fill="#ee6677"><title>Tiling 18, cell (5,5); Hybrid minimum gap=19.2000 kcal/mol; paired Matrix gap=11.4000</title></rect>
+<rect x="149.947" y="437.333" width="1.527" height="212.667" fill="#4477aa"><title>Tiling 40, cell (3,3); Matrix minimum gap=11.6000 kcal/mol; paired Hybrid gap=19.0000</title></rect>
+<rect x="151.474" y="301.667" width="1.527" height="348.333" fill="#ee6677"><title>Tiling 40, cell (3,3); Hybrid minimum gap=19.0000 kcal/mol; paired Matrix gap=11.6000</title></rect>
+<rect x="153.499" y="437.333" width="1.527" height="212.667" fill="#4477aa"><title>Tiling 50, cell (2,2); Matrix minimum gap=11.6000 kcal/mol; paired Hybrid gap=18.1000</title></rect>
+<rect x="155.026" y="318.167" width="1.527" height="331.833" fill="#ee6677"><title>Tiling 50, cell (2,2); Hybrid minimum gap=18.1000 kcal/mol; paired Matrix gap=11.6000</title></rect>
+<rect x="157.051" y="435.500" width="1.527" height="214.500" fill="#4477aa"><title>Tiling 22, cell (8,8); Matrix minimum gap=11.7000 kcal/mol; paired Hybrid gap=17.7000</title></rect>
+<rect x="158.578" y="325.500" width="1.527" height="324.500" fill="#ee6677"><title>Tiling 22, cell (8,8); Hybrid minimum gap=17.7000 kcal/mol; paired Matrix gap=11.7000</title></rect>
+<rect x="160.602" y="435.500" width="1.527" height="214.500" fill="#4477aa"><title>Tiling 28, cell (5,5); Matrix minimum gap=11.7000 kcal/mol; paired Hybrid gap=19.9000</title></rect>
+<rect x="162.130" y="285.167" width="1.527" height="364.833" fill="#ee6677"><title>Tiling 28, cell (5,5); Hybrid minimum gap=19.9000 kcal/mol; paired Matrix gap=11.7000</title></rect>
+<rect x="164.154" y="431.833" width="1.527" height="218.167" fill="#4477aa"><title>Tiling 47, cell (8,8); Matrix minimum gap=11.9000 kcal/mol; paired Hybrid gap=17.9000</title></rect>
+<rect x="165.682" y="321.833" width="1.527" height="328.167" fill="#ee6677"><title>Tiling 47, cell (8,8); Hybrid minimum gap=17.9000 kcal/mol; paired Matrix gap=11.9000</title></rect>
+<rect x="167.706" y="430.000" width="1.527" height="220.000" fill="#4477aa"><title>Tiling 27, cell (14,14); Matrix minimum gap=12.0000 kcal/mol; paired Hybrid gap=22.2000</title></rect>
+<rect x="169.234" y="243.000" width="1.527" height="407.000" fill="#ee6677"><title>Tiling 27, cell (14,14); Hybrid minimum gap=22.2000 kcal/mol; paired Matrix gap=12.0000</title></rect>
+<rect x="171.258" y="428.167" width="1.527" height="221.833" fill="#4477aa"><title>Tiling 24, cell (5,5); Matrix minimum gap=12.1000 kcal/mol; paired Hybrid gap=19.9000</title></rect>
+<rect x="172.786" y="285.167" width="1.527" height="364.833" fill="#ee6677"><title>Tiling 24, cell (5,5); Hybrid minimum gap=19.9000 kcal/mol; paired Matrix gap=12.1000</title></rect>
+<rect x="174.810" y="424.500" width="1.527" height="225.500" fill="#4477aa"><title>Tiling 23, cell (3,3); Matrix minimum gap=12.3000 kcal/mol; paired Hybrid gap=19.1000</title></rect>
+<rect x="176.337" y="299.833" width="1.527" height="350.167" fill="#ee6677"><title>Tiling 23, cell (3,3); Hybrid minimum gap=19.1000 kcal/mol; paired Matrix gap=12.3000</title></rect>
+<rect x="178.362" y="424.500" width="1.527" height="225.500" fill="#4477aa"><title>Tiling 14, cell (8,8); Matrix minimum gap=12.3000 kcal/mol; paired Hybrid gap=18.3000</title></rect>
+<rect x="179.889" y="314.500" width="1.527" height="335.500" fill="#ee6677"><title>Tiling 14, cell (8,8); Hybrid minimum gap=18.3000 kcal/mol; paired Matrix gap=12.3000</title></rect>
+<rect x="181.914" y="424.500" width="1.527" height="225.500" fill="#4477aa"><title>Tiling 43, cell (3,3); Matrix minimum gap=12.3000 kcal/mol; paired Hybrid gap=18.1000</title></rect>
+<rect x="183.441" y="318.167" width="1.527" height="331.833" fill="#ee6677"><title>Tiling 43, cell (3,3); Hybrid minimum gap=18.1000 kcal/mol; paired Matrix gap=12.3000</title></rect>
+<rect x="185.466" y="422.667" width="1.527" height="227.333" fill="#4477aa"><title>Tiling 19, cell (5,5); Matrix minimum gap=12.4000 kcal/mol; paired Hybrid gap=20.2000</title></rect>
+<rect x="186.993" y="279.667" width="1.527" height="370.333" fill="#ee6677"><title>Tiling 19, cell (5,5); Hybrid minimum gap=20.2000 kcal/mol; paired Matrix gap=12.4000</title></rect>
+<rect x="189.018" y="419.000" width="1.527" height="231.000" fill="#4477aa"><title>Tiling 22, cell (3,3); Matrix minimum gap=12.6000 kcal/mol; paired Hybrid gap=18.4000</title></rect>
+<rect x="190.545" y="312.667" width="1.527" height="337.333" fill="#ee6677"><title>Tiling 22, cell (3,3); Hybrid minimum gap=18.4000 kcal/mol; paired Matrix gap=12.6000</title></rect>
+<rect x="192.570" y="417.167" width="1.527" height="232.833" fill="#4477aa"><title>Tiling 49, cell (8,8); Matrix minimum gap=12.7000 kcal/mol; paired Hybrid gap=18.3000</title></rect>
+<rect x="194.097" y="314.500" width="1.527" height="335.500" fill="#ee6677"><title>Tiling 49, cell (8,8); Hybrid minimum gap=18.3000 kcal/mol; paired Matrix gap=12.7000</title></rect>
+<rect x="196.122" y="415.333" width="1.527" height="234.667" fill="#4477aa"><title>Tiling 44, cell (3,3); Matrix minimum gap=12.8000 kcal/mol; paired Hybrid gap=19.6000</title></rect>
+<rect x="197.649" y="290.667" width="1.527" height="359.333" fill="#ee6677"><title>Tiling 44, cell (3,3); Hybrid minimum gap=19.6000 kcal/mol; paired Matrix gap=12.8000</title></rect>
+<rect x="199.673" y="415.333" width="1.527" height="234.667" fill="#4477aa"><title>Tiling 9, cell (17,17); Matrix minimum gap=12.8000 kcal/mol; paired Hybrid gap=18.4000</title></rect>
+<rect x="201.201" y="312.667" width="1.527" height="337.333" fill="#ee6677"><title>Tiling 9, cell (17,17); Hybrid minimum gap=18.4000 kcal/mol; paired Matrix gap=12.8000</title></rect>
+<rect x="203.225" y="415.333" width="1.527" height="234.667" fill="#4477aa"><title>Tiling 34, cell (16,16); Matrix minimum gap=12.8000 kcal/mol; paired Hybrid gap=18.6000</title></rect>
+<rect x="204.753" y="309.000" width="1.527" height="341.000" fill="#ee6677"><title>Tiling 34, cell (16,16); Hybrid minimum gap=18.6000 kcal/mol; paired Matrix gap=12.8000</title></rect>
+<rect x="206.777" y="413.500" width="1.527" height="236.500" fill="#4477aa"><title>Tiling 37, cell (2,2); Matrix minimum gap=12.9000 kcal/mol; paired Hybrid gap=23.2000</title></rect>
+<rect x="208.305" y="224.667" width="1.527" height="425.333" fill="#ee6677"><title>Tiling 37, cell (2,2); Hybrid minimum gap=23.2000 kcal/mol; paired Matrix gap=12.9000</title></rect>
+<rect x="210.329" y="413.500" width="1.527" height="236.500" fill="#4477aa"><title>Tiling 9, cell (3,3); Matrix minimum gap=12.9000 kcal/mol; paired Hybrid gap=18.7000</title></rect>
+<rect x="211.857" y="307.167" width="1.527" height="342.833" fill="#ee6677"><title>Tiling 9, cell (3,3); Hybrid minimum gap=18.7000 kcal/mol; paired Matrix gap=12.9000</title></rect>
+<rect x="213.881" y="413.500" width="1.527" height="236.500" fill="#4477aa"><title>Tiling 14, cell (5,5); Matrix minimum gap=12.9000 kcal/mol; paired Hybrid gap=20.7000</title></rect>
+<rect x="215.408" y="270.500" width="1.527" height="379.500" fill="#ee6677"><title>Tiling 14, cell (5,5); Hybrid minimum gap=20.7000 kcal/mol; paired Matrix gap=12.9000</title></rect>
+<rect x="217.433" y="413.500" width="1.527" height="236.500" fill="#4477aa"><title>Tiling 42, cell (5,5); Matrix minimum gap=12.9000 kcal/mol; paired Hybrid gap=18.3000</title></rect>
+<rect x="218.960" y="314.500" width="1.527" height="335.500" fill="#ee6677"><title>Tiling 42, cell (5,5); Hybrid minimum gap=18.3000 kcal/mol; paired Matrix gap=12.9000</title></rect>
+<rect x="220.985" y="408.000" width="1.527" height="242.000" fill="#4477aa"><title>Tiling 49, cell (14,14); Matrix minimum gap=13.2000 kcal/mol; paired Hybrid gap=19.8000</title></rect>
+<rect x="222.512" y="287.000" width="1.527" height="363.000" fill="#ee6677"><title>Tiling 49, cell (14,14); Hybrid minimum gap=19.8000 kcal/mol; paired Matrix gap=13.2000</title></rect>
+<rect x="224.537" y="406.167" width="1.527" height="243.833" fill="#4477aa"><title>Tiling 29, cell (3,3); Matrix minimum gap=13.3000 kcal/mol; paired Hybrid gap=19.1000</title></rect>
+<rect x="226.064" y="299.833" width="1.527" height="350.167" fill="#ee6677"><title>Tiling 29, cell (3,3); Hybrid minimum gap=19.1000 kcal/mol; paired Matrix gap=13.3000</title></rect>
+<rect x="228.089" y="404.333" width="1.527" height="245.667" fill="#4477aa"><title>Tiling 42, cell (13,13); Matrix minimum gap=13.4000 kcal/mol; paired Hybrid gap=21.5000</title></rect>
+<rect x="229.616" y="255.833" width="1.527" height="394.167" fill="#ee6677"><title>Tiling 42, cell (13,13); Hybrid minimum gap=21.5000 kcal/mol; paired Matrix gap=13.4000</title></rect>
+<rect x="231.641" y="400.667" width="1.527" height="249.333" fill="#4477aa"><title>Tiling 17, cell (13,13); Matrix minimum gap=13.6000 kcal/mol; paired Hybrid gap=21.7000</title></rect>
+<rect x="233.168" y="252.167" width="1.527" height="397.833" fill="#ee6677"><title>Tiling 17, cell (13,13); Hybrid minimum gap=21.7000 kcal/mol; paired Matrix gap=13.6000</title></rect>
+<rect x="235.193" y="398.833" width="1.527" height="251.167" fill="#4477aa"><title>Tiling 32, cell (3,3); Matrix minimum gap=13.7000 kcal/mol; paired Hybrid gap=20.1000</title></rect>
+<rect x="236.720" y="281.500" width="1.527" height="368.500" fill="#ee6677"><title>Tiling 32, cell (3,3); Hybrid minimum gap=20.1000 kcal/mol; paired Matrix gap=13.7000</title></rect>
+<rect x="238.745" y="397.000" width="1.527" height="253.000" fill="#4477aa"><title>Tiling 6, cell (13,13); Matrix minimum gap=13.8000 kcal/mol; paired Hybrid gap=21.9000</title></rect>
+<rect x="240.272" y="248.500" width="1.527" height="401.500" fill="#ee6677"><title>Tiling 6, cell (13,13); Hybrid minimum gap=21.9000 kcal/mol; paired Matrix gap=13.8000</title></rect>
+<rect x="242.296" y="397.000" width="1.527" height="253.000" fill="#4477aa"><title>Tiling 20, cell (3,3); Matrix minimum gap=13.8000 kcal/mol; paired Hybrid gap=19.4000</title></rect>
+<rect x="243.824" y="294.333" width="1.527" height="355.667" fill="#ee6677"><title>Tiling 20, cell (3,3); Hybrid minimum gap=19.4000 kcal/mol; paired Matrix gap=13.8000</title></rect>
+<rect x="245.848" y="397.000" width="1.527" height="253.000" fill="#4477aa"><title>Tiling 41, cell (14,14); Matrix minimum gap=13.8000 kcal/mol; paired Hybrid gap=20.4000</title></rect>
+<rect x="247.376" y="276.000" width="1.527" height="374.000" fill="#ee6677"><title>Tiling 41, cell (14,14); Hybrid minimum gap=20.4000 kcal/mol; paired Matrix gap=13.8000</title></rect>
+<rect x="249.400" y="393.333" width="1.527" height="256.667" fill="#4477aa"><title>Tiling 11, cell (5,5); Matrix minimum gap=14.0000 kcal/mol; paired Hybrid gap=20.4000</title></rect>
+<rect x="250.928" y="276.000" width="1.527" height="374.000" fill="#ee6677"><title>Tiling 11, cell (5,5); Hybrid minimum gap=20.4000 kcal/mol; paired Matrix gap=14.0000</title></rect>
+<rect x="252.952" y="393.333" width="1.527" height="256.667" fill="#4477aa"><title>Tiling 41, cell (3,3); Matrix minimum gap=14.0000 kcal/mol; paired Hybrid gap=19.8000</title></rect>
+<rect x="254.480" y="287.000" width="1.527" height="363.000" fill="#ee6677"><title>Tiling 41, cell (3,3); Hybrid minimum gap=19.8000 kcal/mol; paired Matrix gap=14.0000</title></rect>
+<rect x="256.504" y="391.500" width="1.527" height="258.500" fill="#4477aa"><title>Tiling 13, cell (3,3); Matrix minimum gap=14.1000 kcal/mol; paired Hybrid gap=19.9000</title></rect>
+<rect x="258.031" y="285.167" width="1.527" height="364.833" fill="#ee6677"><title>Tiling 13, cell (3,3); Hybrid minimum gap=19.9000 kcal/mol; paired Matrix gap=14.1000</title></rect>
+<rect x="260.056" y="389.667" width="1.527" height="260.333" fill="#4477aa"><title>Tiling 12, cell (14,14); Matrix minimum gap=14.2000 kcal/mol; paired Hybrid gap=20.8000</title></rect>
+<rect x="261.583" y="268.667" width="1.527" height="381.333" fill="#ee6677"><title>Tiling 12, cell (14,14); Hybrid minimum gap=20.8000 kcal/mol; paired Matrix gap=14.2000</title></rect>
+<rect x="263.608" y="389.667" width="1.527" height="260.333" fill="#4477aa"><title>Tiling 50, cell (5,5); Matrix minimum gap=14.2000 kcal/mol; paired Hybrid gap=20.6000</title></rect>
+<rect x="265.135" y="272.333" width="1.527" height="377.667" fill="#ee6677"><title>Tiling 50, cell (5,5); Hybrid minimum gap=20.6000 kcal/mol; paired Matrix gap=14.2000</title></rect>
+<rect x="267.160" y="387.833" width="1.527" height="262.167" fill="#4477aa"><title>Tiling 7, cell (2,2); Matrix minimum gap=14.3000 kcal/mol; paired Hybrid gap=22.5000</title></rect>
+<rect x="268.687" y="237.500" width="1.527" height="412.500" fill="#ee6677"><title>Tiling 7, cell (2,2); Hybrid minimum gap=22.5000 kcal/mol; paired Matrix gap=14.3000</title></rect>
+<rect x="270.712" y="387.833" width="1.527" height="262.167" fill="#4477aa"><title>Tiling 6, cell (2,2); Matrix minimum gap=14.3000 kcal/mol; paired Hybrid gap=20.7000</title></rect>
+<rect x="272.239" y="270.500" width="1.527" height="379.500" fill="#ee6677"><title>Tiling 6, cell (2,2); Hybrid minimum gap=20.7000 kcal/mol; paired Matrix gap=14.3000</title></rect>
+<rect x="274.264" y="386.000" width="1.527" height="264.000" fill="#4477aa"><title>Tiling 1, cell (3,3); Matrix minimum gap=14.4000 kcal/mol; paired Hybrid gap=20.2000</title></rect>
+<rect x="275.791" y="279.667" width="1.527" height="370.333" fill="#ee6677"><title>Tiling 1, cell (3,3); Hybrid minimum gap=20.2000 kcal/mol; paired Matrix gap=14.4000</title></rect>
+<rect x="277.816" y="386.000" width="1.527" height="264.000" fill="#4477aa"><title>Tiling 35, cell (2,2); Matrix minimum gap=14.4000 kcal/mol; paired Hybrid gap=20.0000</title></rect>
+<rect x="279.343" y="283.333" width="1.527" height="366.667" fill="#ee6677"><title>Tiling 35, cell (2,2); Hybrid minimum gap=20.0000 kcal/mol; paired Matrix gap=14.4000</title></rect>
+<rect x="281.367" y="384.167" width="1.527" height="265.833" fill="#4477aa"><title>Tiling 30, cell (3,3); Matrix minimum gap=14.5000 kcal/mol; paired Hybrid gap=21.3000</title></rect>
+<rect x="282.895" y="259.500" width="1.527" height="390.500" fill="#ee6677"><title>Tiling 30, cell (3,3); Hybrid minimum gap=21.3000 kcal/mol; paired Matrix gap=14.5000</title></rect>
+<rect x="284.919" y="384.167" width="1.527" height="265.833" fill="#4477aa"><title>Tiling 16, cell (14,14); Matrix minimum gap=14.5000 kcal/mol; paired Hybrid gap=21.1000</title></rect>
+<rect x="286.447" y="263.167" width="1.527" height="386.833" fill="#ee6677"><title>Tiling 16, cell (14,14); Hybrid minimum gap=21.1000 kcal/mol; paired Matrix gap=14.5000</title></rect>
+<rect x="288.471" y="384.167" width="1.527" height="265.833" fill="#4477aa"><title>Tiling 33, cell (5,5); Matrix minimum gap=14.5000 kcal/mol; paired Hybrid gap=20.9000</title></rect>
+<rect x="289.999" y="266.833" width="1.527" height="383.167" fill="#ee6677"><title>Tiling 33, cell (5,5); Hybrid minimum gap=20.9000 kcal/mol; paired Matrix gap=14.5000</title></rect>
+<rect x="292.023" y="384.167" width="1.527" height="265.833" fill="#4477aa"><title>Tiling 15, cell (7,7); Matrix minimum gap=14.5000 kcal/mol; paired Hybrid gap=19.7000</title></rect>
+<rect x="293.551" y="288.833" width="1.527" height="361.167" fill="#ee6677"><title>Tiling 15, cell (7,7); Hybrid minimum gap=19.7000 kcal/mol; paired Matrix gap=14.5000</title></rect>
+<rect x="295.575" y="384.167" width="1.527" height="265.833" fill="#4477aa"><title>Tiling 49, cell (15,15); Matrix minimum gap=14.5000 kcal/mol; paired Hybrid gap=19.6000</title></rect>
+<rect x="297.102" y="290.667" width="1.527" height="359.333" fill="#ee6677"><title>Tiling 49, cell (15,15); Hybrid minimum gap=19.6000 kcal/mol; paired Matrix gap=14.5000</title></rect>
+<rect x="299.127" y="380.500" width="1.527" height="269.500" fill="#4477aa"><title>Tiling 11, cell (2,2); Matrix minimum gap=14.7000 kcal/mol; paired Hybrid gap=20.2000</title></rect>
+<rect x="300.654" y="279.667" width="1.527" height="370.333" fill="#ee6677"><title>Tiling 11, cell (2,2); Hybrid minimum gap=20.2000 kcal/mol; paired Matrix gap=14.7000</title></rect>
+<rect x="302.679" y="380.500" width="1.527" height="269.500" fill="#4477aa"><title>Tiling 8, cell (2,2); Matrix minimum gap=14.7000 kcal/mol; paired Hybrid gap=22.9000</title></rect>
+<rect x="304.206" y="230.167" width="1.527" height="419.833" fill="#ee6677"><title>Tiling 8, cell (2,2); Hybrid minimum gap=22.9000 kcal/mol; paired Matrix gap=14.7000</title></rect>
+<rect x="306.231" y="375.000" width="1.527" height="275.000" fill="#4477aa"><title>Tiling 47, cell (5,5); Matrix minimum gap=15.0000 kcal/mol; paired Hybrid gap=21.4000</title></rect>
+<rect x="307.758" y="257.667" width="1.527" height="392.333" fill="#ee6677"><title>Tiling 47, cell (5,5); Hybrid minimum gap=21.4000 kcal/mol; paired Matrix gap=15.0000</title></rect>
+<rect x="309.783" y="375.000" width="1.527" height="275.000" fill="#4477aa"><title>Tiling 49, cell (3,3); Matrix minimum gap=15.0000 kcal/mol; paired Hybrid gap=20.8000</title></rect>
+<rect x="311.310" y="268.667" width="1.527" height="381.333" fill="#ee6677"><title>Tiling 49, cell (3,3); Hybrid minimum gap=20.8000 kcal/mol; paired Matrix gap=15.0000</title></rect>
+<rect x="313.335" y="373.167" width="1.527" height="276.833" fill="#4477aa"><title>Tiling 49, cell (18,18); Matrix minimum gap=15.1000 kcal/mol; paired Hybrid gap=21.6000</title></rect>
+<rect x="314.862" y="254.000" width="1.527" height="396.000" fill="#ee6677"><title>Tiling 49, cell (18,18); Hybrid minimum gap=21.6000 kcal/mol; paired Matrix gap=15.1000</title></rect>
+<rect x="316.887" y="371.333" width="1.527" height="278.667" fill="#4477aa"><title>Tiling 18, cell (8,8); Matrix minimum gap=15.2000 kcal/mol; paired Hybrid gap=21.2000</title></rect>
+<rect x="318.414" y="261.333" width="1.527" height="388.667" fill="#ee6677"><title>Tiling 18, cell (8,8); Hybrid minimum gap=21.2000 kcal/mol; paired Matrix gap=15.2000</title></rect>
+<rect x="320.439" y="371.333" width="1.527" height="278.667" fill="#4477aa"><title>Tiling 26, cell (8,8); Matrix minimum gap=15.2000 kcal/mol; paired Hybrid gap=21.2000</title></rect>
+<rect x="321.966" y="261.333" width="1.527" height="388.667" fill="#ee6677"><title>Tiling 26, cell (8,8); Hybrid minimum gap=21.2000 kcal/mol; paired Matrix gap=15.2000</title></rect>
+<rect x="323.990" y="369.500" width="1.527" height="280.500" fill="#4477aa"><title>Tiling 12, cell (3,3); Matrix minimum gap=15.3000 kcal/mol; paired Hybrid gap=20.9000</title></rect>
+<rect x="325.518" y="266.833" width="1.527" height="383.167" fill="#ee6677"><title>Tiling 12, cell (3,3); Hybrid minimum gap=20.9000 kcal/mol; paired Matrix gap=15.3000</title></rect>
+<rect x="327.542" y="367.667" width="1.527" height="282.333" fill="#4477aa"><title>Tiling 31, cell (3,3); Matrix minimum gap=15.4000 kcal/mol; paired Hybrid gap=21.0000</title></rect>
+<rect x="329.070" y="265.000" width="1.527" height="385.000" fill="#ee6677"><title>Tiling 31, cell (3,3); Hybrid minimum gap=21.0000 kcal/mol; paired Matrix gap=15.4000</title></rect>
+<rect x="331.094" y="365.833" width="1.527" height="284.167" fill="#4477aa"><title>Tiling 46, cell (8,8); Matrix minimum gap=15.5000 kcal/mol; paired Hybrid gap=21.5000</title></rect>
+<rect x="332.622" y="255.833" width="1.527" height="394.167" fill="#ee6677"><title>Tiling 46, cell (8,8); Hybrid minimum gap=21.5000 kcal/mol; paired Matrix gap=15.5000</title></rect>
+<rect x="334.646" y="365.833" width="1.527" height="284.167" fill="#4477aa"><title>Tiling 14, cell (3,3); Matrix minimum gap=15.5000 kcal/mol; paired Hybrid gap=22.1000</title></rect>
+<rect x="336.173" y="244.833" width="1.527" height="405.167" fill="#ee6677"><title>Tiling 14, cell (3,3); Hybrid minimum gap=22.1000 kcal/mol; paired Matrix gap=15.5000</title></rect>
+<rect x="338.198" y="362.167" width="1.527" height="287.833" fill="#4477aa"><title>Tiling 18, cell (2,2); Matrix minimum gap=15.7000 kcal/mol; paired Hybrid gap=21.8000</title></rect>
+<rect x="339.725" y="250.333" width="1.527" height="399.667" fill="#ee6677"><title>Tiling 18, cell (2,2); Hybrid minimum gap=21.8000 kcal/mol; paired Matrix gap=15.7000</title></rect>
+<rect x="341.750" y="362.167" width="1.527" height="287.833" fill="#4477aa"><title>Tiling 31, cell (5,5); Matrix minimum gap=15.7000 kcal/mol; paired Hybrid gap=23.4000</title></rect>
+<rect x="343.277" y="221.000" width="1.527" height="429.000" fill="#ee6677"><title>Tiling 31, cell (5,5); Hybrid minimum gap=23.4000 kcal/mol; paired Matrix gap=15.7000</title></rect>
+<rect x="345.302" y="362.167" width="1.527" height="287.833" fill="#4477aa"><title>Tiling 49, cell (2,2); Matrix minimum gap=15.7000 kcal/mol; paired Hybrid gap=22.4000</title></rect>
+<rect x="346.829" y="239.333" width="1.527" height="410.667" fill="#ee6677"><title>Tiling 49, cell (2,2); Hybrid minimum gap=22.4000 kcal/mol; paired Matrix gap=15.7000</title></rect>
+<rect x="348.854" y="360.333" width="1.527" height="289.667" fill="#4477aa"><title>Tiling 15, cell (2,2); Matrix minimum gap=15.8000 kcal/mol; paired Hybrid gap=23.0000</title></rect>
+<rect x="350.381" y="228.333" width="1.527" height="421.667" fill="#ee6677"><title>Tiling 15, cell (2,2); Hybrid minimum gap=23.0000 kcal/mol; paired Matrix gap=15.8000</title></rect>
+<rect x="352.406" y="360.333" width="1.527" height="289.667" fill="#4477aa"><title>Tiling 33, cell (3,3); Matrix minimum gap=15.8000 kcal/mol; paired Hybrid gap=21.4000</title></rect>
+<rect x="353.933" y="257.667" width="1.527" height="392.333" fill="#ee6677"><title>Tiling 33, cell (3,3); Hybrid minimum gap=21.4000 kcal/mol; paired Matrix gap=15.8000</title></rect>
+<rect x="355.958" y="360.333" width="1.527" height="289.667" fill="#4477aa"><title>Tiling 3, cell (5,5); Matrix minimum gap=15.8000 kcal/mol; paired Hybrid gap=21.0000</title></rect>
+<rect x="357.485" y="265.000" width="1.527" height="385.000" fill="#ee6677"><title>Tiling 3, cell (5,5); Hybrid minimum gap=21.0000 kcal/mol; paired Matrix gap=15.8000</title></rect>
+<rect x="359.510" y="358.500" width="1.527" height="291.500" fill="#4477aa"><title>Tiling 26, cell (3,3); Matrix minimum gap=15.9000 kcal/mol; paired Hybrid gap=21.7000</title></rect>
+<rect x="361.037" y="252.167" width="1.527" height="397.833" fill="#ee6677"><title>Tiling 26, cell (3,3); Hybrid minimum gap=21.7000 kcal/mol; paired Matrix gap=15.9000</title></rect>
+<rect x="363.061" y="358.500" width="1.527" height="291.500" fill="#4477aa"><title>Tiling 39, cell (4,4); Matrix minimum gap=15.9000 kcal/mol; paired Hybrid gap=22.0000</title></rect>
+<rect x="364.589" y="246.667" width="1.527" height="403.333" fill="#ee6677"><title>Tiling 39, cell (4,4); Hybrid minimum gap=22.0000 kcal/mol; paired Matrix gap=15.9000</title></rect>
+<rect x="366.613" y="358.500" width="1.527" height="291.500" fill="#4477aa"><title>Tiling 16, cell (5,5); Matrix minimum gap=15.9000 kcal/mol; paired Hybrid gap=22.3000</title></rect>
+<rect x="368.141" y="241.167" width="1.527" height="408.833" fill="#ee6677"><title>Tiling 16, cell (5,5); Hybrid minimum gap=22.3000 kcal/mol; paired Matrix gap=15.9000</title></rect>
+<rect x="370.165" y="358.500" width="1.527" height="291.500" fill="#4477aa"><title>Tiling 24, cell (2,2); Matrix minimum gap=15.9000 kcal/mol; paired Hybrid gap=21.2000</title></rect>
+<rect x="371.693" y="261.333" width="1.527" height="388.667" fill="#ee6677"><title>Tiling 24, cell (2,2); Hybrid minimum gap=21.2000 kcal/mol; paired Matrix gap=15.9000</title></rect>
+<rect x="373.717" y="356.667" width="1.527" height="293.333" fill="#4477aa"><title>Tiling 15, cell (5,5); Matrix minimum gap=16.0000 kcal/mol; paired Hybrid gap=21.6000</title></rect>
+<rect x="375.245" y="254.000" width="1.527" height="396.000" fill="#ee6677"><title>Tiling 15, cell (5,5); Hybrid minimum gap=21.6000 kcal/mol; paired Matrix gap=16.0000</title></rect>
+<rect x="377.269" y="353.000" width="1.527" height="297.000" fill="#4477aa"><title>Tiling 28, cell (2,2); Matrix minimum gap=16.2000 kcal/mol; paired Hybrid gap=25.4000</title></rect>
+<rect x="378.796" y="184.333" width="1.527" height="465.667" fill="#ee6677"><title>Tiling 28, cell (2,2); Hybrid minimum gap=25.4000 kcal/mol; paired Matrix gap=16.2000</title></rect>
+<rect x="380.821" y="353.000" width="1.527" height="297.000" fill="#4477aa"><title>Tiling 19, cell (3,3); Matrix minimum gap=16.2000 kcal/mol; paired Hybrid gap=21.6000</title></rect>
+<rect x="382.348" y="254.000" width="1.527" height="396.000" fill="#ee6677"><title>Tiling 19, cell (3,3); Hybrid minimum gap=21.6000 kcal/mol; paired Matrix gap=16.2000</title></rect>
+<rect x="384.373" y="351.167" width="1.527" height="298.833" fill="#4477aa"><title>Tiling 11, cell (8,8); Matrix minimum gap=16.3000 kcal/mol; paired Hybrid gap=22.3000</title></rect>
+<rect x="385.900" y="241.167" width="1.527" height="408.833" fill="#ee6677"><title>Tiling 11, cell (8,8); Hybrid minimum gap=22.3000 kcal/mol; paired Matrix gap=16.3000</title></rect>
+<rect x="387.925" y="349.333" width="1.527" height="300.667" fill="#4477aa"><title>Tiling 47, cell (3,3); Matrix minimum gap=16.4000 kcal/mol; paired Hybrid gap=23.0000</title></rect>
+<rect x="389.452" y="228.333" width="1.527" height="421.667" fill="#ee6677"><title>Tiling 47, cell (3,3); Hybrid minimum gap=23.0000 kcal/mol; paired Matrix gap=16.4000</title></rect>
+<rect x="391.477" y="349.333" width="1.527" height="300.667" fill="#4477aa"><title>Tiling 41, cell (5,5); Matrix minimum gap=16.4000 kcal/mol; paired Hybrid gap=24.6000</title></rect>
+<rect x="393.004" y="199.000" width="1.527" height="451.000" fill="#ee6677"><title>Tiling 41, cell (5,5); Hybrid minimum gap=24.6000 kcal/mol; paired Matrix gap=16.4000</title></rect>
+<rect x="395.029" y="349.333" width="1.527" height="300.667" fill="#4477aa"><title>Tiling 36, cell (7,7); Matrix minimum gap=16.4000 kcal/mol; paired Hybrid gap=22.0000</title></rect>
+<rect x="396.556" y="246.667" width="1.527" height="403.333" fill="#ee6677"><title>Tiling 36, cell (7,7); Hybrid minimum gap=22.0000 kcal/mol; paired Matrix gap=16.4000</title></rect>
+<rect x="398.581" y="347.500" width="1.527" height="302.500" fill="#4477aa"><title>Tiling 27, cell (4,4); Matrix minimum gap=16.5000 kcal/mol; paired Hybrid gap=22.2000</title></rect>
+<rect x="400.108" y="243.000" width="1.527" height="407.000" fill="#ee6677"><title>Tiling 27, cell (4,4); Hybrid minimum gap=22.2000 kcal/mol; paired Matrix gap=16.5000</title></rect>
+<rect x="402.133" y="347.500" width="1.527" height="302.500" fill="#4477aa"><title>Tiling 5, cell (3,3); Matrix minimum gap=16.5000 kcal/mol; paired Hybrid gap=22.1000</title></rect>
+<rect x="403.660" y="244.833" width="1.527" height="405.167" fill="#ee6677"><title>Tiling 5, cell (3,3); Hybrid minimum gap=22.1000 kcal/mol; paired Matrix gap=16.5000</title></rect>
+<rect x="405.684" y="347.500" width="1.527" height="302.500" fill="#4477aa"><title>Tiling 8, cell (13,13); Matrix minimum gap=16.5000 kcal/mol; paired Hybrid gap=21.9000</title></rect>
+<rect x="407.212" y="248.500" width="1.527" height="401.500" fill="#ee6677"><title>Tiling 8, cell (13,13); Hybrid minimum gap=21.9000 kcal/mol; paired Matrix gap=16.5000</title></rect>
+<rect x="409.236" y="347.500" width="1.527" height="302.500" fill="#4477aa"><title>Tiling 24, cell (12,12); Matrix minimum gap=16.5000 kcal/mol; paired Hybrid gap=21.6000</title></rect>
+<rect x="410.764" y="254.000" width="1.527" height="396.000" fill="#ee6677"><title>Tiling 24, cell (12,12); Hybrid minimum gap=21.6000 kcal/mol; paired Matrix gap=16.5000</title></rect>
+<rect x="412.788" y="345.667" width="1.527" height="304.333" fill="#4477aa"><title>Tiling 3, cell (4,4); Matrix minimum gap=16.6000 kcal/mol; paired Hybrid gap=24.4000</title></rect>
+<rect x="414.316" y="202.667" width="1.527" height="447.333" fill="#ee6677"><title>Tiling 3, cell (4,4); Hybrid minimum gap=24.4000 kcal/mol; paired Matrix gap=16.6000</title></rect>
+<rect x="416.340" y="345.667" width="1.527" height="304.333" fill="#4477aa"><title>Tiling 39, cell (17,17); Matrix minimum gap=16.6000 kcal/mol; paired Hybrid gap=22.0000</title></rect>
+<rect x="417.867" y="246.667" width="1.527" height="403.333" fill="#ee6677"><title>Tiling 39, cell (17,17); Hybrid minimum gap=22.0000 kcal/mol; paired Matrix gap=16.6000</title></rect>
+<rect x="419.892" y="345.667" width="1.527" height="304.333" fill="#4477aa"><title>Tiling 39, cell (2,2); Matrix minimum gap=16.6000 kcal/mol; paired Hybrid gap=27.2000</title></rect>
+<rect x="421.419" y="151.333" width="1.527" height="498.667" fill="#ee6677"><title>Tiling 39, cell (2,2); Hybrid minimum gap=27.2000 kcal/mol; paired Matrix gap=16.6000</title></rect>
+<rect x="423.444" y="345.667" width="1.527" height="304.333" fill="#4477aa"><title>Tiling 27, cell (2,2); Matrix minimum gap=16.6000 kcal/mol; paired Hybrid gap=24.8000</title></rect>
+<rect x="424.971" y="195.333" width="1.527" height="454.667" fill="#ee6677"><title>Tiling 27, cell (2,2); Hybrid minimum gap=24.8000 kcal/mol; paired Matrix gap=16.6000</title></rect>
+<rect x="426.996" y="343.833" width="1.527" height="306.167" fill="#4477aa"><title>Tiling 46, cell (2,2); Matrix minimum gap=16.7000 kcal/mol; paired Hybrid gap=21.9000</title></rect>
+<rect x="428.523" y="248.500" width="1.527" height="401.500" fill="#ee6677"><title>Tiling 46, cell (2,2); Hybrid minimum gap=21.9000 kcal/mol; paired Matrix gap=16.7000</title></rect>
+<rect x="430.548" y="343.833" width="1.527" height="306.167" fill="#4477aa"><title>Tiling 27, cell (7,7); Matrix minimum gap=16.7000 kcal/mol; paired Hybrid gap=21.9000</title></rect>
+<rect x="432.075" y="248.500" width="1.527" height="401.500" fill="#ee6677"><title>Tiling 27, cell (7,7); Hybrid minimum gap=21.9000 kcal/mol; paired Matrix gap=16.7000</title></rect>
+<rect x="434.100" y="342.000" width="1.527" height="308.000" fill="#4477aa"><title>Tiling 10, cell (2,2); Matrix minimum gap=16.8000 kcal/mol; paired Hybrid gap=26.5000</title></rect>
+<rect x="435.627" y="164.167" width="1.527" height="485.833" fill="#ee6677"><title>Tiling 10, cell (2,2); Hybrid minimum gap=26.5000 kcal/mol; paired Matrix gap=16.8000</title></rect>
+<rect x="437.652" y="342.000" width="1.527" height="308.000" fill="#4477aa"><title>Tiling 36, cell (3,3); Matrix minimum gap=16.8000 kcal/mol; paired Hybrid gap=24.2000</title></rect>
+<rect x="439.179" y="206.333" width="1.527" height="443.667" fill="#ee6677"><title>Tiling 36, cell (3,3); Hybrid minimum gap=24.2000 kcal/mol; paired Matrix gap=16.8000</title></rect>
+<rect x="441.204" y="342.000" width="1.527" height="308.000" fill="#4477aa"><title>Tiling 29, cell (15,15); Matrix minimum gap=16.8000 kcal/mol; paired Hybrid gap=21.9000</title></rect>
+<rect x="442.731" y="248.500" width="1.527" height="401.500" fill="#ee6677"><title>Tiling 29, cell (15,15); Hybrid minimum gap=21.9000 kcal/mol; paired Matrix gap=16.8000</title></rect>
+<rect x="444.755" y="336.500" width="1.527" height="313.500" fill="#4477aa"><title>Tiling 48, cell (1,1); Matrix minimum gap=17.1000 kcal/mol; paired Hybrid gap=24.5000</title></rect>
+<rect x="446.283" y="200.833" width="1.527" height="449.167" fill="#ee6677"><title>Tiling 48, cell (1,1); Hybrid minimum gap=24.5000 kcal/mol; paired Matrix gap=17.1000</title></rect>
+<rect x="448.307" y="336.500" width="1.527" height="313.500" fill="#4477aa"><title>Tiling 26, cell (5,5); Matrix minimum gap=17.1000 kcal/mol; paired Hybrid gap=23.1000</title></rect>
+<rect x="449.835" y="226.500" width="1.527" height="423.500" fill="#ee6677"><title>Tiling 26, cell (5,5); Hybrid minimum gap=23.1000 kcal/mol; paired Matrix gap=17.1000</title></rect>
+<rect x="451.859" y="336.500" width="1.527" height="313.500" fill="#4477aa"><title>Tiling 32, cell (18,18); Matrix minimum gap=17.1000 kcal/mol; paired Hybrid gap=22.3000</title></rect>
+<rect x="453.387" y="241.167" width="1.527" height="408.833" fill="#ee6677"><title>Tiling 32, cell (18,18); Hybrid minimum gap=22.3000 kcal/mol; paired Matrix gap=17.1000</title></rect>
+<rect x="455.411" y="336.500" width="1.527" height="313.500" fill="#4477aa"><title>Tiling 35, cell (18,18); Matrix minimum gap=17.1000 kcal/mol; paired Hybrid gap=22.7000</title></rect>
+<rect x="456.939" y="233.833" width="1.527" height="416.167" fill="#ee6677"><title>Tiling 35, cell (18,18); Hybrid minimum gap=22.7000 kcal/mol; paired Matrix gap=17.1000</title></rect>
+<rect x="458.963" y="334.667" width="1.527" height="315.333" fill="#4477aa"><title>Tiling 30, cell (2,2); Matrix minimum gap=17.2000 kcal/mol; paired Hybrid gap=22.9000</title></rect>
+<rect x="460.490" y="230.167" width="1.527" height="419.833" fill="#ee6677"><title>Tiling 30, cell (2,2); Hybrid minimum gap=22.9000 kcal/mol; paired Matrix gap=17.2000</title></rect>
+<rect x="462.515" y="334.667" width="1.527" height="315.333" fill="#4477aa"><title>Tiling 30, cell (5,5); Matrix minimum gap=17.2000 kcal/mol; paired Hybrid gap=23.6000</title></rect>
+<rect x="464.042" y="217.333" width="1.527" height="432.667" fill="#ee6677"><title>Tiling 30, cell (5,5); Hybrid minimum gap=23.6000 kcal/mol; paired Matrix gap=17.2000</title></rect>
+<rect x="466.067" y="334.667" width="1.527" height="315.333" fill="#4477aa"><title>Tiling 2, cell (3,3); Matrix minimum gap=17.2000 kcal/mol; paired Hybrid gap=22.8000</title></rect>
+<rect x="467.594" y="232.000" width="1.527" height="418.000" fill="#ee6677"><title>Tiling 2, cell (3,3); Hybrid minimum gap=22.8000 kcal/mol; paired Matrix gap=17.2000</title></rect>
+<rect x="469.619" y="332.833" width="1.527" height="317.167" fill="#4477aa"><title>Tiling 37, cell (15,15); Matrix minimum gap=17.3000 kcal/mol; paired Hybrid gap=25.9000</title></rect>
+<rect x="471.146" y="175.167" width="1.527" height="474.833" fill="#ee6677"><title>Tiling 37, cell (15,15); Hybrid minimum gap=25.9000 kcal/mol; paired Matrix gap=17.3000</title></rect>
+<rect x="473.171" y="332.833" width="1.527" height="317.167" fill="#4477aa"><title>Tiling 3, cell (3,3); Matrix minimum gap=17.3000 kcal/mol; paired Hybrid gap=24.1000</title></rect>
+<rect x="474.698" y="208.167" width="1.527" height="441.833" fill="#ee6677"><title>Tiling 3, cell (3,3); Hybrid minimum gap=24.1000 kcal/mol; paired Matrix gap=17.3000</title></rect>
+<rect x="476.723" y="332.833" width="1.527" height="317.167" fill="#4477aa"><title>Tiling 4, cell (4,4); Matrix minimum gap=17.3000 kcal/mol; paired Hybrid gap=22.8000</title></rect>
+<rect x="478.250" y="232.000" width="1.527" height="418.000" fill="#ee6677"><title>Tiling 4, cell (4,4); Hybrid minimum gap=22.8000 kcal/mol; paired Matrix gap=17.3000</title></rect>
+<rect x="480.275" y="332.833" width="1.527" height="317.167" fill="#4477aa"><title>Tiling 26, cell (14,14); Matrix minimum gap=17.3000 kcal/mol; paired Hybrid gap=22.5000</title></rect>
+<rect x="481.802" y="237.500" width="1.527" height="412.500" fill="#ee6677"><title>Tiling 26, cell (14,14); Hybrid minimum gap=22.5000 kcal/mol; paired Matrix gap=17.3000</title></rect>
+<rect x="483.827" y="331.000" width="1.527" height="319.000" fill="#4477aa"><title>Tiling 46, cell (3,3); Matrix minimum gap=17.4000 kcal/mol; paired Hybrid gap=23.2000</title></rect>
+<rect x="485.354" y="224.667" width="1.527" height="425.333" fill="#ee6677"><title>Tiling 46, cell (3,3); Hybrid minimum gap=23.2000 kcal/mol; paired Matrix gap=17.4000</title></rect>
+<rect x="487.378" y="331.000" width="1.527" height="319.000" fill="#4477aa"><title>Tiling 40, cell (5,5); Matrix minimum gap=17.4000 kcal/mol; paired Hybrid gap=23.9000</title></rect>
+<rect x="488.906" y="211.833" width="1.527" height="438.167" fill="#ee6677"><title>Tiling 40, cell (5,5); Hybrid minimum gap=23.9000 kcal/mol; paired Matrix gap=17.4000</title></rect>
+<rect x="490.930" y="331.000" width="1.527" height="319.000" fill="#4477aa"><title>Tiling 38, cell (1,1); Matrix minimum gap=17.4000 kcal/mol; paired Hybrid gap=24.8000</title></rect>
+<rect x="492.458" y="195.333" width="1.527" height="454.667" fill="#ee6677"><title>Tiling 38, cell (1,1); Hybrid minimum gap=24.8000 kcal/mol; paired Matrix gap=17.4000</title></rect>
+<rect x="494.482" y="329.167" width="1.527" height="320.833" fill="#4477aa"><title>Tiling 8, cell (16,16); Matrix minimum gap=17.5000 kcal/mol; paired Hybrid gap=24.0000</title></rect>
+<rect x="496.010" y="210.000" width="1.527" height="440.000" fill="#ee6677"><title>Tiling 8, cell (16,16); Hybrid minimum gap=24.0000 kcal/mol; paired Matrix gap=17.5000</title></rect>
+<rect x="498.034" y="329.167" width="1.527" height="320.833" fill="#4477aa"><title>Tiling 14, cell (18,18); Matrix minimum gap=17.5000 kcal/mol; paired Hybrid gap=22.9000</title></rect>
+<rect x="499.561" y="230.167" width="1.527" height="419.833" fill="#ee6677"><title>Tiling 14, cell (18,18); Hybrid minimum gap=22.9000 kcal/mol; paired Matrix gap=17.5000</title></rect>
+<rect x="501.586" y="329.167" width="1.527" height="320.833" fill="#4477aa"><title>Tiling 25, cell (2,2); Matrix minimum gap=17.5000 kcal/mol; paired Hybrid gap=22.8000</title></rect>
+<rect x="503.113" y="232.000" width="1.527" height="418.000" fill="#ee6677"><title>Tiling 25, cell (2,2); Hybrid minimum gap=22.8000 kcal/mol; paired Matrix gap=17.5000</title></rect>
+<rect x="505.138" y="327.333" width="1.527" height="322.667" fill="#4477aa"><title>Tiling 17, cell (2,2); Matrix minimum gap=17.6000 kcal/mol; paired Hybrid gap=24.6000</title></rect>
+<rect x="506.665" y="199.000" width="1.527" height="451.000" fill="#ee6677"><title>Tiling 17, cell (2,2); Hybrid minimum gap=24.6000 kcal/mol; paired Matrix gap=17.6000</title></rect>
+<rect x="508.690" y="327.333" width="1.527" height="322.667" fill="#4477aa"><title>Tiling 7, cell (18,18); Matrix minimum gap=17.6000 kcal/mol; paired Hybrid gap=23.6000</title></rect>
+<rect x="510.217" y="217.333" width="1.527" height="432.667" fill="#ee6677"><title>Tiling 7, cell (18,18); Hybrid minimum gap=23.6000 kcal/mol; paired Matrix gap=17.6000</title></rect>
+<rect x="512.242" y="325.500" width="1.527" height="324.500" fill="#4477aa"><title>Tiling 4, cell (16,16); Matrix minimum gap=17.7000 kcal/mol; paired Hybrid gap=27.9000</title></rect>
+<rect x="513.769" y="138.500" width="1.527" height="511.500" fill="#ee6677"><title>Tiling 4, cell (16,16); Hybrid minimum gap=27.9000 kcal/mol; paired Matrix gap=17.7000</title></rect>
+<rect x="515.794" y="325.500" width="1.527" height="324.500" fill="#4477aa"><title>Tiling 42, cell (3,3); Matrix minimum gap=17.7000 kcal/mol; paired Hybrid gap=24.3000</title></rect>
+<rect x="517.321" y="204.500" width="1.527" height="445.500" fill="#ee6677"><title>Tiling 42, cell (3,3); Hybrid minimum gap=24.3000 kcal/mol; paired Matrix gap=17.7000</title></rect>
+<rect x="519.346" y="325.500" width="1.527" height="324.500" fill="#4477aa"><title>Tiling 36, cell (5,5); Matrix minimum gap=17.7000 kcal/mol; paired Hybrid gap=23.7000</title></rect>
+<rect x="520.873" y="215.500" width="1.527" height="434.500" fill="#ee6677"><title>Tiling 36, cell (5,5); Hybrid minimum gap=23.7000 kcal/mol; paired Matrix gap=17.7000</title></rect>
+<rect x="522.898" y="325.500" width="1.527" height="324.500" fill="#4477aa"><title>Tiling 29, cell (7,7); Matrix minimum gap=17.7000 kcal/mol; paired Hybrid gap=23.3000</title></rect>
+<rect x="524.425" y="222.833" width="1.527" height="427.167" fill="#ee6677"><title>Tiling 29, cell (7,7); Hybrid minimum gap=23.3000 kcal/mol; paired Matrix gap=17.7000</title></rect>
+<rect x="526.449" y="321.833" width="1.527" height="328.167" fill="#4477aa"><title>Tiling 38, cell (16,16); Matrix minimum gap=17.9000 kcal/mol; paired Hybrid gap=26.9000</title></rect>
+<rect x="527.977" y="156.833" width="1.527" height="493.167" fill="#ee6677"><title>Tiling 38, cell (16,16); Hybrid minimum gap=26.9000 kcal/mol; paired Matrix gap=17.9000</title></rect>
+<rect x="530.001" y="320.000" width="1.527" height="330.000" fill="#4477aa"><title>Tiling 4, cell (2,2); Matrix minimum gap=18.0000 kcal/mol; paired Hybrid gap=27.7000</title></rect>
+<rect x="531.529" y="142.167" width="1.527" height="507.833" fill="#ee6677"><title>Tiling 4, cell (2,2); Hybrid minimum gap=27.7000 kcal/mol; paired Matrix gap=18.0000</title></rect>
+<rect x="533.553" y="320.000" width="1.527" height="330.000" fill="#4477aa"><title>Tiling 36, cell (16,16); Matrix minimum gap=18.0000 kcal/mol; paired Hybrid gap=27.0000</title></rect>
+<rect x="535.081" y="155.000" width="1.527" height="495.000" fill="#ee6677"><title>Tiling 36, cell (16,16); Hybrid minimum gap=27.0000 kcal/mol; paired Matrix gap=18.0000</title></rect>
+<rect x="537.105" y="320.000" width="1.527" height="330.000" fill="#4477aa"><title>Tiling 32, cell (2,2); Matrix minimum gap=18.0000 kcal/mol; paired Hybrid gap=24.8000</title></rect>
+<rect x="538.633" y="195.333" width="1.527" height="454.667" fill="#ee6677"><title>Tiling 32, cell (2,2); Hybrid minimum gap=24.8000 kcal/mol; paired Matrix gap=18.0000</title></rect>
+<rect x="540.657" y="320.000" width="1.527" height="330.000" fill="#4477aa"><title>Tiling 44, cell (4,4); Matrix minimum gap=18.0000 kcal/mol; paired Hybrid gap=23.7000</title></rect>
+<rect x="542.184" y="215.500" width="1.527" height="434.500" fill="#ee6677"><title>Tiling 44, cell (4,4); Hybrid minimum gap=23.7000 kcal/mol; paired Matrix gap=18.0000</title></rect>
+<rect x="544.209" y="318.167" width="1.527" height="331.833" fill="#4477aa"><title>Tiling 45, cell (4,4); Matrix minimum gap=18.1000 kcal/mol; paired Hybrid gap=25.9000</title></rect>
+<rect x="545.736" y="175.167" width="1.527" height="474.833" fill="#ee6677"><title>Tiling 45, cell (4,4); Hybrid minimum gap=25.9000 kcal/mol; paired Matrix gap=18.1000</title></rect>
+<rect x="547.761" y="316.333" width="1.527" height="333.667" fill="#4477aa"><title>Tiling 3, cell (18,18); Matrix minimum gap=18.2000 kcal/mol; paired Hybrid gap=24.0000</title></rect>
+<rect x="549.288" y="210.000" width="1.527" height="440.000" fill="#ee6677"><title>Tiling 3, cell (18,18); Hybrid minimum gap=24.0000 kcal/mol; paired Matrix gap=18.2000</title></rect>
+<rect x="551.313" y="316.333" width="1.527" height="333.667" fill="#4477aa"><title>Tiling 15, cell (4,4); Matrix minimum gap=18.2000 kcal/mol; paired Hybrid gap=23.6000</title></rect>
+<rect x="552.840" y="217.333" width="1.527" height="432.667" fill="#ee6677"><title>Tiling 15, cell (4,4); Hybrid minimum gap=23.6000 kcal/mol; paired Matrix gap=18.2000</title></rect>
+<rect x="554.865" y="314.500" width="1.527" height="335.500" fill="#4477aa"><title>Tiling 31, cell (19,19); Matrix minimum gap=18.3000 kcal/mol; paired Hybrid gap=23.7000</title></rect>
+<rect x="556.392" y="215.500" width="1.527" height="434.500" fill="#ee6677"><title>Tiling 31, cell (19,19); Hybrid minimum gap=23.7000 kcal/mol; paired Matrix gap=18.3000</title></rect>
+<rect x="558.417" y="314.500" width="1.527" height="335.500" fill="#4477aa"><title>Tiling 39, cell (7,7); Matrix minimum gap=18.3000 kcal/mol; paired Hybrid gap=23.7000</title></rect>
+<rect x="559.944" y="215.500" width="1.527" height="434.500" fill="#ee6677"><title>Tiling 39, cell (7,7); Hybrid minimum gap=23.7000 kcal/mol; paired Matrix gap=18.3000</title></rect>
+<rect x="561.969" y="314.500" width="1.527" height="335.500" fill="#4477aa"><title>Tiling 21, cell (2,2); Matrix minimum gap=18.3000 kcal/mol; paired Hybrid gap=24.0000</title></rect>
+<rect x="563.496" y="210.000" width="1.527" height="440.000" fill="#ee6677"><title>Tiling 21, cell (2,2); Hybrid minimum gap=24.0000 kcal/mol; paired Matrix gap=18.3000</title></rect>
+<rect x="565.520" y="312.667" width="1.527" height="337.333" fill="#4477aa"><title>Tiling 14, cell (2,2); Matrix minimum gap=18.4000 kcal/mol; paired Hybrid gap=25.1000</title></rect>
+<rect x="567.048" y="189.833" width="1.527" height="460.167" fill="#ee6677"><title>Tiling 14, cell (2,2); Hybrid minimum gap=25.1000 kcal/mol; paired Matrix gap=18.4000</title></rect>
+<rect x="569.072" y="312.667" width="1.527" height="337.333" fill="#4477aa"><title>Tiling 25, cell (4,4); Matrix minimum gap=18.4000 kcal/mol; paired Hybrid gap=23.8000</title></rect>
+<rect x="570.600" y="213.667" width="1.527" height="436.333" fill="#ee6677"><title>Tiling 25, cell (4,4); Hybrid minimum gap=23.8000 kcal/mol; paired Matrix gap=18.4000</title></rect>
+<rect x="572.624" y="310.833" width="1.527" height="339.167" fill="#4477aa"><title>Tiling 5, cell (7,7); Matrix minimum gap=18.5000 kcal/mol; paired Hybrid gap=24.1000</title></rect>
+<rect x="574.152" y="208.167" width="1.527" height="441.833" fill="#ee6677"><title>Tiling 5, cell (7,7); Hybrid minimum gap=24.1000 kcal/mol; paired Matrix gap=18.5000</title></rect>
+<rect x="576.176" y="309.000" width="1.527" height="341.000" fill="#4477aa"><title>Tiling 45, cell (2,2); Matrix minimum gap=18.6000 kcal/mol; paired Hybrid gap=24.3000</title></rect>
+<rect x="577.704" y="204.500" width="1.527" height="445.500" fill="#ee6677"><title>Tiling 45, cell (2,2); Hybrid minimum gap=24.3000 kcal/mol; paired Matrix gap=18.6000</title></rect>
+<rect x="579.728" y="307.167" width="1.527" height="342.833" fill="#4477aa"><title>Tiling 38, cell (3,3); Matrix minimum gap=18.7000 kcal/mol; paired Hybrid gap=27.8000</title></rect>
+<rect x="581.255" y="140.333" width="1.527" height="509.667" fill="#ee6677"><title>Tiling 38, cell (3,3); Hybrid minimum gap=27.8000 kcal/mol; paired Matrix gap=18.7000</title></rect>
+<rect x="583.280" y="307.167" width="1.527" height="342.833" fill="#4477aa"><title>Tiling 18, cell (4,4); Matrix minimum gap=18.7000 kcal/mol; paired Hybrid gap=24.3000</title></rect>
+<rect x="584.807" y="204.500" width="1.527" height="445.500" fill="#ee6677"><title>Tiling 18, cell (4,4); Hybrid minimum gap=24.3000 kcal/mol; paired Matrix gap=18.7000</title></rect>
+<rect x="586.832" y="303.500" width="1.527" height="346.500" fill="#4477aa"><title>Tiling 15, cell (17,17); Matrix minimum gap=18.9000 kcal/mol; paired Hybrid gap=26.0000</title></rect>
+<rect x="588.359" y="173.333" width="1.527" height="476.667" fill="#ee6677"><title>Tiling 15, cell (17,17); Hybrid minimum gap=26.0000 kcal/mol; paired Matrix gap=18.9000</title></rect>
+<rect x="590.384" y="303.500" width="1.527" height="346.500" fill="#4477aa"><title>Tiling 30, cell (18,18); Matrix minimum gap=18.9000 kcal/mol; paired Hybrid gap=24.9000</title></rect>
+<rect x="591.911" y="193.500" width="1.527" height="456.500" fill="#ee6677"><title>Tiling 30, cell (18,18); Hybrid minimum gap=24.9000 kcal/mol; paired Matrix gap=18.9000</title></rect>
+<rect x="593.936" y="301.667" width="1.527" height="348.333" fill="#4477aa"><title>Tiling 34, cell (2,2); Matrix minimum gap=19.0000 kcal/mol; paired Hybrid gap=27.2000</title></rect>
+<rect x="595.463" y="151.333" width="1.527" height="498.667" fill="#ee6677"><title>Tiling 34, cell (2,2); Hybrid minimum gap=27.2000 kcal/mol; paired Matrix gap=19.0000</title></rect>
+<rect x="597.488" y="299.833" width="1.527" height="350.167" fill="#4477aa"><title>Tiling 13, cell (18,18); Matrix minimum gap=19.1000 kcal/mol; paired Hybrid gap=25.3000</title></rect>
+<rect x="599.015" y="186.167" width="1.527" height="463.833" fill="#ee6677"><title>Tiling 13, cell (18,18); Hybrid minimum gap=25.3000 kcal/mol; paired Matrix gap=19.1000</title></rect>
+<rect x="601.040" y="299.833" width="1.527" height="350.167" fill="#4477aa"><title>Tiling 10, cell (4,4); Matrix minimum gap=19.1000 kcal/mol; paired Hybrid gap=24.5000</title></rect>
+<rect x="602.567" y="200.833" width="1.527" height="449.167" fill="#ee6677"><title>Tiling 10, cell (4,4); Hybrid minimum gap=24.5000 kcal/mol; paired Matrix gap=19.1000</title></rect>
+<rect x="604.592" y="299.833" width="1.527" height="350.167" fill="#4477aa"><title>Tiling 45, cell (3,3); Matrix minimum gap=19.1000 kcal/mol; paired Hybrid gap=24.5000</title></rect>
+<rect x="606.119" y="200.833" width="1.527" height="449.167" fill="#ee6677"><title>Tiling 45, cell (3,3); Hybrid minimum gap=24.5000 kcal/mol; paired Matrix gap=19.1000</title></rect>
+<rect x="608.143" y="298.000" width="1.527" height="352.000" fill="#4477aa"><title>Tiling 48, cell (2,2); Matrix minimum gap=19.2000 kcal/mol; paired Hybrid gap=24.4000</title></rect>
+<rect x="609.671" y="202.667" width="1.527" height="447.333" fill="#ee6677"><title>Tiling 48, cell (2,2); Hybrid minimum gap=24.4000 kcal/mol; paired Matrix gap=19.2000</title></rect>
+<rect x="611.695" y="296.167" width="1.527" height="353.833" fill="#4477aa"><title>Tiling 32, cell (4,4); Matrix minimum gap=19.3000 kcal/mol; paired Hybrid gap=24.8000</title></rect>
+<rect x="613.223" y="195.333" width="1.527" height="454.667" fill="#ee6677"><title>Tiling 32, cell (4,4); Hybrid minimum gap=24.8000 kcal/mol; paired Matrix gap=19.3000</title></rect>
+<rect x="615.247" y="294.333" width="1.527" height="355.667" fill="#4477aa"><title>Tiling 4, cell (17,17); Matrix minimum gap=19.4000 kcal/mol; paired Hybrid gap=26.4000</title></rect>
+<rect x="616.775" y="166.000" width="1.527" height="484.000" fill="#ee6677"><title>Tiling 4, cell (17,17); Hybrid minimum gap=26.4000 kcal/mol; paired Matrix gap=19.4000</title></rect>
+<rect x="618.799" y="292.500" width="1.527" height="357.500" fill="#4477aa"><title>Tiling 41, cell (7,7); Matrix minimum gap=19.5000 kcal/mol; paired Hybrid gap=25.1000</title></rect>
+<rect x="620.327" y="189.833" width="1.527" height="460.167" fill="#ee6677"><title>Tiling 41, cell (7,7); Hybrid minimum gap=25.1000 kcal/mol; paired Matrix gap=19.5000</title></rect>
+<rect x="622.351" y="292.500" width="1.527" height="357.500" fill="#4477aa"><title>Tiling 25, cell (11,11); Matrix minimum gap=19.5000 kcal/mol; paired Hybrid gap=24.9000</title></rect>
+<rect x="623.878" y="193.500" width="1.527" height="456.500" fill="#ee6677"><title>Tiling 25, cell (11,11); Hybrid minimum gap=24.9000 kcal/mol; paired Matrix gap=19.5000</title></rect>
+<rect x="625.903" y="292.500" width="1.527" height="357.500" fill="#4477aa"><title>Tiling 44, cell (2,2); Matrix minimum gap=19.5000 kcal/mol; paired Hybrid gap=24.7000</title></rect>
+<rect x="627.430" y="197.167" width="1.527" height="452.833" fill="#ee6677"><title>Tiling 44, cell (2,2); Hybrid minimum gap=24.7000 kcal/mol; paired Matrix gap=19.5000</title></rect>
+<rect x="629.455" y="290.667" width="1.527" height="359.333" fill="#4477aa"><title>Tiling 8, cell (4,4); Matrix minimum gap=19.6000 kcal/mol; paired Hybrid gap=25.3000</title></rect>
+<rect x="630.982" y="186.167" width="1.527" height="463.833" fill="#ee6677"><title>Tiling 8, cell (4,4); Hybrid minimum gap=25.3000 kcal/mol; paired Matrix gap=19.6000</title></rect>
+<rect x="633.007" y="287.000" width="1.527" height="363.000" fill="#4477aa"><title>Tiling 16, cell (2,2); Matrix minimum gap=19.8000 kcal/mol; paired Hybrid gap=25.9000</title></rect>
+<rect x="634.534" y="175.167" width="1.527" height="474.833" fill="#ee6677"><title>Tiling 16, cell (2,2); Hybrid minimum gap=25.9000 kcal/mol; paired Matrix gap=19.8000</title></rect>
+<rect x="636.559" y="287.000" width="1.527" height="363.000" fill="#4477aa"><title>Tiling 14, cell (4,4); Matrix minimum gap=19.8000 kcal/mol; paired Hybrid gap=25.4000</title></rect>
+<rect x="638.086" y="184.333" width="1.527" height="465.667" fill="#ee6677"><title>Tiling 14, cell (4,4); Hybrid minimum gap=25.4000 kcal/mol; paired Matrix gap=19.8000</title></rect>
+<rect x="640.111" y="285.167" width="1.527" height="364.833" fill="#4477aa"><title>Tiling 38, cell (5,5); Matrix minimum gap=19.9000 kcal/mol; paired Hybrid gap=25.4000</title></rect>
+<rect x="641.638" y="184.333" width="1.527" height="465.667" fill="#ee6677"><title>Tiling 38, cell (5,5); Hybrid minimum gap=25.4000 kcal/mol; paired Matrix gap=19.9000</title></rect>
+<rect x="643.663" y="285.167" width="1.527" height="364.833" fill="#4477aa"><title>Tiling 33, cell (4,4); Matrix minimum gap=19.9000 kcal/mol; paired Hybrid gap=27.7000</title></rect>
+<rect x="645.190" y="142.167" width="1.527" height="507.833" fill="#ee6677"><title>Tiling 33, cell (4,4); Hybrid minimum gap=27.7000 kcal/mol; paired Matrix gap=19.9000</title></rect>
+<rect x="647.214" y="285.167" width="1.527" height="364.833" fill="#4477aa"><title>Tiling 43, cell (2,2); Matrix minimum gap=19.9000 kcal/mol; paired Hybrid gap=26.6000</title></rect>
+<rect x="648.742" y="162.333" width="1.527" height="487.667" fill="#ee6677"><title>Tiling 43, cell (2,2); Hybrid minimum gap=26.6000 kcal/mol; paired Matrix gap=19.9000</title></rect>
+<rect x="650.766" y="285.167" width="1.527" height="364.833" fill="#4477aa"><title>Tiling 38, cell (2,2); Matrix minimum gap=19.9000 kcal/mol; paired Hybrid gap=25.7000</title></rect>
+<rect x="652.294" y="178.833" width="1.527" height="471.167" fill="#ee6677"><title>Tiling 38, cell (2,2); Hybrid minimum gap=25.7000 kcal/mol; paired Matrix gap=19.9000</title></rect>
+<rect x="654.318" y="283.333" width="1.527" height="366.667" fill="#4477aa"><title>Tiling 21, cell (4,4); Matrix minimum gap=20.0000 kcal/mol; paired Hybrid gap=25.2000</title></rect>
+<rect x="655.846" y="188.000" width="1.527" height="462.000" fill="#ee6677"><title>Tiling 21, cell (4,4); Hybrid minimum gap=25.2000 kcal/mol; paired Matrix gap=20.0000</title></rect>
+<rect x="657.870" y="281.500" width="1.527" height="368.500" fill="#4477aa"><title>Tiling 47, cell (18,18); Matrix minimum gap=20.1000 kcal/mol; paired Hybrid gap=26.6000</title></rect>
+<rect x="659.398" y="162.333" width="1.527" height="487.667" fill="#ee6677"><title>Tiling 47, cell (18,18); Hybrid minimum gap=26.6000 kcal/mol; paired Matrix gap=20.1000</title></rect>
+<rect x="661.422" y="281.500" width="1.527" height="368.500" fill="#4477aa"><title>Tiling 29, cell (18,18); Matrix minimum gap=20.1000 kcal/mol; paired Hybrid gap=25.5000</title></rect>
+<rect x="662.949" y="182.500" width="1.527" height="467.500" fill="#ee6677"><title>Tiling 29, cell (18,18); Hybrid minimum gap=25.5000 kcal/mol; paired Matrix gap=20.1000</title></rect>
+<rect x="664.974" y="274.167" width="1.527" height="375.833" fill="#4477aa"><title>Tiling 42, cell (17,17); Matrix minimum gap=20.5000 kcal/mol; paired Hybrid gap=26.9000</title></rect>
+<rect x="666.501" y="156.833" width="1.527" height="493.167" fill="#ee6677"><title>Tiling 42, cell (17,17); Hybrid minimum gap=26.9000 kcal/mol; paired Matrix gap=20.5000</title></rect>
+<rect x="668.526" y="270.500" width="1.527" height="379.500" fill="#4477aa"><title>Tiling 19, cell (17,17); Matrix minimum gap=20.7000 kcal/mol; paired Hybrid gap=27.4000</title></rect>
+<rect x="670.053" y="147.667" width="1.527" height="502.333" fill="#ee6677"><title>Tiling 19, cell (17,17); Hybrid minimum gap=27.4000 kcal/mol; paired Matrix gap=20.7000</title></rect>
+<rect x="672.078" y="268.667" width="1.527" height="381.333" fill="#4477aa"><title>Tiling 16, cell (13,13); Matrix minimum gap=20.8000 kcal/mol; paired Hybrid gap=26.8000</title></rect>
+<rect x="673.605" y="158.667" width="1.527" height="491.333" fill="#ee6677"><title>Tiling 16, cell (13,13); Hybrid minimum gap=26.8000 kcal/mol; paired Matrix gap=20.8000</title></rect>
+<rect x="675.630" y="268.667" width="1.527" height="381.333" fill="#4477aa"><title>Tiling 37, cell (4,4); Matrix minimum gap=20.8000 kcal/mol; paired Hybrid gap=26.1000</title></rect>
+<rect x="677.157" y="171.500" width="1.527" height="478.500" fill="#ee6677"><title>Tiling 37, cell (4,4); Hybrid minimum gap=26.1000 kcal/mol; paired Matrix gap=20.8000</title></rect>
+<rect x="679.182" y="268.667" width="1.527" height="381.333" fill="#4477aa"><title>Tiling 12, cell (18,18); Matrix minimum gap=20.8000 kcal/mol; paired Hybrid gap=27.2000</title></rect>
+<rect x="680.709" y="151.333" width="1.527" height="498.667" fill="#ee6677"><title>Tiling 12, cell (18,18); Hybrid minimum gap=27.2000 kcal/mol; paired Matrix gap=20.8000</title></rect>
+<rect x="682.734" y="268.667" width="1.527" height="381.333" fill="#4477aa"><title>Tiling 15, cell (16,16); Matrix minimum gap=20.8000 kcal/mol; paired Hybrid gap=26.2000</title></rect>
+<rect x="684.261" y="169.667" width="1.527" height="480.333" fill="#ee6677"><title>Tiling 15, cell (16,16); Hybrid minimum gap=26.2000 kcal/mol; paired Matrix gap=20.8000</title></rect>
+<rect x="686.286" y="266.833" width="1.527" height="383.167" fill="#4477aa"><title>Tiling 27, cell (17,17); Matrix minimum gap=20.9000 kcal/mol; paired Hybrid gap=26.3000</title></rect>
+<rect x="687.813" y="167.833" width="1.527" height="482.167" fill="#ee6677"><title>Tiling 27, cell (17,17); Hybrid minimum gap=26.3000 kcal/mol; paired Matrix gap=20.9000</title></rect>
+<rect x="689.837" y="265.000" width="1.527" height="385.000" fill="#4477aa"><title>Tiling 35, cell (17,17); Matrix minimum gap=21.0000 kcal/mol; paired Hybrid gap=26.4000</title></rect>
+<rect x="691.365" y="166.000" width="1.527" height="484.000" fill="#ee6677"><title>Tiling 35, cell (17,17); Hybrid minimum gap=26.4000 kcal/mol; paired Matrix gap=21.0000</title></rect>
+<rect x="693.389" y="263.167" width="1.527" height="386.833" fill="#4477aa"><title>Tiling 19, cell (4,4); Matrix minimum gap=21.1000 kcal/mol; paired Hybrid gap=28.9000</title></rect>
+<rect x="694.917" y="120.167" width="1.527" height="529.833" fill="#ee6677"><title>Tiling 19, cell (4,4); Hybrid minimum gap=28.9000 kcal/mol; paired Matrix gap=21.1000</title></rect>
+<rect x="696.941" y="263.167" width="1.527" height="386.833" fill="#4477aa"><title>Tiling 32, cell (17,17); Matrix minimum gap=21.1000 kcal/mol; paired Hybrid gap=27.5000</title></rect>
+<rect x="698.469" y="145.833" width="1.527" height="504.167" fill="#ee6677"><title>Tiling 32, cell (17,17); Hybrid minimum gap=27.5000 kcal/mol; paired Matrix gap=21.1000</title></rect>
+<rect x="700.493" y="259.500" width="1.527" height="390.500" fill="#4477aa"><title>Tiling 2, cell (2,2); Matrix minimum gap=21.3000 kcal/mol; paired Hybrid gap=27.7000</title></rect>
+<rect x="702.020" y="142.167" width="1.527" height="507.833" fill="#ee6677"><title>Tiling 2, cell (2,2); Hybrid minimum gap=27.7000 kcal/mol; paired Matrix gap=21.3000</title></rect>
+<rect x="704.045" y="255.833" width="1.527" height="394.167" fill="#4477aa"><title>Tiling 31, cell (7,7); Matrix minimum gap=21.5000 kcal/mol; paired Hybrid gap=27.1000</title></rect>
+<rect x="705.572" y="153.167" width="1.527" height="496.833" fill="#ee6677"><title>Tiling 31, cell (7,7); Hybrid minimum gap=27.1000 kcal/mol; paired Matrix gap=21.5000</title></rect>
+<rect x="707.597" y="255.833" width="1.527" height="394.167" fill="#4477aa"><title>Tiling 9, cell (2,2); Matrix minimum gap=21.5000 kcal/mol; paired Hybrid gap=27.2000</title></rect>
+<rect x="709.124" y="151.333" width="1.527" height="498.667" fill="#ee6677"><title>Tiling 9, cell (2,2); Hybrid minimum gap=27.2000 kcal/mol; paired Matrix gap=21.5000</title></rect>
+<rect x="711.149" y="254.000" width="1.527" height="396.000" fill="#4477aa"><title>Tiling 22, cell (17,17); Matrix minimum gap=21.6000 kcal/mol; paired Hybrid gap=28.0000</title></rect>
+<rect x="712.676" y="136.667" width="1.527" height="513.333" fill="#ee6677"><title>Tiling 22, cell (17,17); Hybrid minimum gap=28.0000 kcal/mol; paired Matrix gap=21.6000</title></rect>
+<rect x="714.701" y="246.667" width="1.527" height="403.333" fill="#4477aa"><title>Tiling 6, cell (18,18); Matrix minimum gap=22.0000 kcal/mol; paired Hybrid gap=28.2000</title></rect>
+<rect x="716.228" y="133.000" width="1.527" height="517.000" fill="#ee6677"><title>Tiling 6, cell (18,18); Hybrid minimum gap=28.2000 kcal/mol; paired Matrix gap=22.0000</title></rect>
+<rect x="718.253" y="243.000" width="1.527" height="407.000" fill="#4477aa"><title>Tiling 37, cell (16,16); Matrix minimum gap=22.2000 kcal/mol; paired Hybrid gap=28.7000</title></rect>
+<rect x="719.780" y="123.833" width="1.527" height="526.167" fill="#ee6677"><title>Tiling 37, cell (16,16); Hybrid minimum gap=28.7000 kcal/mol; paired Matrix gap=22.2000</title></rect>
+<rect x="721.805" y="243.000" width="1.527" height="407.000" fill="#4477aa"><title>Tiling 13, cell (2,2); Matrix minimum gap=22.2000 kcal/mol; paired Hybrid gap=29.0000</title></rect>
+<rect x="723.332" y="118.333" width="1.527" height="531.667" fill="#ee6677"><title>Tiling 13, cell (2,2); Hybrid minimum gap=29.0000 kcal/mol; paired Matrix gap=22.2000</title></rect>
+<rect x="725.357" y="241.167" width="1.527" height="408.833" fill="#4477aa"><title>Tiling 8, cell (12,12); Matrix minimum gap=22.3000 kcal/mol; paired Hybrid gap=28.3000</title></rect>
+<rect x="726.884" y="131.167" width="1.527" height="518.833" fill="#ee6677"><title>Tiling 8, cell (12,12); Hybrid minimum gap=28.3000 kcal/mol; paired Matrix gap=22.3000</title></rect>
+<rect x="728.908" y="217.333" width="1.527" height="432.667" fill="#4477aa"><title>Tiling 18, cell (18,18); Matrix minimum gap=23.6000 kcal/mol; paired Hybrid gap=28.8000</title></rect>
+<rect x="730.436" y="122.000" width="1.527" height="528.000" fill="#ee6677"><title>Tiling 18, cell (18,18); Hybrid minimum gap=28.8000 kcal/mol; paired Matrix gap=23.6000</title></rect>
+<rect x="732.460" y="206.333" width="1.527" height="443.667" fill="#4477aa"><title>Tiling 22, cell (12,12); Matrix minimum gap=24.2000 kcal/mol; paired Hybrid gap=29.3000</title></rect>
+<rect x="733.988" y="112.833" width="1.527" height="537.167" fill="#ee6677"><title>Tiling 22, cell (12,12); Hybrid minimum gap=29.3000 kcal/mol; paired Matrix gap=24.2000</title></rect>
+<line x1="85" y1="100" x2="85" y2="650" stroke="#333"/>
+<line x1="85" y1="650" x2="735" y2="650" stroke="#333"/>
+<text x="410.0" y="690" text-anchor="middle" font-family="sans-serif" font-size="11">Error cells, sorted by Matrix gap ascending</text>
+<text x="37" y="375.0" transform="rotate(-90 37 375.0)" text-anchor="middle" font-family="sans-serif" font-size="11">Minimum gap (kcal/mol)</text>
+<rect x="290" y="708" width="11" height="11" fill="#4477aa"/>
+<text x="307" y="718" font-family="sans-serif" font-size="10">Matrix</text>
+<rect x="385" y="708" width="11" height="11" fill="#ee6677"/>
+<text x="402" y="718" font-family="sans-serif" font-size="10">Hybrid</text>
+<text x="475" y="718" font-family="sans-serif" font-size="10">n=183 cells</text>
+<text x="1090.0" y="82" text-anchor="middle" font-family="sans-serif" font-size="16">T=60 °C</text>
+<line x1="765" y1="650.0" x2="1415" y2="650.0" stroke="#ddd"/>
+<text x="757" y="654.0" text-anchor="end" font-family="sans-serif" font-size="10">0</text>
+<line x1="765" y1="540.0" x2="1415" y2="540.0" stroke="#ddd"/>
+<text x="757" y="544.0" text-anchor="end" font-family="sans-serif" font-size="10">6</text>
+<line x1="765" y1="430.0" x2="1415" y2="430.0" stroke="#ddd"/>
+<text x="757" y="434.0" text-anchor="end" font-family="sans-serif" font-size="10">12</text>
+<line x1="765" y1="320.0" x2="1415" y2="320.0" stroke="#ddd"/>
+<text x="757" y="324.0" text-anchor="end" font-family="sans-serif" font-size="10">18</text>
+<line x1="765" y1="210.0" x2="1415" y2="210.0" stroke="#ddd"/>
+<text x="757" y="214.0" text-anchor="end" font-family="sans-serif" font-size="10">24</text>
+<line x1="765" y1="100.0" x2="1415" y2="100.0" stroke="#ddd"/>
+<text x="757" y="104.0" text-anchor="end" font-family="sans-serif" font-size="10">30</text>
+<rect x="950.250" y="559.250" width="279.500" height="90.750" fill="#4477aa"><title>Tiling 27, cell (14,14); Matrix minimum gap=4.9500 kcal/mol; paired Hybrid gap=10.2600</title></rect>
+<rect x="1229.750" y="461.900" width="279.500" height="188.100" fill="#ee6677"><title>Tiling 27, cell (14,14); Hybrid minimum gap=10.2600 kcal/mol; paired Matrix gap=4.9500</title></rect>
+<line x1="765" y1="100" x2="765" y2="650" stroke="#333"/>
+<line x1="765" y1="650" x2="1415" y2="650" stroke="#333"/>
+<text x="1090.0" y="690" text-anchor="middle" font-family="sans-serif" font-size="11">Error cells, sorted by Matrix gap ascending</text>
+<text x="717" y="375.0" transform="rotate(-90 717 375.0)" text-anchor="middle" font-family="sans-serif" font-size="11">Minimum gap (kcal/mol)</text>
+<rect x="970" y="708" width="11" height="11" fill="#4477aa"/>
+<text x="987" y="718" font-family="sans-serif" font-size="10">Matrix</text>
+<rect x="1065" y="708" width="11" height="11" fill="#ee6677"/>
+<text x="1082" y="718" font-family="sans-serif" font-size="10">Hybrid</text>
+<text x="1155" y="718" font-family="sans-serif" font-size="10">n=1 cells</text>
+</svg>

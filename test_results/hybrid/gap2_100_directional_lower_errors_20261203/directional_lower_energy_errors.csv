@@ -1,0 +1,5 @@
+temperature_C,comparison,cells_total,hybrid_lower_gt_5,percent_lower_gt_5,tilings_with_lower_gt_5,hybrid_lower_gt_8,percent_lower_gt_8,tilings_with_lower_gt_8,hybrid_higher_gt_5,hybrid_higher_gt_8,max_lower_difference_kcal_mol
+37.0,hybrid_vs_ordinary_matrix,51300,0,0.0,0,0,0.0,0,14526,3132,0.0
+37.0,hybrid_vs_mfe_dimer,51300,0,0.0,0,0,0.0,0,14526,3132,0.0
+60.0,hybrid_vs_ordinary_matrix,51300,0,0.0,0,0,0.0,0,447,28,0.020000457763671875
+60.0,hybrid_vs_mfe_dimer,51300,0,0.0,0,0,0.0,0,447,28,0.0

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700">
+<rect width="100%" height="100%" fill="white"/>
+<text x="640" y="28" text-anchor="middle" font-family="sans-serif" font-size="20">Distribution of minimum neighbor differences</text>
+<text x="640" y="51" text-anchor="middle" font-family="sans-serif" font-size="12">Only per-matrix minima from cells with |hybrid - matrix| &gt; 5 kcal/mol; histogram bin width = 2 kcal/mol</text>
+<text x="352.5" y="78" text-anchor="middle" font-family="sans-serif" font-size="16">T=37 C</text>
+<line x1="85" y1="505.0" x2="620" y2="505.0" stroke="#ddd"/>
+<text x="77" y="509.0" text-anchor="end" font-family="sans-serif" font-size="10">0</text>
+<line x1="85" y1="423.0" x2="620" y2="423.0" stroke="#ddd"/>
+<text x="77" y="427.0" text-anchor="end" font-family="sans-serif" font-size="10">9</text>
+<line x1="85" y1="341.0" x2="620" y2="341.0" stroke="#ddd"/>
+<text x="77" y="345.0" text-anchor="end" font-family="sans-serif" font-size="10">18</text>
+<line x1="85" y1="259.0" x2="620" y2="259.0" stroke="#ddd"/>
+<text x="77" y="263.0" text-anchor="end" font-family="sans-serif" font-size="10">27</text>
+<line x1="85" y1="177.0" x2="620" y2="177.0" stroke="#ddd"/>
+<text x="77" y="181.0" text-anchor="end" font-family="sans-serif" font-size="10">36</text>
+<line x1="85" y1="95.0" x2="620" y2="95.0" stroke="#ddd"/>
+<text x="77" y="99.0" text-anchor="end" font-family="sans-serif" font-size="10">45</text>
+<line x1="85" y1="95" x2="85" y2="505" stroke="#333"/>
+<line x1="85" y1="505" x2="620" y2="505" stroke="#333"/>
+<rect x="91.32" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 0–2 kcal/mol: 0 matrices</title></rect>
+<rect x="100.32" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 0–2 kcal/mol: 0 matrices</title></rect>
+<rect x="109.32" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 0–2 kcal/mol: 0 matrices</title></rect>
+<rect x="118.32" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 0–2 kcal/mol: 0 matrices</title></rect>
+<text x="109.3" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">0</text>
+<rect x="139.95" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 2–4 kcal/mol: 0 matrices</title></rect>
+<rect x="148.95" y="495.89" width="8.30" height="9.11" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 2–4 kcal/mol: 1 matrices</title></rect>
+<rect x="157.95" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 2–4 kcal/mol: 0 matrices</title></rect>
+<rect x="166.95" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 2–4 kcal/mol: 0 matrices</title></rect>
+<rect x="188.59" y="486.78" width="8.30" height="18.22" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 4–6 kcal/mol: 2 matrices</title></rect>
+<rect x="197.59" y="459.44" width="8.30" height="45.56" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 4–6 kcal/mol: 5 matrices</title></rect>
+<rect x="206.59" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 4–6 kcal/mol: 0 matrices</title></rect>
+<rect x="215.59" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 4–6 kcal/mol: 0 matrices</title></rect>
+<text x="206.6" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">4</text>
+<rect x="237.23" y="395.67" width="8.30" height="109.33" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 6–8 kcal/mol: 12 matrices</title></rect>
+<rect x="246.23" y="350.11" width="8.30" height="154.89" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 6–8 kcal/mol: 17 matrices</title></rect>
+<rect x="255.23" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 6–8 kcal/mol: 0 matrices</title></rect>
+<rect x="264.23" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 6–8 kcal/mol: 0 matrices</title></rect>
+<rect x="285.86" y="313.67" width="8.30" height="191.33" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 8–10 kcal/mol: 21 matrices</title></rect>
+<rect x="294.86" y="177.00" width="8.30" height="328.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 8–10 kcal/mol: 36 matrices</title></rect>
+<rect x="303.86" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 8–10 kcal/mol: 0 matrices</title></rect>
+<rect x="312.86" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 8–10 kcal/mol: 0 matrices</title></rect>
+<text x="303.9" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">8</text>
+<rect x="334.50" y="140.56" width="8.30" height="364.44" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 10–12 kcal/mol: 40 matrices</title></rect>
+<rect x="343.50" y="240.78" width="8.30" height="264.22" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 10–12 kcal/mol: 29 matrices</title></rect>
+<rect x="352.50" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 10–12 kcal/mol: 0 matrices</title></rect>
+<rect x="361.50" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 10–12 kcal/mol: 0 matrices</title></rect>
+<rect x="383.14" y="295.44" width="8.30" height="209.56" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 12–14 kcal/mol: 23 matrices</title></rect>
+<rect x="392.14" y="404.78" width="8.30" height="100.22" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 12–14 kcal/mol: 11 matrices</title></rect>
+<rect x="401.14" y="477.67" width="8.30" height="27.33" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 12–14 kcal/mol: 3 matrices</title></rect>
+<rect x="410.14" y="486.78" width="8.30" height="18.22" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 12–14 kcal/mol: 2 matrices</title></rect>
+<text x="401.1" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">12</text>
+<rect x="431.77" y="486.78" width="8.30" height="18.22" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 14–16 kcal/mol: 2 matrices</title></rect>
+<rect x="440.77" y="495.89" width="8.30" height="9.11" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 14–16 kcal/mol: 1 matrices</title></rect>
+<rect x="449.77" y="377.44" width="8.30" height="127.56" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 14–16 kcal/mol: 14 matrices</title></rect>
+<rect x="458.77" y="368.33" width="8.30" height="136.67" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 14–16 kcal/mol: 15 matrices</title></rect>
+<rect x="480.41" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 16–18 kcal/mol: 0 matrices</title></rect>
+<rect x="489.41" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 16–18 kcal/mol: 0 matrices</title></rect>
+<rect x="498.41" y="213.44" width="8.30" height="291.56" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 16–18 kcal/mol: 32 matrices</title></rect>
+<rect x="507.41" y="177.00" width="8.30" height="328.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 16–18 kcal/mol: 36 matrices</title></rect>
+<text x="498.4" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">16</text>
+<rect x="529.05" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 18–20 kcal/mol: 0 matrices</title></rect>
+<rect x="538.05" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 18–20 kcal/mol: 0 matrices</title></rect>
+<rect x="547.05" y="149.67" width="8.30" height="355.33" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 18–20 kcal/mol: 39 matrices</title></rect>
+<rect x="556.05" y="131.44" width="8.30" height="373.56" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 18–20 kcal/mol: 41 matrices</title></rect>
+<rect x="577.68" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 20–22 kcal/mol: 0 matrices</title></rect>
+<rect x="586.68" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 20–22 kcal/mol: 0 matrices</title></rect>
+<rect x="595.68" y="395.67" width="8.30" height="109.33" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 20–22 kcal/mol: 12 matrices</title></rect>
+<rect x="604.68" y="450.33" width="8.30" height="54.67" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 20–22 kcal/mol: 6 matrices</title></rect>
+<text x="595.7" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">20</text>
+<text x="352.5" y="543" text-anchor="middle" font-family="sans-serif" font-size="11">Minimum difference (kcal/mol)</text>
+<text x="31" y="300.0" transform="rotate(-90 31 300.0)" text-anchor="middle" font-family="sans-serif" font-size="11">Number of matrices</text>
+<rect x="85" y="560" width="10" height="10" fill="#4477aa"/>
+<text x="100" y="569" font-family="sans-serif" font-size="9">Matrix |M[j-1,j] - M[i,j]|</text>
+<rect x="345" y="560" width="10" height="10" fill="#ee6677"/>
+<text x="360" y="569" font-family="sans-serif" font-size="9">Matrix |M[i,i+1] - M[i,j]|</text>
+<rect x="85" y="580" width="10" height="10" fill="#228833"/>
+<text x="100" y="589" font-family="sans-serif" font-size="9">Hybrid |H[j-1,j] - H[i,j]|</text>
+<rect x="345" y="580" width="10" height="10" fill="#aa3377"/>
+<text x="360" y="589" font-family="sans-serif" font-size="9">Hybrid |H[i,i+1] - H[i,j]|</text>
+<text x="982.5" y="78" text-anchor="middle" font-family="sans-serif" font-size="16">T=60 C</text>
+<line x1="715" y1="505.0" x2="1250" y2="505.0" stroke="#ddd"/>
+<text x="707" y="509.0" text-anchor="end" font-family="sans-serif" font-size="10">0</text>
+<line x1="715" y1="423.0" x2="1250" y2="423.0" stroke="#ddd"/>
+<text x="707" y="427.0" text-anchor="end" font-family="sans-serif" font-size="10">5</text>
+<line x1="715" y1="341.0" x2="1250" y2="341.0" stroke="#ddd"/>
+<text x="707" y="345.0" text-anchor="end" font-family="sans-serif" font-size="10">10</text>
+<line x1="715" y1="259.0" x2="1250" y2="259.0" stroke="#ddd"/>
+<text x="707" y="263.0" text-anchor="end" font-family="sans-serif" font-size="10">15</text>
+<line x1="715" y1="177.0" x2="1250" y2="177.0" stroke="#ddd"/>
+<text x="707" y="181.0" text-anchor="end" font-family="sans-serif" font-size="10">20</text>
+<line x1="715" y1="95.0" x2="1250" y2="95.0" stroke="#ddd"/>
+<text x="707" y="99.0" text-anchor="end" font-family="sans-serif" font-size="10">25</text>
+<line x1="715" y1="95" x2="715" y2="505" stroke="#333"/>
+<line x1="715" y1="505" x2="1250" y2="505" stroke="#333"/>
+<rect x="721.32" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 0–2 kcal/mol: 0 matrices</title></rect>
+<rect x="730.32" y="488.60" width="8.30" height="16.40" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 0–2 kcal/mol: 1 matrices</title></rect>
+<rect x="739.32" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 0–2 kcal/mol: 0 matrices</title></rect>
+<rect x="748.32" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 0–2 kcal/mol: 0 matrices</title></rect>
+<text x="739.3" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">0</text>
+<rect x="769.95" y="439.40" width="8.30" height="65.60" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 2–4 kcal/mol: 4 matrices</title></rect>
+<rect x="778.95" y="341.00" width="8.30" height="164.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 2–4 kcal/mol: 10 matrices</title></rect>
+<rect x="787.95" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 2–4 kcal/mol: 0 matrices</title></rect>
+<rect x="796.95" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 2–4 kcal/mol: 0 matrices</title></rect>
+<rect x="818.59" y="423.00" width="8.30" height="82.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 4–6 kcal/mol: 5 matrices</title></rect>
+<rect x="827.59" y="144.20" width="8.30" height="360.80" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 4–6 kcal/mol: 22 matrices</title></rect>
+<rect x="836.59" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 4–6 kcal/mol: 0 matrices</title></rect>
+<rect x="845.59" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 4–6 kcal/mol: 0 matrices</title></rect>
+<text x="836.6" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">4</text>
+<rect x="867.23" y="242.60" width="8.30" height="262.40" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 6–8 kcal/mol: 16 matrices</title></rect>
+<rect x="876.23" y="209.80" width="8.30" height="295.20" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 6–8 kcal/mol: 18 matrices</title></rect>
+<rect x="885.23" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 6–8 kcal/mol: 0 matrices</title></rect>
+<rect x="894.23" y="488.60" width="8.30" height="16.40" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 6–8 kcal/mol: 1 matrices</title></rect>
+<rect x="915.86" y="160.60" width="8.30" height="344.40" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 8–10 kcal/mol: 21 matrices</title></rect>
+<rect x="924.86" y="373.80" width="8.30" height="131.20" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 8–10 kcal/mol: 8 matrices</title></rect>
+<rect x="933.86" y="488.60" width="8.30" height="16.40" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 8–10 kcal/mol: 1 matrices</title></rect>
+<rect x="942.86" y="406.60" width="8.30" height="98.40" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 8–10 kcal/mol: 6 matrices</title></rect>
+<text x="933.9" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">8</text>
+<rect x="964.50" y="291.80" width="8.30" height="213.20" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 10–12 kcal/mol: 13 matrices</title></rect>
+<rect x="973.50" y="455.80" width="8.30" height="49.20" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 10–12 kcal/mol: 3 matrices</title></rect>
+<rect x="982.50" y="341.00" width="8.30" height="164.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 10–12 kcal/mol: 10 matrices</title></rect>
+<rect x="991.50" y="111.40" width="8.30" height="393.60" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 10–12 kcal/mol: 24 matrices</title></rect>
+<rect x="1013.14" y="423.00" width="8.30" height="82.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 12–14 kcal/mol: 5 matrices</title></rect>
+<rect x="1022.14" y="472.20" width="8.30" height="32.80" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 12–14 kcal/mol: 2 matrices</title></rect>
+<rect x="1031.14" y="275.40" width="8.30" height="229.60" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 12–14 kcal/mol: 14 matrices</title></rect>
+<rect x="1040.14" y="193.40" width="8.30" height="311.60" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 12–14 kcal/mol: 19 matrices</title></rect>
+<text x="1031.1" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">12</text>
+<rect x="1061.77" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 14–16 kcal/mol: 0 matrices</title></rect>
+<rect x="1070.77" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 14–16 kcal/mol: 0 matrices</title></rect>
+<rect x="1079.77" y="127.80" width="8.30" height="377.20" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 14–16 kcal/mol: 23 matrices</title></rect>
+<rect x="1088.77" y="357.40" width="8.30" height="147.60" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 14–16 kcal/mol: 9 matrices</title></rect>
+<rect x="1110.41" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 16–18 kcal/mol: 0 matrices</title></rect>
+<rect x="1119.41" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 16–18 kcal/mol: 0 matrices</title></rect>
+<rect x="1128.41" y="324.60" width="8.30" height="180.40" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 16–18 kcal/mol: 11 matrices</title></rect>
+<rect x="1137.41" y="439.40" width="8.30" height="65.60" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 16–18 kcal/mol: 4 matrices</title></rect>
+<text x="1128.4" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">16</text>
+<rect x="1159.05" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 18–20 kcal/mol: 0 matrices</title></rect>
+<rect x="1168.05" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 18–20 kcal/mol: 0 matrices</title></rect>
+<rect x="1177.05" y="423.00" width="8.30" height="82.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 18–20 kcal/mol: 5 matrices</title></rect>
+<rect x="1186.05" y="488.60" width="8.30" height="16.40" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 18–20 kcal/mol: 1 matrices</title></rect>
+<rect x="1207.68" y="505.00" width="8.30" height="0.00" fill="#4477aa"><title>Matrix |M[j-1,j] - M[i,j]|; 20–22 kcal/mol: 0 matrices</title></rect>
+<rect x="1216.68" y="505.00" width="8.30" height="0.00" fill="#ee6677"><title>Matrix |M[i,i+1] - M[i,j]|; 20–22 kcal/mol: 0 matrices</title></rect>
+<rect x="1225.68" y="505.00" width="8.30" height="0.00" fill="#228833"><title>Hybrid |H[j-1,j] - H[i,j]|; 20–22 kcal/mol: 0 matrices</title></rect>
+<rect x="1234.68" y="505.00" width="8.30" height="0.00" fill="#aa3377"><title>Hybrid |H[i,i+1] - H[i,j]|; 20–22 kcal/mol: 0 matrices</title></rect>
+<text x="1225.7" y="523" text-anchor="middle" font-family="sans-serif" font-size="9">20</text>
+<text x="982.5" y="543" text-anchor="middle" font-family="sans-serif" font-size="11">Minimum difference (kcal/mol)</text>
+<text x="661" y="300.0" transform="rotate(-90 661 300.0)" text-anchor="middle" font-family="sans-serif" font-size="11">Number of matrices</text>
+<rect x="715" y="560" width="10" height="10" fill="#4477aa"/>
+<text x="730" y="569" font-family="sans-serif" font-size="9">Matrix |M[j-1,j] - M[i,j]|</text>
+<rect x="975" y="560" width="10" height="10" fill="#ee6677"/>
+<text x="990" y="569" font-family="sans-serif" font-size="9">Matrix |M[i,i+1] - M[i,j]|</text>
+<rect x="715" y="580" width="10" height="10" fill="#228833"/>
+<text x="730" y="589" font-family="sans-serif" font-size="9">Hybrid |H[j-1,j] - H[i,j]|</text>
+<rect x="975" y="580" width="10" height="10" fill="#aa3377"/>
+<text x="990" y="589" font-family="sans-serif" font-size="9">Hybrid |H[i,i+1] - H[i,j]|</text>
+</svg>

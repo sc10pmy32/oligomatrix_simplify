@@ -1,0 +1,397 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800">
+<rect width="100%" height="100%" fill="white"/>
+<text x="750" y="32" text-anchor="middle" font-family="sans-serif" font-size="20">Paired minimum gaps by matrix</text>
+<text x="750" y="56" text-anchor="middle" font-family="sans-serif" font-size="12">Each pair of bars is the same tiling; gaps are minima over the two allowed adjacent-pair comparisons among cells with error &gt;5</text>
+<text x="410.0" y="84" text-anchor="middle" font-family="sans-serif" font-size="16">T=37 °C</text>
+<line x1="85" y1="650.0" x2="735" y2="650.0" stroke="#ddd"/>
+<text x="77" y="654.0" text-anchor="end" font-family="sans-serif" font-size="10">0</text>
+<line x1="85" y1="540.0" x2="735" y2="540.0" stroke="#ddd"/>
+<text x="77" y="544.0" text-anchor="end" font-family="sans-serif" font-size="10">5</text>
+<line x1="85" y1="430.0" x2="735" y2="430.0" stroke="#ddd"/>
+<text x="77" y="434.0" text-anchor="end" font-family="sans-serif" font-size="10">10</text>
+<line x1="85" y1="320.0" x2="735" y2="320.0" stroke="#ddd"/>
+<text x="77" y="324.0" text-anchor="end" font-family="sans-serif" font-size="10">15</text>
+<line x1="85" y1="210.0" x2="735" y2="210.0" stroke="#ddd"/>
+<text x="77" y="214.0" text-anchor="end" font-family="sans-serif" font-size="10">20</text>
+<line x1="85" y1="100.0" x2="735" y2="100.0" stroke="#ddd"/>
+<text x="77" y="104.0" text-anchor="end" font-family="sans-serif" font-size="10">25</text>
+<rect x="85.78" y="575.20" width="2.47" height="74.80" fill="#4477aa"><title>Matrix 89; Matrix minimum gap=3.4000 kcal/mol; error cells &gt;5=142</title></rect>
+<rect x="88.25" y="273.80" width="2.47" height="376.20" fill="#ee6677"><title>Matrix 89; Hybrid minimum gap=17.1000 kcal/mol; error cells &gt;5=142</title></rect>
+<text x="88.2" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">1</text>
+<rect x="92.28" y="557.60" width="2.47" height="92.40" fill="#4477aa"><title>Matrix 43; Matrix minimum gap=4.2000 kcal/mol; error cells &gt;5=141</title></rect>
+<rect x="94.75" y="324.40" width="2.47" height="325.60" fill="#ee6677"><title>Matrix 43; Hybrid minimum gap=14.8000 kcal/mol; error cells &gt;5=141</title></rect>
+<rect x="98.78" y="553.20" width="2.47" height="96.80" fill="#4477aa"><title>Matrix 17; Matrix minimum gap=4.4000 kcal/mol; error cells &gt;5=188</title></rect>
+<rect x="101.25" y="355.20" width="2.47" height="294.80" fill="#ee6677"><title>Matrix 17; Hybrid minimum gap=13.4000 kcal/mol; error cells &gt;5=188</title></rect>
+<rect x="105.28" y="551.00" width="2.47" height="99.00" fill="#4477aa"><title>Matrix 77; Matrix minimum gap=4.5000 kcal/mol; error cells &gt;5=150</title></rect>
+<rect x="107.75" y="342.00" width="2.47" height="308.00" fill="#ee6677"><title>Matrix 77; Hybrid minimum gap=14.0000 kcal/mol; error cells &gt;5=150</title></rect>
+<rect x="111.78" y="544.40" width="2.47" height="105.60" fill="#4477aa"><title>Matrix 40; Matrix minimum gap=4.8000 kcal/mol; error cells &gt;5=134</title></rect>
+<rect x="114.25" y="337.60" width="2.47" height="312.40" fill="#ee6677"><title>Matrix 40; Hybrid minimum gap=14.2000 kcal/mol; error cells &gt;5=134</title></rect>
+<rect x="118.28" y="535.60" width="2.47" height="114.40" fill="#4477aa"><title>Matrix 7; Matrix minimum gap=5.2000 kcal/mol; error cells &gt;5=146</title></rect>
+<rect x="120.75" y="267.20" width="2.47" height="382.80" fill="#ee6677"><title>Matrix 7; Hybrid minimum gap=17.4000 kcal/mol; error cells &gt;5=146</title></rect>
+<rect x="124.78" y="531.20" width="2.47" height="118.80" fill="#4477aa"><title>Matrix 61; Matrix minimum gap=5.4000 kcal/mol; error cells &gt;5=170</title></rect>
+<rect x="127.25" y="333.20" width="2.47" height="316.80" fill="#ee6677"><title>Matrix 61; Hybrid minimum gap=14.4000 kcal/mol; error cells &gt;5=170</title></rect>
+<rect x="131.28" y="518.00" width="2.47" height="132.00" fill="#4477aa"><title>Matrix 44; Matrix minimum gap=6.0000 kcal/mol; error cells &gt;5=137</title></rect>
+<rect x="133.75" y="280.40" width="2.47" height="369.60" fill="#ee6677"><title>Matrix 44; Hybrid minimum gap=16.8000 kcal/mol; error cells &gt;5=137</title></rect>
+<rect x="137.78" y="515.80" width="2.47" height="134.20" fill="#4477aa"><title>Matrix 26; Matrix minimum gap=6.1000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="140.25" y="311.20" width="2.47" height="338.80" fill="#ee6677"><title>Matrix 26; Hybrid minimum gap=15.4000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="144.28" y="515.80" width="2.47" height="134.20" fill="#4477aa"><title>Matrix 96; Matrix minimum gap=6.1000 kcal/mol; error cells &gt;5=139</title></rect>
+<rect x="146.75" y="339.80" width="2.47" height="310.20" fill="#ee6677"><title>Matrix 96; Hybrid minimum gap=14.1000 kcal/mol; error cells &gt;5=139</title></rect>
+<text x="146.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">10</text>
+<rect x="150.78" y="515.80" width="2.47" height="134.20" fill="#4477aa"><title>Matrix 59; Matrix minimum gap=6.1000 kcal/mol; error cells &gt;5=177</title></rect>
+<rect x="153.25" y="346.40" width="2.47" height="303.60" fill="#ee6677"><title>Matrix 59; Hybrid minimum gap=13.8000 kcal/mol; error cells &gt;5=177</title></rect>
+<rect x="157.28" y="509.20" width="2.47" height="140.80" fill="#4477aa"><title>Matrix 85; Matrix minimum gap=6.4000 kcal/mol; error cells &gt;5=155</title></rect>
+<rect x="159.75" y="324.40" width="2.47" height="325.60" fill="#ee6677"><title>Matrix 85; Hybrid minimum gap=14.8000 kcal/mol; error cells &gt;5=155</title></rect>
+<rect x="163.78" y="502.60" width="2.47" height="147.40" fill="#4477aa"><title>Matrix 22; Matrix minimum gap=6.7000 kcal/mol; error cells &gt;5=136</title></rect>
+<rect x="166.25" y="284.80" width="2.47" height="365.20" fill="#ee6677"><title>Matrix 22; Hybrid minimum gap=16.6000 kcal/mol; error cells &gt;5=136</title></rect>
+<rect x="170.28" y="500.40" width="2.47" height="149.60" fill="#4477aa"><title>Matrix 24; Matrix minimum gap=6.8000 kcal/mol; error cells &gt;5=168</title></rect>
+<rect x="172.75" y="339.80" width="2.47" height="310.20" fill="#ee6677"><title>Matrix 24; Hybrid minimum gap=14.1000 kcal/mol; error cells &gt;5=168</title></rect>
+<rect x="176.78" y="498.20" width="2.47" height="151.80" fill="#4477aa"><title>Matrix 97; Matrix minimum gap=6.9000 kcal/mol; error cells &gt;5=166</title></rect>
+<rect x="179.25" y="339.80" width="2.47" height="310.20" fill="#ee6677"><title>Matrix 97; Hybrid minimum gap=14.1000 kcal/mol; error cells &gt;5=166</title></rect>
+<rect x="183.28" y="496.00" width="2.47" height="154.00" fill="#4477aa"><title>Matrix 49; Matrix minimum gap=7.0000 kcal/mol; error cells &gt;5=168</title></rect>
+<rect x="185.75" y="251.80" width="2.47" height="398.20" fill="#ee6677"><title>Matrix 49; Hybrid minimum gap=18.1000 kcal/mol; error cells &gt;5=168</title></rect>
+<rect x="189.78" y="493.80" width="2.47" height="156.20" fill="#4477aa"><title>Matrix 78; Matrix minimum gap=7.1000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="192.25" y="306.80" width="2.47" height="343.20" fill="#ee6677"><title>Matrix 78; Hybrid minimum gap=15.6000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="196.28" y="491.60" width="2.47" height="158.40" fill="#4477aa"><title>Matrix 65; Matrix minimum gap=7.2000 kcal/mol; error cells &gt;5=116</title></rect>
+<rect x="198.75" y="306.80" width="2.47" height="343.20" fill="#ee6677"><title>Matrix 65; Hybrid minimum gap=15.6000 kcal/mol; error cells &gt;5=116</title></rect>
+<rect x="202.78" y="489.40" width="2.47" height="160.60" fill="#4477aa"><title>Matrix 3; Matrix minimum gap=7.3000 kcal/mol; error cells &gt;5=138</title></rect>
+<rect x="205.25" y="328.80" width="2.47" height="321.20" fill="#ee6677"><title>Matrix 3; Hybrid minimum gap=14.6000 kcal/mol; error cells &gt;5=138</title></rect>
+<rect x="209.28" y="487.20" width="2.47" height="162.80" fill="#4477aa"><title>Matrix 64; Matrix minimum gap=7.4000 kcal/mol; error cells &gt;5=152</title></rect>
+<rect x="211.75" y="364.00" width="2.47" height="286.00" fill="#ee6677"><title>Matrix 64; Hybrid minimum gap=13.0000 kcal/mol; error cells &gt;5=152</title></rect>
+<text x="211.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">20</text>
+<rect x="215.78" y="487.20" width="2.47" height="162.80" fill="#4477aa"><title>Matrix 30; Matrix minimum gap=7.4000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="218.25" y="291.40" width="2.47" height="358.60" fill="#ee6677"><title>Matrix 30; Hybrid minimum gap=16.3000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="222.28" y="487.20" width="2.47" height="162.80" fill="#4477aa"><title>Matrix 76; Matrix minimum gap=7.4000 kcal/mol; error cells &gt;5=139</title></rect>
+<rect x="224.75" y="249.60" width="2.47" height="400.40" fill="#ee6677"><title>Matrix 76; Hybrid minimum gap=18.2000 kcal/mol; error cells &gt;5=139</title></rect>
+<rect x="228.78" y="487.20" width="2.47" height="162.80" fill="#4477aa"><title>Matrix 87; Matrix minimum gap=7.4000 kcal/mol; error cells &gt;5=186</title></rect>
+<rect x="231.25" y="295.80" width="2.47" height="354.20" fill="#ee6677"><title>Matrix 87; Hybrid minimum gap=16.1000 kcal/mol; error cells &gt;5=186</title></rect>
+<rect x="235.28" y="485.00" width="2.47" height="165.00" fill="#4477aa"><title>Matrix 35; Matrix minimum gap=7.5000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="237.75" y="304.60" width="2.47" height="345.40" fill="#ee6677"><title>Matrix 35; Hybrid minimum gap=15.7000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="241.78" y="485.00" width="2.47" height="165.00" fill="#4477aa"><title>Matrix 86; Matrix minimum gap=7.5000 kcal/mol; error cells &gt;5=115</title></rect>
+<rect x="244.25" y="247.40" width="2.47" height="402.60" fill="#ee6677"><title>Matrix 86; Hybrid minimum gap=18.3000 kcal/mol; error cells &gt;5=115</title></rect>
+<rect x="248.28" y="482.80" width="2.47" height="167.20" fill="#4477aa"><title>Matrix 1; Matrix minimum gap=7.6000 kcal/mol; error cells &gt;5=128</title></rect>
+<rect x="250.75" y="284.80" width="2.47" height="365.20" fill="#ee6677"><title>Matrix 1; Hybrid minimum gap=16.6000 kcal/mol; error cells &gt;5=128</title></rect>
+<rect x="254.78" y="482.80" width="2.47" height="167.20" fill="#4477aa"><title>Matrix 6; Matrix minimum gap=7.6000 kcal/mol; error cells &gt;5=165</title></rect>
+<rect x="257.25" y="306.80" width="2.47" height="343.20" fill="#ee6677"><title>Matrix 6; Hybrid minimum gap=15.6000 kcal/mol; error cells &gt;5=165</title></rect>
+<rect x="261.28" y="482.80" width="2.47" height="167.20" fill="#4477aa"><title>Matrix 12; Matrix minimum gap=7.6000 kcal/mol; error cells &gt;5=129</title></rect>
+<rect x="263.75" y="291.40" width="2.47" height="358.60" fill="#ee6677"><title>Matrix 12; Hybrid minimum gap=16.3000 kcal/mol; error cells &gt;5=129</title></rect>
+<rect x="267.78" y="478.40" width="2.47" height="171.60" fill="#4477aa"><title>Matrix 37; Matrix minimum gap=7.8000 kcal/mol; error cells &gt;5=108</title></rect>
+<rect x="270.25" y="273.80" width="2.47" height="376.20" fill="#ee6677"><title>Matrix 37; Hybrid minimum gap=17.1000 kcal/mol; error cells &gt;5=108</title></rect>
+<rect x="274.28" y="478.40" width="2.47" height="171.60" fill="#4477aa"><title>Matrix 38; Matrix minimum gap=7.8000 kcal/mol; error cells &gt;5=139</title></rect>
+<rect x="276.75" y="229.80" width="2.47" height="420.20" fill="#ee6677"><title>Matrix 38; Hybrid minimum gap=19.1000 kcal/mol; error cells &gt;5=139</title></rect>
+<text x="276.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">30</text>
+<rect x="280.78" y="476.20" width="2.47" height="173.80" fill="#4477aa"><title>Matrix 34; Matrix minimum gap=7.9000 kcal/mol; error cells &gt;5=144</title></rect>
+<rect x="283.25" y="295.80" width="2.47" height="354.20" fill="#ee6677"><title>Matrix 34; Hybrid minimum gap=16.1000 kcal/mol; error cells &gt;5=144</title></rect>
+<rect x="287.28" y="474.00" width="2.47" height="176.00" fill="#4477aa"><title>Matrix 14; Matrix minimum gap=8.0000 kcal/mol; error cells &gt;5=178</title></rect>
+<rect x="289.75" y="262.80" width="2.47" height="387.20" fill="#ee6677"><title>Matrix 14; Hybrid minimum gap=17.6000 kcal/mol; error cells &gt;5=178</title></rect>
+<rect x="293.78" y="474.00" width="2.47" height="176.00" fill="#4477aa"><title>Matrix 28; Matrix minimum gap=8.0000 kcal/mol; error cells &gt;5=114</title></rect>
+<rect x="296.25" y="348.60" width="2.47" height="301.40" fill="#ee6677"><title>Matrix 28; Hybrid minimum gap=13.7000 kcal/mol; error cells &gt;5=114</title></rect>
+<rect x="300.28" y="474.00" width="2.47" height="176.00" fill="#4477aa"><title>Matrix 50; Matrix minimum gap=8.0000 kcal/mol; error cells &gt;5=169</title></rect>
+<rect x="302.75" y="304.60" width="2.47" height="345.40" fill="#ee6677"><title>Matrix 50; Hybrid minimum gap=15.7000 kcal/mol; error cells &gt;5=169</title></rect>
+<rect x="306.78" y="471.80" width="2.47" height="178.20" fill="#4477aa"><title>Matrix 71; Matrix minimum gap=8.1000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="309.25" y="262.80" width="2.47" height="387.20" fill="#ee6677"><title>Matrix 71; Hybrid minimum gap=17.6000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="313.28" y="469.60" width="2.47" height="180.40" fill="#4477aa"><title>Matrix 25; Matrix minimum gap=8.2000 kcal/mol; error cells &gt;5=125</title></rect>
+<rect x="315.75" y="247.40" width="2.47" height="402.60" fill="#ee6677"><title>Matrix 25; Hybrid minimum gap=18.3000 kcal/mol; error cells &gt;5=125</title></rect>
+<rect x="319.78" y="469.60" width="2.47" height="180.40" fill="#4477aa"><title>Matrix 91; Matrix minimum gap=8.2000 kcal/mol; error cells &gt;5=155</title></rect>
+<rect x="322.25" y="300.20" width="2.47" height="349.80" fill="#ee6677"><title>Matrix 91; Hybrid minimum gap=15.9000 kcal/mol; error cells &gt;5=155</title></rect>
+<rect x="326.28" y="467.40" width="2.47" height="182.60" fill="#4477aa"><title>Matrix 13; Matrix minimum gap=8.3000 kcal/mol; error cells &gt;5=105</title></rect>
+<rect x="328.75" y="262.80" width="2.47" height="387.20" fill="#ee6677"><title>Matrix 13; Hybrid minimum gap=17.6000 kcal/mol; error cells &gt;5=105</title></rect>
+<rect x="332.78" y="467.40" width="2.47" height="182.60" fill="#4477aa"><title>Matrix 79; Matrix minimum gap=8.3000 kcal/mol; error cells &gt;5=154</title></rect>
+<rect x="335.25" y="300.20" width="2.47" height="349.80" fill="#ee6677"><title>Matrix 79; Hybrid minimum gap=15.9000 kcal/mol; error cells &gt;5=154</title></rect>
+<rect x="339.28" y="465.20" width="2.47" height="184.80" fill="#4477aa"><title>Matrix 75; Matrix minimum gap=8.4000 kcal/mol; error cells &gt;5=143</title></rect>
+<rect x="341.75" y="223.20" width="2.47" height="426.80" fill="#ee6677"><title>Matrix 75; Hybrid minimum gap=19.4000 kcal/mol; error cells &gt;5=143</title></rect>
+<text x="341.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">40</text>
+<rect x="345.78" y="463.00" width="2.47" height="187.00" fill="#4477aa"><title>Matrix 15; Matrix minimum gap=8.5000 kcal/mol; error cells &gt;5=120</title></rect>
+<rect x="348.25" y="258.40" width="2.47" height="391.60" fill="#ee6677"><title>Matrix 15; Hybrid minimum gap=17.8000 kcal/mol; error cells &gt;5=120</title></rect>
+<rect x="352.28" y="463.00" width="2.47" height="187.00" fill="#4477aa"><title>Matrix 31; Matrix minimum gap=8.5000 kcal/mol; error cells &gt;5=116</title></rect>
+<rect x="354.75" y="271.60" width="2.47" height="378.40" fill="#ee6677"><title>Matrix 31; Hybrid minimum gap=17.2000 kcal/mol; error cells &gt;5=116</title></rect>
+<rect x="358.78" y="463.00" width="2.47" height="187.00" fill="#4477aa"><title>Matrix 36; Matrix minimum gap=8.5000 kcal/mol; error cells &gt;5=126</title></rect>
+<rect x="361.25" y="348.60" width="2.47" height="301.40" fill="#ee6677"><title>Matrix 36; Hybrid minimum gap=13.7000 kcal/mol; error cells &gt;5=126</title></rect>
+<rect x="365.28" y="463.00" width="2.47" height="187.00" fill="#4477aa"><title>Matrix 41; Matrix minimum gap=8.5000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="367.75" y="254.00" width="2.47" height="396.00" fill="#ee6677"><title>Matrix 41; Hybrid minimum gap=18.0000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="371.78" y="460.80" width="2.47" height="189.20" fill="#4477aa"><title>Matrix 63; Matrix minimum gap=8.6000 kcal/mol; error cells &gt;5=132</title></rect>
+<rect x="374.25" y="339.80" width="2.47" height="310.20" fill="#ee6677"><title>Matrix 63; Hybrid minimum gap=14.1000 kcal/mol; error cells &gt;5=132</title></rect>
+<rect x="378.28" y="458.60" width="2.47" height="191.40" fill="#4477aa"><title>Matrix 99; Matrix minimum gap=8.7000 kcal/mol; error cells &gt;5=174</title></rect>
+<rect x="380.75" y="302.40" width="2.47" height="347.60" fill="#ee6677"><title>Matrix 99; Hybrid minimum gap=15.8000 kcal/mol; error cells &gt;5=174</title></rect>
+<rect x="384.78" y="458.60" width="2.47" height="191.40" fill="#4477aa"><title>Matrix 9; Matrix minimum gap=8.7000 kcal/mol; error cells &gt;5=140</title></rect>
+<rect x="387.25" y="304.60" width="2.47" height="345.40" fill="#ee6677"><title>Matrix 9; Hybrid minimum gap=15.7000 kcal/mol; error cells &gt;5=140</title></rect>
+<rect x="391.28" y="458.60" width="2.47" height="191.40" fill="#4477aa"><title>Matrix 94; Matrix minimum gap=8.7000 kcal/mol; error cells &gt;5=181</title></rect>
+<rect x="393.75" y="240.80" width="2.47" height="409.20" fill="#ee6677"><title>Matrix 94; Hybrid minimum gap=18.6000 kcal/mol; error cells &gt;5=181</title></rect>
+<rect x="397.78" y="456.40" width="2.47" height="193.60" fill="#4477aa"><title>Matrix 88; Matrix minimum gap=8.8000 kcal/mol; error cells &gt;5=107</title></rect>
+<rect x="400.25" y="317.80" width="2.47" height="332.20" fill="#ee6677"><title>Matrix 88; Hybrid minimum gap=15.1000 kcal/mol; error cells &gt;5=107</title></rect>
+<rect x="404.28" y="452.00" width="2.47" height="198.00" fill="#4477aa"><title>Matrix 4; Matrix minimum gap=9.0000 kcal/mol; error cells &gt;5=138</title></rect>
+<rect x="406.75" y="313.40" width="2.47" height="336.60" fill="#ee6677"><title>Matrix 4; Hybrid minimum gap=15.3000 kcal/mol; error cells &gt;5=138</title></rect>
+<text x="406.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">50</text>
+<rect x="410.78" y="452.00" width="2.47" height="198.00" fill="#4477aa"><title>Matrix 18; Matrix minimum gap=9.0000 kcal/mol; error cells &gt;5=129</title></rect>
+<rect x="413.25" y="295.80" width="2.47" height="354.20" fill="#ee6677"><title>Matrix 18; Hybrid minimum gap=16.1000 kcal/mol; error cells &gt;5=129</title></rect>
+<rect x="417.28" y="452.00" width="2.47" height="198.00" fill="#4477aa"><title>Matrix 67; Matrix minimum gap=9.0000 kcal/mol; error cells &gt;5=172</title></rect>
+<rect x="419.75" y="315.60" width="2.47" height="334.40" fill="#ee6677"><title>Matrix 67; Hybrid minimum gap=15.2000 kcal/mol; error cells &gt;5=172</title></rect>
+<rect x="423.78" y="452.00" width="2.47" height="198.00" fill="#4477aa"><title>Matrix 95; Matrix minimum gap=9.0000 kcal/mol; error cells &gt;5=156</title></rect>
+<rect x="426.25" y="302.40" width="2.47" height="347.60" fill="#ee6677"><title>Matrix 95; Hybrid minimum gap=15.8000 kcal/mol; error cells &gt;5=156</title></rect>
+<rect x="430.28" y="449.80" width="2.47" height="200.20" fill="#4477aa"><title>Matrix 73; Matrix minimum gap=9.1000 kcal/mol; error cells &gt;5=154</title></rect>
+<rect x="432.75" y="306.80" width="2.47" height="343.20" fill="#ee6677"><title>Matrix 73; Hybrid minimum gap=15.6000 kcal/mol; error cells &gt;5=154</title></rect>
+<rect x="436.78" y="447.60" width="2.47" height="202.40" fill="#4477aa"><title>Matrix 58; Matrix minimum gap=9.2000 kcal/mol; error cells &gt;5=181</title></rect>
+<rect x="439.25" y="293.60" width="2.47" height="356.40" fill="#ee6677"><title>Matrix 58; Hybrid minimum gap=16.2000 kcal/mol; error cells &gt;5=181</title></rect>
+<rect x="443.28" y="445.40" width="2.47" height="204.60" fill="#4477aa"><title>Matrix 20; Matrix minimum gap=9.3000 kcal/mol; error cells &gt;5=100</title></rect>
+<rect x="445.75" y="269.40" width="2.47" height="380.60" fill="#ee6677"><title>Matrix 20; Hybrid minimum gap=17.3000 kcal/mol; error cells &gt;5=100</title></rect>
+<rect x="449.78" y="445.40" width="2.47" height="204.60" fill="#4477aa"><title>Matrix 33; Matrix minimum gap=9.3000 kcal/mol; error cells &gt;5=145</title></rect>
+<rect x="452.25" y="232.00" width="2.47" height="418.00" fill="#ee6677"><title>Matrix 33; Hybrid minimum gap=19.0000 kcal/mol; error cells &gt;5=145</title></rect>
+<rect x="456.28" y="445.40" width="2.47" height="204.60" fill="#4477aa"><title>Matrix 69; Matrix minimum gap=9.3000 kcal/mol; error cells &gt;5=128</title></rect>
+<rect x="458.75" y="287.00" width="2.47" height="363.00" fill="#ee6677"><title>Matrix 69; Hybrid minimum gap=16.5000 kcal/mol; error cells &gt;5=128</title></rect>
+<rect x="462.78" y="445.40" width="2.47" height="204.60" fill="#4477aa"><title>Matrix 29; Matrix minimum gap=9.3000 kcal/mol; error cells &gt;5=126</title></rect>
+<rect x="465.25" y="254.00" width="2.47" height="396.00" fill="#ee6677"><title>Matrix 29; Hybrid minimum gap=18.0000 kcal/mol; error cells &gt;5=126</title></rect>
+<rect x="469.28" y="443.20" width="2.47" height="206.80" fill="#4477aa"><title>Matrix 21; Matrix minimum gap=9.4000 kcal/mol; error cells &gt;5=140</title></rect>
+<rect x="471.75" y="300.20" width="2.47" height="349.80" fill="#ee6677"><title>Matrix 21; Hybrid minimum gap=15.9000 kcal/mol; error cells &gt;5=140</title></rect>
+<text x="471.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">60</text>
+<rect x="475.78" y="443.20" width="2.47" height="206.80" fill="#4477aa"><title>Matrix 100; Matrix minimum gap=9.4000 kcal/mol; error cells &gt;5=143</title></rect>
+<rect x="478.25" y="267.20" width="2.47" height="382.80" fill="#ee6677"><title>Matrix 100; Hybrid minimum gap=17.4000 kcal/mol; error cells &gt;5=143</title></rect>
+<rect x="482.28" y="441.00" width="2.47" height="209.00" fill="#4477aa"><title>Matrix 54; Matrix minimum gap=9.5000 kcal/mol; error cells &gt;5=110</title></rect>
+<rect x="484.75" y="254.00" width="2.47" height="396.00" fill="#ee6677"><title>Matrix 54; Hybrid minimum gap=18.0000 kcal/mol; error cells &gt;5=110</title></rect>
+<rect x="488.78" y="438.80" width="2.47" height="211.20" fill="#4477aa"><title>Matrix 81; Matrix minimum gap=9.6000 kcal/mol; error cells &gt;5=145</title></rect>
+<rect x="491.25" y="260.60" width="2.47" height="389.40" fill="#ee6677"><title>Matrix 81; Hybrid minimum gap=17.7000 kcal/mol; error cells &gt;5=145</title></rect>
+<rect x="495.28" y="438.80" width="2.47" height="211.20" fill="#4477aa"><title>Matrix 5; Matrix minimum gap=9.6000 kcal/mol; error cells &gt;5=163</title></rect>
+<rect x="497.75" y="247.40" width="2.47" height="402.60" fill="#ee6677"><title>Matrix 5; Hybrid minimum gap=18.3000 kcal/mol; error cells &gt;5=163</title></rect>
+<rect x="501.78" y="436.60" width="2.47" height="213.40" fill="#4477aa"><title>Matrix 11; Matrix minimum gap=9.7000 kcal/mol; error cells &gt;5=152</title></rect>
+<rect x="504.25" y="309.00" width="2.47" height="341.00" fill="#ee6677"><title>Matrix 11; Hybrid minimum gap=15.5000 kcal/mol; error cells &gt;5=152</title></rect>
+<rect x="508.28" y="436.60" width="2.47" height="213.40" fill="#4477aa"><title>Matrix 39; Matrix minimum gap=9.7000 kcal/mol; error cells &gt;5=185</title></rect>
+<rect x="510.75" y="267.20" width="2.47" height="382.80" fill="#ee6677"><title>Matrix 39; Hybrid minimum gap=17.4000 kcal/mol; error cells &gt;5=185</title></rect>
+<rect x="514.78" y="436.60" width="2.47" height="213.40" fill="#4477aa"><title>Matrix 70; Matrix minimum gap=9.7000 kcal/mol; error cells &gt;5=172</title></rect>
+<rect x="517.25" y="269.40" width="2.47" height="380.60" fill="#ee6677"><title>Matrix 70; Hybrid minimum gap=17.3000 kcal/mol; error cells &gt;5=172</title></rect>
+<rect x="521.28" y="434.40" width="2.47" height="215.60" fill="#4477aa"><title>Matrix 68; Matrix minimum gap=9.8000 kcal/mol; error cells &gt;5=113</title></rect>
+<rect x="523.75" y="265.00" width="2.47" height="385.00" fill="#ee6677"><title>Matrix 68; Hybrid minimum gap=17.5000 kcal/mol; error cells &gt;5=113</title></rect>
+<rect x="527.78" y="434.40" width="2.47" height="215.60" fill="#4477aa"><title>Matrix 53; Matrix minimum gap=9.8000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="530.25" y="293.60" width="2.47" height="356.40" fill="#ee6677"><title>Matrix 53; Hybrid minimum gap=16.2000 kcal/mol; error cells &gt;5=130</title></rect>
+<rect x="534.28" y="432.20" width="2.47" height="217.80" fill="#4477aa"><title>Matrix 92; Matrix minimum gap=9.9000 kcal/mol; error cells &gt;5=146</title></rect>
+<rect x="536.75" y="291.40" width="2.47" height="358.60" fill="#ee6677"><title>Matrix 92; Hybrid minimum gap=16.3000 kcal/mol; error cells &gt;5=146</title></rect>
+<text x="536.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">70</text>
+<rect x="540.78" y="430.00" width="2.47" height="220.00" fill="#4477aa"><title>Matrix 82; Matrix minimum gap=10.0000 kcal/mol; error cells &gt;5=127</title></rect>
+<rect x="543.25" y="271.60" width="2.47" height="378.40" fill="#ee6677"><title>Matrix 82; Hybrid minimum gap=17.2000 kcal/mol; error cells &gt;5=127</title></rect>
+<rect x="547.28" y="427.80" width="2.47" height="222.20" fill="#4477aa"><title>Matrix 55; Matrix minimum gap=10.1000 kcal/mol; error cells &gt;5=163</title></rect>
+<rect x="549.75" y="280.40" width="2.47" height="369.60" fill="#ee6677"><title>Matrix 55; Hybrid minimum gap=16.8000 kcal/mol; error cells &gt;5=163</title></rect>
+<rect x="553.78" y="427.80" width="2.47" height="222.20" fill="#4477aa"><title>Matrix 62; Matrix minimum gap=10.1000 kcal/mol; error cells &gt;5=108</title></rect>
+<rect x="556.25" y="273.80" width="2.47" height="376.20" fill="#ee6677"><title>Matrix 62; Hybrid minimum gap=17.1000 kcal/mol; error cells &gt;5=108</title></rect>
+<rect x="560.28" y="425.60" width="2.47" height="224.40" fill="#4477aa"><title>Matrix 23; Matrix minimum gap=10.2000 kcal/mol; error cells &gt;5=148</title></rect>
+<rect x="562.75" y="251.80" width="2.47" height="398.20" fill="#ee6677"><title>Matrix 23; Hybrid minimum gap=18.1000 kcal/mol; error cells &gt;5=148</title></rect>
+<rect x="566.78" y="425.60" width="2.47" height="224.40" fill="#4477aa"><title>Matrix 90; Matrix minimum gap=10.2000 kcal/mol; error cells &gt;5=125</title></rect>
+<rect x="569.25" y="203.40" width="2.47" height="446.60" fill="#ee6677"><title>Matrix 90; Hybrid minimum gap=20.3000 kcal/mol; error cells &gt;5=125</title></rect>
+<rect x="573.28" y="423.40" width="2.47" height="226.60" fill="#4477aa"><title>Matrix 42; Matrix minimum gap=10.3000 kcal/mol; error cells &gt;5=153</title></rect>
+<rect x="575.75" y="282.60" width="2.47" height="367.40" fill="#ee6677"><title>Matrix 42; Hybrid minimum gap=16.7000 kcal/mol; error cells &gt;5=153</title></rect>
+<rect x="579.78" y="423.40" width="2.47" height="226.60" fill="#4477aa"><title>Matrix 98; Matrix minimum gap=10.3000 kcal/mol; error cells &gt;5=155</title></rect>
+<rect x="582.25" y="291.40" width="2.47" height="358.60" fill="#ee6677"><title>Matrix 98; Hybrid minimum gap=16.3000 kcal/mol; error cells &gt;5=155</title></rect>
+<rect x="586.28" y="421.20" width="2.47" height="228.80" fill="#4477aa"><title>Matrix 8; Matrix minimum gap=10.4000 kcal/mol; error cells &gt;5=133</title></rect>
+<rect x="588.75" y="251.80" width="2.47" height="398.20" fill="#ee6677"><title>Matrix 8; Hybrid minimum gap=18.1000 kcal/mol; error cells &gt;5=133</title></rect>
+<rect x="592.78" y="421.20" width="2.47" height="228.80" fill="#4477aa"><title>Matrix 46; Matrix minimum gap=10.4000 kcal/mol; error cells &gt;5=167</title></rect>
+<rect x="595.25" y="289.20" width="2.47" height="360.80" fill="#ee6677"><title>Matrix 46; Hybrid minimum gap=16.4000 kcal/mol; error cells &gt;5=167</title></rect>
+<rect x="599.28" y="421.20" width="2.47" height="228.80" fill="#4477aa"><title>Matrix 80; Matrix minimum gap=10.4000 kcal/mol; error cells &gt;5=131</title></rect>
+<rect x="601.75" y="267.20" width="2.47" height="382.80" fill="#ee6677"><title>Matrix 80; Hybrid minimum gap=17.4000 kcal/mol; error cells &gt;5=131</title></rect>
+<text x="601.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">80</text>
+<rect x="605.78" y="419.00" width="2.47" height="231.00" fill="#4477aa"><title>Matrix 93; Matrix minimum gap=10.5000 kcal/mol; error cells &gt;5=143</title></rect>
+<rect x="608.25" y="280.40" width="2.47" height="369.60" fill="#ee6677"><title>Matrix 93; Hybrid minimum gap=16.8000 kcal/mol; error cells &gt;5=143</title></rect>
+<rect x="612.28" y="416.80" width="2.47" height="233.20" fill="#4477aa"><title>Matrix 47; Matrix minimum gap=10.6000 kcal/mol; error cells &gt;5=166</title></rect>
+<rect x="614.75" y="256.20" width="2.47" height="393.80" fill="#ee6677"><title>Matrix 47; Hybrid minimum gap=17.9000 kcal/mol; error cells &gt;5=166</title></rect>
+<rect x="618.78" y="416.80" width="2.47" height="233.20" fill="#4477aa"><title>Matrix 51; Matrix minimum gap=10.6000 kcal/mol; error cells &gt;5=165</title></rect>
+<rect x="621.25" y="247.40" width="2.47" height="402.60" fill="#ee6677"><title>Matrix 51; Hybrid minimum gap=18.3000 kcal/mol; error cells &gt;5=165</title></rect>
+<rect x="625.28" y="416.80" width="2.47" height="233.20" fill="#4477aa"><title>Matrix 72; Matrix minimum gap=10.6000 kcal/mol; error cells &gt;5=144</title></rect>
+<rect x="627.75" y="269.40" width="2.47" height="380.60" fill="#ee6677"><title>Matrix 72; Hybrid minimum gap=17.3000 kcal/mol; error cells &gt;5=144</title></rect>
+<rect x="631.78" y="416.80" width="2.47" height="233.20" fill="#4477aa"><title>Matrix 32; Matrix minimum gap=10.6000 kcal/mol; error cells &gt;5=173</title></rect>
+<rect x="634.25" y="240.80" width="2.47" height="409.20" fill="#ee6677"><title>Matrix 32; Hybrid minimum gap=18.6000 kcal/mol; error cells &gt;5=173</title></rect>
+<rect x="638.28" y="416.80" width="2.47" height="233.20" fill="#4477aa"><title>Matrix 48; Matrix minimum gap=10.6000 kcal/mol; error cells &gt;5=144</title></rect>
+<rect x="640.75" y="251.80" width="2.47" height="398.20" fill="#ee6677"><title>Matrix 48; Hybrid minimum gap=18.1000 kcal/mol; error cells &gt;5=144</title></rect>
+<rect x="644.78" y="414.60" width="2.47" height="235.40" fill="#4477aa"><title>Matrix 52; Matrix minimum gap=10.7000 kcal/mol; error cells &gt;5=162</title></rect>
+<rect x="647.25" y="260.60" width="2.47" height="389.40" fill="#ee6677"><title>Matrix 52; Hybrid minimum gap=17.7000 kcal/mol; error cells &gt;5=162</title></rect>
+<rect x="651.28" y="412.40" width="2.47" height="237.60" fill="#4477aa"><title>Matrix 60; Matrix minimum gap=10.8000 kcal/mol; error cells &gt;5=139</title></rect>
+<rect x="653.75" y="287.00" width="2.47" height="363.00" fill="#ee6677"><title>Matrix 60; Hybrid minimum gap=16.5000 kcal/mol; error cells &gt;5=139</title></rect>
+<rect x="657.78" y="408.00" width="2.47" height="242.00" fill="#4477aa"><title>Matrix 83; Matrix minimum gap=11.0000 kcal/mol; error cells &gt;5=141</title></rect>
+<rect x="660.25" y="282.60" width="2.47" height="367.40" fill="#ee6677"><title>Matrix 83; Hybrid minimum gap=16.7000 kcal/mol; error cells &gt;5=141</title></rect>
+<rect x="664.28" y="403.60" width="2.47" height="246.40" fill="#4477aa"><title>Matrix 10; Matrix minimum gap=11.2000 kcal/mol; error cells &gt;5=145</title></rect>
+<rect x="666.75" y="260.60" width="2.47" height="389.40" fill="#ee6677"><title>Matrix 10; Hybrid minimum gap=17.7000 kcal/mol; error cells &gt;5=145</title></rect>
+<text x="666.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">90</text>
+<rect x="670.78" y="403.60" width="2.47" height="246.40" fill="#4477aa"><title>Matrix 27; Matrix minimum gap=11.2000 kcal/mol; error cells &gt;5=151</title></rect>
+<rect x="673.25" y="262.80" width="2.47" height="387.20" fill="#ee6677"><title>Matrix 27; Hybrid minimum gap=17.6000 kcal/mol; error cells &gt;5=151</title></rect>
+<rect x="677.28" y="403.60" width="2.47" height="246.40" fill="#4477aa"><title>Matrix 74; Matrix minimum gap=11.2000 kcal/mol; error cells &gt;5=198</title></rect>
+<rect x="679.75" y="243.00" width="2.47" height="407.00" fill="#ee6677"><title>Matrix 74; Hybrid minimum gap=18.5000 kcal/mol; error cells &gt;5=198</title></rect>
+<rect x="683.78" y="399.20" width="2.47" height="250.80" fill="#4477aa"><title>Matrix 56; Matrix minimum gap=11.4000 kcal/mol; error cells &gt;5=127</title></rect>
+<rect x="686.25" y="243.00" width="2.47" height="407.00" fill="#ee6677"><title>Matrix 56; Hybrid minimum gap=18.5000 kcal/mol; error cells &gt;5=127</title></rect>
+<rect x="690.28" y="394.80" width="2.47" height="255.20" fill="#4477aa"><title>Matrix 57; Matrix minimum gap=11.6000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="692.75" y="238.60" width="2.47" height="411.40" fill="#ee6677"><title>Matrix 57; Hybrid minimum gap=18.7000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="696.78" y="383.80" width="2.47" height="266.20" fill="#4477aa"><title>Matrix 16; Matrix minimum gap=12.1000 kcal/mol; error cells &gt;5=160</title></rect>
+<rect x="699.25" y="249.60" width="2.47" height="400.40" fill="#ee6677"><title>Matrix 16; Hybrid minimum gap=18.2000 kcal/mol; error cells &gt;5=160</title></rect>
+<rect x="703.28" y="383.80" width="2.47" height="266.20" fill="#4477aa"><title>Matrix 45; Matrix minimum gap=12.1000 kcal/mol; error cells &gt;5=151</title></rect>
+<rect x="705.75" y="240.80" width="2.47" height="409.20" fill="#ee6677"><title>Matrix 45; Hybrid minimum gap=18.6000 kcal/mol; error cells &gt;5=151</title></rect>
+<rect x="709.78" y="379.40" width="2.47" height="270.60" fill="#4477aa"><title>Matrix 84; Matrix minimum gap=12.3000 kcal/mol; error cells &gt;5=164</title></rect>
+<rect x="712.25" y="212.20" width="2.47" height="437.80" fill="#ee6677"><title>Matrix 84; Hybrid minimum gap=19.9000 kcal/mol; error cells &gt;5=164</title></rect>
+<rect x="716.28" y="377.20" width="2.47" height="272.80" fill="#4477aa"><title>Matrix 19; Matrix minimum gap=12.4000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="718.75" y="234.20" width="2.47" height="415.80" fill="#ee6677"><title>Matrix 19; Hybrid minimum gap=18.9000 kcal/mol; error cells &gt;5=122</title></rect>
+<rect x="722.78" y="377.20" width="2.47" height="272.80" fill="#4477aa"><title>Matrix 2; Matrix minimum gap=12.4000 kcal/mol; error cells &gt;5=134</title></rect>
+<rect x="725.25" y="236.40" width="2.47" height="413.60" fill="#ee6677"><title>Matrix 2; Hybrid minimum gap=18.8000 kcal/mol; error cells &gt;5=134</title></rect>
+<rect x="729.28" y="372.80" width="2.47" height="277.20" fill="#4477aa"><title>Matrix 66; Matrix minimum gap=12.6000 kcal/mol; error cells &gt;5=110</title></rect>
+<rect x="731.75" y="258.40" width="2.47" height="391.60" fill="#ee6677"><title>Matrix 66; Hybrid minimum gap=17.8000 kcal/mol; error cells &gt;5=110</title></rect>
+<text x="731.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">100</text>
+<line x1="85" y1="100" x2="85" y2="650" stroke="#333"/>
+<line x1="85" y1="650" x2="735" y2="650" stroke="#333"/>
+<text x="410.0" y="688" text-anchor="middle" font-family="sans-serif" font-size="11">Matrices sorted by Matrix minimum gap, ascending (rank 1–100)</text>
+<text x="37" y="375.0" transform="rotate(-90 37 375.0)" text-anchor="middle" font-family="sans-serif" font-size="11">Minimum allowed-pair gap (kcal/mol)</text>
+<rect x="295" y="706" width="12" height="12" fill="#4477aa"/>
+<text x="313" y="716" font-family="sans-serif" font-size="10">Matrix</text>
+<rect x="385" y="706" width="12" height="12" fill="#ee6677"/>
+<text x="403" y="716" font-family="sans-serif" font-size="10">Hybrid</text>
+<text x="1115.0" y="84" text-anchor="middle" font-family="sans-serif" font-size="16">T=60 °C</text>
+<line x1="790" y1="650.0" x2="1440" y2="650.0" stroke="#ddd"/>
+<text x="782" y="654.0" text-anchor="end" font-family="sans-serif" font-size="10">0</text>
+<line x1="790" y1="540.0" x2="1440" y2="540.0" stroke="#ddd"/>
+<text x="782" y="544.0" text-anchor="end" font-family="sans-serif" font-size="10">5</text>
+<line x1="790" y1="430.0" x2="1440" y2="430.0" stroke="#ddd"/>
+<text x="782" y="434.0" text-anchor="end" font-family="sans-serif" font-size="10">10</text>
+<line x1="790" y1="320.0" x2="1440" y2="320.0" stroke="#ddd"/>
+<text x="782" y="324.0" text-anchor="end" font-family="sans-serif" font-size="10">15</text>
+<line x1="790" y1="210.0" x2="1440" y2="210.0" stroke="#ddd"/>
+<text x="782" y="214.0" text-anchor="end" font-family="sans-serif" font-size="10">20</text>
+<line x1="790" y1="100.0" x2="1440" y2="100.0" stroke="#ddd"/>
+<text x="782" y="104.0" text-anchor="end" font-family="sans-serif" font-size="10">25</text>
+<rect x="790.78" y="633.28" width="2.47" height="16.72" fill="#4477aa"><title>Matrix 40; Matrix minimum gap=0.7600 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="793.25" y="454.42" width="2.47" height="195.58" fill="#ee6677"><title>Matrix 40; Hybrid minimum gap=8.8900 kcal/mol; error cells &gt;5=6</title></rect>
+<text x="793.2" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">1</text>
+<rect x="797.28" y="605.12" width="2.47" height="44.88" fill="#4477aa"><title>Matrix 25; Matrix minimum gap=2.0400 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="799.75" y="427.80" width="2.47" height="222.20" fill="#ee6677"><title>Matrix 25; Hybrid minimum gap=10.1000 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="803.78" y="600.06" width="2.47" height="49.94" fill="#4477aa"><title>Matrix 99; Matrix minimum gap=2.2700 kcal/mol; error cells &gt;5=16</title></rect>
+<rect x="806.25" y="413.94" width="2.47" height="236.06" fill="#ee6677"><title>Matrix 99; Hybrid minimum gap=10.7300 kcal/mol; error cells &gt;5=16</title></rect>
+<rect x="810.28" y="593.46" width="2.47" height="56.54" fill="#4477aa"><title>Matrix 5; Matrix minimum gap=2.5700 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="812.75" y="478.84" width="2.47" height="171.16" fill="#ee6677"><title>Matrix 5; Hybrid minimum gap=7.7800 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="816.78" y="588.18" width="2.47" height="61.82" fill="#4477aa"><title>Matrix 7; Matrix minimum gap=2.8100 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="819.25" y="465.20" width="2.47" height="184.80" fill="#ee6677"><title>Matrix 7; Hybrid minimum gap=8.4000 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="823.28" y="588.18" width="2.47" height="61.82" fill="#4477aa"><title>Matrix 44; Matrix minimum gap=2.8100 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="825.75" y="412.18" width="2.47" height="237.82" fill="#ee6677"><title>Matrix 44; Hybrid minimum gap=10.8100 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="829.78" y="582.90" width="2.47" height="67.10" fill="#4477aa"><title>Matrix 17; Matrix minimum gap=3.0500 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="832.25" y="469.16" width="2.47" height="180.84" fill="#ee6677"><title>Matrix 17; Hybrid minimum gap=8.2200 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="836.28" y="572.78" width="2.47" height="77.22" fill="#4477aa"><title>Matrix 49; Matrix minimum gap=3.5100 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="838.75" y="393.92" width="2.47" height="256.08" fill="#ee6677"><title>Matrix 49; Hybrid minimum gap=11.6400 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="842.78" y="572.56" width="2.47" height="77.44" fill="#4477aa"><title>Matrix 75; Matrix minimum gap=3.5200 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="845.25" y="401.84" width="2.47" height="248.16" fill="#ee6677"><title>Matrix 75; Hybrid minimum gap=11.2800 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="849.28" y="570.36" width="2.47" height="79.64" fill="#4477aa"><title>Matrix 65; Matrix minimum gap=3.6200 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="851.75" y="391.50" width="2.47" height="258.50" fill="#ee6677"><title>Matrix 65; Hybrid minimum gap=11.7500 kcal/mol; error cells &gt;5=4</title></rect>
+<text x="851.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">10</text>
+<rect x="855.78" y="568.38" width="2.47" height="81.62" fill="#4477aa"><title>Matrix 24; Matrix minimum gap=3.7100 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="858.25" y="449.14" width="2.47" height="200.86" fill="#ee6677"><title>Matrix 24; Hybrid minimum gap=9.1300 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="862.28" y="566.40" width="2.47" height="83.60" fill="#4477aa"><title>Matrix 100; Matrix minimum gap=3.8000 kcal/mol; error cells &gt;5=10</title></rect>
+<rect x="864.75" y="427.58" width="2.47" height="222.42" fill="#ee6677"><title>Matrix 100; Hybrid minimum gap=10.1100 kcal/mol; error cells &gt;5=10</title></rect>
+<rect x="868.78" y="559.58" width="2.47" height="90.42" fill="#4477aa"><title>Matrix 29; Matrix minimum gap=4.1100 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="871.25" y="380.72" width="2.47" height="269.28" fill="#ee6677"><title>Matrix 29; Hybrid minimum gap=12.2400 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="875.28" y="559.14" width="2.47" height="90.86" fill="#4477aa"><title>Matrix 14; Matrix minimum gap=4.1300 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="877.75" y="439.24" width="2.47" height="210.76" fill="#ee6677"><title>Matrix 14; Hybrid minimum gap=9.5800 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="881.78" y="558.70" width="2.47" height="91.30" fill="#4477aa"><title>Matrix 64; Matrix minimum gap=4.1500 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="884.25" y="406.46" width="2.47" height="243.54" fill="#ee6677"><title>Matrix 64; Hybrid minimum gap=11.0700 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="888.28" y="557.60" width="2.47" height="92.40" fill="#4477aa"><title>Matrix 96; Matrix minimum gap=4.2000 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="890.75" y="403.38" width="2.47" height="246.62" fill="#ee6677"><title>Matrix 96; Hybrid minimum gap=11.2100 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="894.78" y="556.94" width="2.47" height="93.06" fill="#4477aa"><title>Matrix 63; Matrix minimum gap=4.2300 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="897.25" y="437.04" width="2.47" height="212.96" fill="#ee6677"><title>Matrix 63; Hybrid minimum gap=9.6800 kcal/mol; error cells &gt;5=14</title></rect>
+<rect x="901.28" y="555.18" width="2.47" height="94.82" fill="#4477aa"><title>Matrix 51; Matrix minimum gap=4.3100 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="903.75" y="385.56" width="2.47" height="264.44" fill="#ee6677"><title>Matrix 51; Hybrid minimum gap=12.0200 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="907.78" y="554.74" width="2.47" height="95.26" fill="#4477aa"><title>Matrix 89; Matrix minimum gap=4.3300 kcal/mol; error cells &gt;5=18</title></rect>
+<rect x="910.25" y="419.66" width="2.47" height="230.34" fill="#ee6677"><title>Matrix 89; Hybrid minimum gap=10.4700 kcal/mol; error cells &gt;5=18</title></rect>
+<rect x="914.28" y="552.54" width="2.47" height="97.46" fill="#4477aa"><title>Matrix 30; Matrix minimum gap=4.4300 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="916.75" y="402.06" width="2.47" height="247.94" fill="#ee6677"><title>Matrix 30; Hybrid minimum gap=11.2700 kcal/mol; error cells &gt;5=8</title></rect>
+<text x="916.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">20</text>
+<rect x="920.78" y="550.56" width="2.47" height="99.44" fill="#4477aa"><title>Matrix 37; Matrix minimum gap=4.5200 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="923.25" y="399.86" width="2.47" height="250.14" fill="#ee6677"><title>Matrix 37; Hybrid minimum gap=11.3700 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="927.28" y="549.46" width="2.47" height="100.54" fill="#4477aa"><title>Matrix 85; Matrix minimum gap=4.5700 kcal/mol; error cells &gt;5=18</title></rect>
+<rect x="929.75" y="429.56" width="2.47" height="220.44" fill="#ee6677"><title>Matrix 85; Hybrid minimum gap=10.0200 kcal/mol; error cells &gt;5=18</title></rect>
+<rect x="933.78" y="546.82" width="2.47" height="103.18" fill="#4477aa"><title>Matrix 79; Matrix minimum gap=4.6900 kcal/mol; error cells &gt;5=16</title></rect>
+<rect x="936.25" y="436.38" width="2.47" height="213.62" fill="#ee6677"><title>Matrix 79; Hybrid minimum gap=9.7100 kcal/mol; error cells &gt;5=16</title></rect>
+<rect x="940.28" y="545.28" width="2.47" height="104.72" fill="#4477aa"><title>Matrix 23; Matrix minimum gap=4.7600 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="942.75" y="409.76" width="2.47" height="240.24" fill="#ee6677"><title>Matrix 23; Hybrid minimum gap=10.9200 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="946.78" y="545.28" width="2.47" height="104.72" fill="#4477aa"><title>Matrix 35; Matrix minimum gap=4.7600 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="949.25" y="394.80" width="2.47" height="255.20" fill="#ee6677"><title>Matrix 35; Hybrid minimum gap=11.6000 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="953.28" y="544.40" width="2.47" height="105.60" fill="#4477aa"><title>Matrix 86; Matrix minimum gap=4.8000 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="955.75" y="365.54" width="2.47" height="284.46" fill="#ee6677"><title>Matrix 86; Hybrid minimum gap=12.9300 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="959.78" y="541.98" width="2.47" height="108.02" fill="#4477aa"><title>Matrix 67; Matrix minimum gap=4.9100 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="962.25" y="411.74" width="2.47" height="238.26" fill="#ee6677"><title>Matrix 67; Hybrid minimum gap=10.8300 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="966.28" y="541.54" width="2.47" height="108.46" fill="#4477aa"><title>Matrix 88; Matrix minimum gap=4.9300 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="968.75" y="421.64" width="2.47" height="228.36" fill="#ee6677"><title>Matrix 88; Hybrid minimum gap=10.3800 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="972.78" y="541.10" width="2.47" height="108.90" fill="#4477aa"><title>Matrix 27; Matrix minimum gap=4.9500 kcal/mol; error cells &gt;5=3</title></rect>
+<rect x="975.25" y="424.28" width="2.47" height="225.72" fill="#ee6677"><title>Matrix 27; Hybrid minimum gap=10.2600 kcal/mol; error cells &gt;5=3</title></rect>
+<rect x="979.28" y="533.40" width="2.47" height="116.60" fill="#4477aa"><title>Matrix 26; Matrix minimum gap=5.3000 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="981.75" y="354.54" width="2.47" height="295.46" fill="#ee6677"><title>Matrix 26; Hybrid minimum gap=13.4300 kcal/mol; error cells &gt;5=4</title></rect>
+<text x="981.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">30</text>
+<rect x="985.78" y="531.42" width="2.47" height="118.58" fill="#4477aa"><title>Matrix 61; Matrix minimum gap=5.3900 kcal/mol; error cells &gt;5=16</title></rect>
+<rect x="988.25" y="417.68" width="2.47" height="232.32" fill="#ee6677"><title>Matrix 61; Hybrid minimum gap=10.5600 kcal/mol; error cells &gt;5=16</title></rect>
+<rect x="992.28" y="529.88" width="2.47" height="120.12" fill="#4477aa"><title>Matrix 58; Matrix minimum gap=5.4600 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="994.75" y="360.70" width="2.47" height="289.30" fill="#ee6677"><title>Matrix 58; Hybrid minimum gap=13.1500 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="998.78" y="529.66" width="2.47" height="120.34" fill="#4477aa"><title>Matrix 38; Matrix minimum gap=5.4700 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1001.25" y="403.38" width="2.47" height="246.62" fill="#ee6677"><title>Matrix 38; Hybrid minimum gap=11.2100 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1005.28" y="528.78" width="2.47" height="121.22" fill="#4477aa"><title>Matrix 3; Matrix minimum gap=5.5100 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1007.75" y="352.78" width="2.47" height="297.22" fill="#ee6677"><title>Matrix 3; Hybrid minimum gap=13.5100 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1011.78" y="526.14" width="2.47" height="123.86" fill="#4477aa"><title>Matrix 12; Matrix minimum gap=5.6300 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1014.25" y="387.32" width="2.47" height="262.68" fill="#ee6677"><title>Matrix 12; Hybrid minimum gap=11.9400 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1018.28" y="524.38" width="2.47" height="125.62" fill="#4477aa"><title>Matrix 18; Matrix minimum gap=5.7100 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="1020.75" y="390.40" width="2.47" height="259.60" fill="#ee6677"><title>Matrix 18; Hybrid minimum gap=11.8000 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="1024.78" y="512.72" width="2.47" height="137.28" fill="#4477aa"><title>Matrix 41; Matrix minimum gap=6.2400 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1027.25" y="386.66" width="2.47" height="263.34" fill="#ee6677"><title>Matrix 41; Hybrid minimum gap=11.9700 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1031.28" y="502.16" width="2.47" height="147.84" fill="#4477aa"><title>Matrix 22; Matrix minimum gap=6.7200 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1033.75" y="391.06" width="2.47" height="258.94" fill="#ee6677"><title>Matrix 22; Hybrid minimum gap=11.7700 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1037.78" y="501.50" width="2.47" height="148.50" fill="#4477aa"><title>Matrix 28; Matrix minimum gap=6.7500 kcal/mol; error cells &gt;5=10</title></rect>
+<rect x="1040.25" y="369.06" width="2.47" height="280.94" fill="#ee6677"><title>Matrix 28; Hybrid minimum gap=12.7700 kcal/mol; error cells &gt;5=10</title></rect>
+<rect x="1044.28" y="500.84" width="2.47" height="149.16" fill="#4477aa"><title>Matrix 97; Matrix minimum gap=6.7800 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1046.75" y="344.42" width="2.47" height="305.58" fill="#ee6677"><title>Matrix 97; Hybrid minimum gap=13.8900 kcal/mol; error cells &gt;5=8</title></rect>
+<text x="1046.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">40</text>
+<rect x="1050.78" y="500.40" width="2.47" height="149.60" fill="#4477aa"><title>Matrix 76; Matrix minimum gap=6.8000 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1053.25" y="388.64" width="2.47" height="261.36" fill="#ee6677"><title>Matrix 76; Hybrid minimum gap=11.8800 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1057.28" y="499.52" width="2.47" height="150.48" fill="#4477aa"><title>Matrix 91; Matrix minimum gap=6.8400 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="1059.75" y="379.62" width="2.47" height="270.38" fill="#ee6677"><title>Matrix 91; Hybrid minimum gap=12.2900 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="1063.78" y="498.20" width="2.47" height="151.80" fill="#4477aa"><title>Matrix 13; Matrix minimum gap=6.9000 kcal/mol; error cells &gt;5=10</title></rect>
+<rect x="1066.25" y="387.98" width="2.47" height="262.02" fill="#ee6677"><title>Matrix 13; Hybrid minimum gap=11.9100 kcal/mol; error cells &gt;5=10</title></rect>
+<rect x="1070.28" y="496.44" width="2.47" height="153.56" fill="#4477aa"><title>Matrix 34; Matrix minimum gap=6.9800 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1072.75" y="382.70" width="2.47" height="267.30" fill="#ee6677"><title>Matrix 34; Hybrid minimum gap=12.1500 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1076.78" y="493.58" width="2.47" height="156.42" fill="#4477aa"><title>Matrix 95; Matrix minimum gap=7.1100 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1079.25" y="379.62" width="2.47" height="270.38" fill="#ee6677"><title>Matrix 95; Hybrid minimum gap=12.2900 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1083.28" y="490.28" width="2.47" height="159.72" fill="#4477aa"><title>Matrix 84; Matrix minimum gap=7.2600 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1085.75" y="353.88" width="2.47" height="296.12" fill="#ee6677"><title>Matrix 84; Hybrid minimum gap=13.4600 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1089.78" y="487.64" width="2.47" height="162.36" fill="#4477aa"><title>Matrix 48; Matrix minimum gap=7.3800 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1092.25" y="375.22" width="2.47" height="274.78" fill="#ee6677"><title>Matrix 48; Hybrid minimum gap=12.4900 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1096.28" y="486.10" width="2.47" height="163.90" fill="#4477aa"><title>Matrix 46; Matrix minimum gap=7.4500 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1098.75" y="364.88" width="2.47" height="285.12" fill="#ee6677"><title>Matrix 46; Hybrid minimum gap=12.9600 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1102.78" y="484.12" width="2.47" height="165.88" fill="#4477aa"><title>Matrix 31; Matrix minimum gap=7.5400 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="1105.25" y="364.22" width="2.47" height="285.78" fill="#ee6677"><title>Matrix 31; Hybrid minimum gap=12.9900 kcal/mol; error cells &gt;5=12</title></rect>
+<rect x="1109.28" y="481.48" width="2.47" height="168.52" fill="#4477aa"><title>Matrix 1; Matrix minimum gap=7.6600 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1111.75" y="370.60" width="2.47" height="279.40" fill="#ee6677"><title>Matrix 1; Hybrid minimum gap=12.7000 kcal/mol; error cells &gt;5=2</title></rect>
+<text x="1111.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">50</text>
+<rect x="1115.78" y="481.48" width="2.47" height="168.52" fill="#4477aa"><title>Matrix 50; Matrix minimum gap=7.6600 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1118.25" y="321.10" width="2.47" height="328.90" fill="#ee6677"><title>Matrix 50; Hybrid minimum gap=14.9500 kcal/mol; error cells &gt;5=8</title></rect>
+<rect x="1122.28" y="480.82" width="2.47" height="169.18" fill="#4477aa"><title>Matrix 16; Matrix minimum gap=7.6900 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1124.75" y="332.10" width="2.47" height="317.90" fill="#ee6677"><title>Matrix 16; Hybrid minimum gap=14.4500 kcal/mol; error cells &gt;5=4</title></rect>
+<rect x="1128.78" y="471.80" width="2.47" height="178.20" fill="#4477aa"><title>Matrix 66; Matrix minimum gap=8.1000 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1131.25" y="354.98" width="2.47" height="295.02" fill="#ee6677"><title>Matrix 66; Hybrid minimum gap=13.4100 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1135.28" y="471.14" width="2.47" height="178.86" fill="#4477aa"><title>Matrix 47; Matrix minimum gap=8.1300 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1137.75" y="356.08" width="2.47" height="293.92" fill="#ee6677"><title>Matrix 47; Hybrid minimum gap=13.3600 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1141.78" y="470.48" width="2.47" height="179.52" fill="#4477aa"><title>Matrix 42; Matrix minimum gap=8.1600 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1144.25" y="347.50" width="2.47" height="302.50" fill="#ee6677"><title>Matrix 42; Hybrid minimum gap=13.7500 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1148.28" y="470.04" width="2.47" height="179.96" fill="#4477aa"><title>Matrix 87; Matrix minimum gap=8.1800 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1150.75" y="331.44" width="2.47" height="318.56" fill="#ee6677"><title>Matrix 87; Hybrid minimum gap=14.4800 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1154.78" y="469.16" width="2.47" height="180.84" fill="#4477aa"><title>Matrix 33; Matrix minimum gap=8.2200 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1157.25" y="343.54" width="2.47" height="306.46" fill="#ee6677"><title>Matrix 33; Hybrid minimum gap=13.9300 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1161.28" y="468.28" width="2.47" height="181.72" fill="#4477aa"><title>Matrix 90; Matrix minimum gap=8.2600 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1163.75" y="356.74" width="2.47" height="293.26" fill="#ee6677"><title>Matrix 90; Hybrid minimum gap=13.3300 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1167.78" y="458.38" width="2.47" height="191.62" fill="#4477aa"><title>Matrix 39; Matrix minimum gap=8.7100 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1170.25" y="338.70" width="2.47" height="311.30" fill="#ee6677"><title>Matrix 39; Hybrid minimum gap=14.1500 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1174.28" y="455.08" width="2.47" height="194.92" fill="#4477aa"><title>Matrix 52; Matrix minimum gap=8.8600 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1176.75" y="333.86" width="2.47" height="316.14" fill="#ee6677"><title>Matrix 52; Hybrid minimum gap=14.3700 kcal/mol; error cells &gt;5=2</title></rect>
+<text x="1176.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">60</text>
+<rect x="1180.78" y="448.92" width="2.47" height="201.08" fill="#4477aa"><title>Matrix 98; Matrix minimum gap=9.1400 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1183.25" y="335.18" width="2.47" height="314.82" fill="#ee6677"><title>Matrix 98; Hybrid minimum gap=14.3100 kcal/mol; error cells &gt;5=6</title></rect>
+<rect x="1187.28" y="433.08" width="2.47" height="216.92" fill="#4477aa"><title>Matrix 20; Matrix minimum gap=9.8600 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1189.75" y="316.48" width="2.47" height="333.52" fill="#ee6677"><title>Matrix 20; Hybrid minimum gap=15.1600 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1193.78" y="398.10" width="2.47" height="251.90" fill="#4477aa"><title>Matrix 21; Matrix minimum gap=11.4500 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1196.25" y="252.68" width="2.47" height="397.32" fill="#ee6677"><title>Matrix 21; Hybrid minimum gap=18.0600 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1200.28" y="397.22" width="2.47" height="252.78" fill="#4477aa"><title>Matrix 62; Matrix minimum gap=11.4900 kcal/mol; error cells &gt;5=2</title></rect>
+<rect x="1202.75" y="282.16" width="2.47" height="367.84" fill="#ee6677"><title>Matrix 62; Hybrid minimum gap=16.7200 kcal/mol; error cells &gt;5=2</title></rect>
+<text x="1241.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">70</text>
+<text x="1306.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">80</text>
+<text x="1371.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">90</text>
+<text x="1436.8" y="668" text-anchor="middle" font-family="sans-serif" font-size="9">100</text>
+<line x1="790" y1="100" x2="790" y2="650" stroke="#333"/>
+<line x1="790" y1="650" x2="1440" y2="650" stroke="#333"/>
+<text x="1115.0" y="688" text-anchor="middle" font-family="sans-serif" font-size="11">Matrices sorted by Matrix minimum gap, ascending (rank 1–100)</text>
+<text x="742" y="375.0" transform="rotate(-90 742 375.0)" text-anchor="middle" font-family="sans-serif" font-size="11">Minimum allowed-pair gap (kcal/mol)</text>
+<rect x="1000" y="706" width="12" height="12" fill="#4477aa"/>
+<text x="1018" y="716" font-family="sans-serif" font-size="10">Matrix</text>
+<rect x="1090" y="706" width="12" height="12" fill="#ee6677"/>
+<text x="1108" y="716" font-family="sans-serif" font-size="10">Hybrid</text>
+</svg>

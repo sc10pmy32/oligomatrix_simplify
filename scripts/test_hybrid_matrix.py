@@ -42,15 +42,15 @@ class HybridMatrixTests(unittest.TestCase):
             self.assertEqual(hybrid[i, i + 1], exact[0, 0])
             self.assertEqual(hybrid[i + 1, i], exact[0, 0])
 
-    def test_gap_can_trigger_full_mfe_recalculation(self):
-        simplified = hybrid_matrix(SEQUENCES, gap=0.0, **self.settings)
-        recalculated = hybrid_matrix(SEQUENCES, gap=5.0, **self.settings)
+    def test_gap_can_retain_simplified_energy_when_neighbor_checks_pass(self):
+        recalculated = hybrid_matrix(SEQUENCES, gap=0.0, **self.settings)
+        simplified = hybrid_matrix(SEQUENCES, gap=5.0, **self.settings)
         calculator = EnergyCalculator(**self.settings)
-        exact = calculator.matrix([SEQUENCES[0]], [SEQUENCES[2]])[0, 0]
+        exact = calculator.matrix([SEQUENCES[0]], [SEQUENCES[3]])[0, 0]
 
-        self.assertNotEqual(simplified[0, 2], exact)
-        self.assertEqual(recalculated[0, 2], exact)
-        self.assertEqual(recalculated[2, 0], exact)
+        self.assertEqual(recalculated[0, 3], exact)
+        self.assertNotEqual(simplified[0, 3], exact)
+        self.assertEqual(simplified[0, 3], simplified[3, 0])
 
     def test_calculator_method_matches_function(self):
         expected = hybrid_matrix(SEQUENCES, gap=4.0, **self.settings)

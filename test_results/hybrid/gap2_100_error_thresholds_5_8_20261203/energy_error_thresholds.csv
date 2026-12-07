@@ -1,0 +1,7 @@
+temperature_C,comparison,cells_total,errors_gt_5_kcal_mol,percent_cells_gt_5,matrices_with_error_gt_5,errors_gt_8_kcal_mol,percent_cells_gt_8,matrices_with_error_gt_8,max_absolute_error_kcal_mol
+37.0,ordinary_matrix_vs_mfe_dimer,51300,0,0.0,0,0,0.0,0,0.0
+37.0,hybrid_vs_ordinary_matrix,51300,14526,28.31578947368421,100,3132,6.105263157894737,100,14.700000762939453
+37.0,hybrid_vs_mfe_dimer,51300,14526,28.31578947368421,100,3132,6.105263157894737,100,14.700000762939453
+60.0,ordinary_matrix_vs_mfe_dimer,51300,0,0.0,0,0,0.0,0,0.04000091552734375
+60.0,hybrid_vs_ordinary_matrix,51300,447,0.8713450292397661,64,28,0.05458089668615984,14,8.460000038146973
+60.0,hybrid_vs_mfe_dimer,51300,447,0.8713450292397661,64,28,0.05458089668615984,14,8.460000038146973

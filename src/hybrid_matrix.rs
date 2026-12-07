@@ -140,7 +140,7 @@ pub(crate) fn calculate(
 
 fn needs_mfe_recalculation(simple: f32, left: f32, right: f32, gap: f32) -> bool {
     let adjusted = simple - gap;
-    adjusted < left && adjusted < right
+    adjusted >= left || adjusted >= right
 }
 
 #[cfg(test)]
@@ -148,9 +148,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn gap_recalculation_rule_matches_both_exact_neighbors() {
-        assert!(needs_mfe_recalculation(-12.0, -10.0, -8.0, 5.0));
-        assert!(!needs_mfe_recalculation(-2.0, -10.0, -8.0, 5.0));
-        assert!(!needs_mfe_recalculation(-5.0, -10.0, -8.0, 5.0));
+    fn gap_recalculates_when_either_directional_neighbor_check_fails() {
+        assert!(!needs_mfe_recalculation(-20.0, -10.0, -8.0, 5.0));
+        assert!(needs_mfe_recalculation(-12.0, -18.0, -10.0, 5.0));
+        assert!(needs_mfe_recalculation(-12.0, -10.0, -18.0, 5.0));
+        assert!(needs_mfe_recalculation(-5.0, -10.0, -8.0, 5.0));
     }
 }

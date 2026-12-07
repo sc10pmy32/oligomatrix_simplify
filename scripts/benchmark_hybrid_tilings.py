@@ -262,7 +262,7 @@ def summarize_selection_errors(reference_results, candidate_results):
     }
 
 
-def run_benchmark(sequence, tilings, seed, temperatures, parallel_threads):
+def run_benchmark(sequence, tilings, seed, temperatures, parallel_threads, gaps):
     cases = len(tilings)
     results = {
         "sequence_length": len(sequence),
@@ -273,6 +273,11 @@ def run_benchmark(sequence, tilings, seed, temperatures, parallel_threads):
         "thresholded_error_rule": (
             "MAE/RMSE exclude cells whose absolute error is below the threshold; "
             "cells with error equal to or above it are included."
+        ),
+        "hybrid_gap_rule": (
+            "Keep a simplified off-diagonal energy only when simple_energy "
+            "minus gap is lower than both exact neighboring energies; "
+            "otherwise recalculate it with full MFE."
         ),
         "selection_criterion": (
             "For off-diagonal cells, max energy among permitted adjacent pairs "
@@ -324,7 +329,7 @@ def run_benchmark(sequence, tilings, seed, temperatures, parallel_threads):
                 "parallel_selection": [],
                 "per_case": [],
             }
-            for gap in (2.0, 5.0, 10.0)
+            for gap in gaps
         }
 
         for case_number, segments in enumerate(tilings):
@@ -667,7 +672,10 @@ def run_benchmark(sequence, tilings, seed, temperatures, parallel_threads):
 def write_distribution_svg(results, path):
     """Write dependency-free MAE/RMSE box plots for every temperature and gap."""
     temperatures = list(results["temperatures_celsius"])
-    gaps = (2.0, 5.0, 10.0)
+    gaps = tuple(
+        float(gap)
+        for gap in results["temperatures_celsius"][temperatures[0]]["hybrid_by_gap"]
+    )
     width, height = 1200, 720
     panel_width, panel_height = 530, 290
     margin_x, margin_y = 70, 70
@@ -764,7 +772,10 @@ def write_distribution_svg(results, path):
 def write_mae_count_distribution_svg(results, path):
     """Write histograms showing how many matrices fall into each thresholded-MAE bin."""
     temperatures = list(results["temperatures_celsius"])
-    gaps = (2.0, 5.0, 10.0)
+    gaps = tuple(
+        float(gap)
+        for gap in results["temperatures_celsius"][temperatures[0]]["hybrid_by_gap"]
+    )
     colors = {2.0: "#4477aa", 5.0: "#ee6677", 10.0: "#228833"}
     width, height = 1200, 620
     panel_width, panel_height = 530, 470
@@ -878,7 +889,10 @@ def write_mae_count_distribution_svg(results, path):
 def write_per_matrix_scatter_svg(results, path):
     """Write all thresholded per-matrix MAE/RMSE values as jittered points."""
     temperatures = list(results["temperatures_celsius"])
-    gaps = (2.0, 5.0, 10.0)
+    gaps = tuple(
+        float(gap)
+        for gap in results["temperatures_celsius"][temperatures[0]]["hybrid_by_gap"]
+    )
     colors = {2.0: "#4477aa", 5.0: "#ee6677", 10.0: "#228833"}
     width, height = 1200, 720
     panel_width, panel_height = 530, 290
@@ -990,6 +1004,14 @@ def parse_args():
         help="Parallel CPU threads (0 uses the library default, up to 8)",
     )
     parser.add_argument(
+        "--gap",
+        type=float,
+        choices=(2.0, 5.0, 10.0),
+        action="append",
+        dest="gaps",
+        help="Hybrid gap in kcal/mol; repeat to select multiple (default: 2, 5, and 10)",
+    )
+    parser.add_argument(
         "--json",
         type=Path,
         help="Path to save all per-case metrics (default: <run folder>/hybrid_accuracy_report.json)",
@@ -1016,6 +1038,9 @@ def parse_args():
         parser.error("Do not repeat the same temperature")
     if len(args.temperatures) > 2:
         parser.error("At most two temperatures can be plotted; choose 37 and/or 60 C")
+    args.gaps = args.gaps or [2.0, 5.0, 10.0]
+    if len(set(args.gaps)) != len(args.gaps):
+        parser.error("Do not repeat the same gap")
     run_name = args.name or datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     args.output_dir = Path("test_results") / "hybrid" / run_name
     args.json = args.json or args.output_dir / "hybrid_accuracy_report.json"
@@ -1046,6 +1071,7 @@ def main():
         seed,
         args.temperatures,
         args.threads,
+        args.gaps,
     )
     args.output_dir.mkdir(parents=True, exist_ok=False)
     for output_path in (args.json, args.plot, args.scatter_plot):
