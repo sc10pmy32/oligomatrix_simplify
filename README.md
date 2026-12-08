@@ -49,6 +49,31 @@ Set `diagonal_min_only=True` to keep only square matrices where every diagonal e
 
 For an oligo-by-target matrix, the diagonal represents the intended partners only if both lists use the same partner order. Off-diagonal entries describe alternative oligo–target pairs. An oligo-by-oligo matrix describes pairings within the oligo pool. The score includes separately folded strands and does not give the concentration of bound duplexes.
 
+## Simplified DNA duplex matrix
+
+`DimerEnergyCalculator` provides a separate Mathews 2004 DNA-only path for duplex energies. Unlike `EnergyCalculator`, it does not consider multiloops or choose between a duplex and two independently folded monomers. It includes tail hairpins and limited side hairpins at duplex junctions. `hairpin_mode="fast"` considers continuous hairpin stems; `hairpin_mode="full"` also considers internal loops and bulges in hairpin stems.
+
+```python
+from oligomatrix import DimerEnergyCalculator
+
+calc = DimerEnergyCalculator(temperature=37.0, threads=8, hairpin_mode="fast")
+hairpins = calc.precompute_hairpins("GGGGAAAACCCC")
+energy = calc.energy("GGGGGG", "CCCCCC", first_hairpins=hairpins)
+matrix = calc.matrix(["GGGGGG", "CCCCCC", "GATCGATC"])
+```
+
+The calculator can precompute hairpins itself when `energy()` receives no prepared data. The matrix computes each unordered sequence pair once and returns a symmetric square `float32` NumPy array, including homodimer values on its diagonal. The Rust API exposes the same operations through `DimerMatrixCalculator`, `HairpinMode` and `HairpinPrecompute`.
+
+The comparison harness generates 100 tilings with the existing fixture generator, then compares the new matrix with ViennaRNA and the legacy `EnergyCalculator.matrix()` at both 37 °C and 60 °C. Rust matrix pairs run in parallel through Rayon; ViennaRNA pairs run in a reusable process pool. It saves signed differences in kcal/mol in an NPZ array shaped `(temperature, tiling, oligo, oligo)`, with NaN padding for differently sized matrices, plus a CSV summary. The simplified DP is not expected to match every `mfe_dimer()` result because its structure space differs.
+
+```sh
+cargo build --release --features python --lib
+.venv/bin/python scripts/generate_duplex_vienna_cases.py --cases 100 --output test_results/duplex_vienna_cases_100.csv
+.venv/bin/python scripts/check_dimer_matrix.py --tilings test_results/duplex_vienna_cases_100.csv --cases 100 --temperatures 37 60 --threads 8 --vienna-workers 4
+```
+
+The default result files are `test_results/dimer_matrix_errors_37_60.npz` and `test_results/dimer_matrix_errors_37_60.summary.csv`. Load the error arrays with `numpy.load(..., allow_pickle=False)`; the NPZ stores the input tilings as JSON text and does not require pickle.
+
 ## NVIDIA GPU acceleration with CUDA
 
 ```python
@@ -122,6 +147,7 @@ Cargo builds the Rust library without Python bindings by default. Use `MatrixCal
 | --- | --- |
 | `src/params.rs`, `data/*.par` | Turner and Mathews parameter tables and temperature adjustment |
 | `src/folding.rs` | Dynamic programming for single-strand and two-strand folding |
+| `src/dimer.rs`, `src/dimer_matrix.rs`, `src/hairpin.rs` | Simplified DNA duplex recurrence, pairwise matrix and hairpin preprocessing |
 | `src/gpu/` | Energy functions, diagonal folding recurrences and input packing shared by the GPU backends |
 | `src/cuda/`, `src/metal/` | NVIDIA and Apple GPU kernel launches and result transfer to Rust |
 | `src/matrix.rs`, `src/workers.rs` | Strand indexing, caching, matrix assembly and the CPU thread pool |
