@@ -1,4 +1,4 @@
-"""Save DNA dimer-matrix error arrays against ViennaRNA and legacy folding."""
+"""Save DNA dimer-matrix error arrays and full energy matrices against ViennaRNA and legacy folding."""
 
 import argparse
 import csv
@@ -85,13 +85,14 @@ def load_oligo_sets(path, count):
     return result
 
 
-def compare(args):
-    tilings = load_oligo_sets(args.tilings, args.cases)
+def compare_for_mode(args, tilings, hairpin_mode):
     max_oligos = max(len(tiling["oligos"]) for tiling in tilings)
     shape = (len(args.temperatures), len(tilings), max_oligos, max_oligos)
+    matrices = np.full(shape, np.nan, dtype=np.float32)
     error_vs_vienna = np.full(shape, np.nan, dtype=np.float32)
     error_vs_legacy = np.full(shape, np.nan, dtype=np.float32)
-    oligo_counts = np.asarray([len(tiling["oligos"]) for tiling in tilings], dtype=np.int16)
+    vienna_matrices = np.full(shape, np.nan, dtype=np.float32) if args.reference in ("vienna", "both") else None
+    legacy_matrices = np.full(shape, np.nan, dtype=np.float32) if args.reference in ("legacy", "both") else None
     summary = []
 
     if args.reference in ("vienna", "both") and RNA.__version__ != "2.8.0":
@@ -115,7 +116,7 @@ def compare(args):
         calculator = DimerEnergyCalculator(
             temperature=temperature,
             threads=args.threads,
-            hairpin_mode=args.hairpin_mode,
+            hairpin_mode=hairpin_mode,
         )
 
         with pool_context as vienna_pool:
@@ -148,12 +149,17 @@ def compare(args):
                     slice(0, len(oligos)),
                     slice(0, len(oligos)),
                 )
+                matrices[cells] = matrix
+
                 if args.reference in ("legacy", "both"):
-                    legacy_matrix = legacy.matrix(oligos, oligos)
-                    error_vs_legacy[cells] = matrix - legacy_matrix
+                    l_mat = legacy.matrix(oligos, oligos)
+                    legacy_matrices[cells] = l_mat
+                    error_vs_legacy[cells] = matrix - l_mat
+
                 if args.reference in ("vienna", "both"):
-                    reference = vienna_matrix(oligos, vienna_pool)
-                    error_vs_vienna[cells] = matrix - reference
+                    v_mat = vienna_matrix(oligos, vienna_pool)
+                    vienna_matrices[cells] = v_mat
+                    error_vs_vienna[cells] = matrix - v_mat
 
                 row = {
                     "temperature_c": temperature,
@@ -171,41 +177,67 @@ def compare(args):
                         row[f"{label}_mean_abs_error"] = ""
                 summary.append(row)
                 print(
-                    f"{temperature:g} C: tiling {tiling_index + 1}/{len(tilings)} "
+                    f"[{hairpin_mode}] {temperature:g} C: tiling {tiling_index + 1}/{len(tilings)} "
                     f"({len(oligos)} oligos)",
                     flush=True,
                 )
 
+    return matrices, vienna_matrices, legacy_matrices, error_vs_vienna, error_vs_legacy, summary
+
+
+def compare(args):
+    tilings = load_oligo_sets(args.tilings, args.cases)
+    oligo_counts = np.asarray([len(tiling["oligos"]) for tiling in tilings], dtype=np.int16)
+
+    modes = ["fast", "full"] if args.hairpin_mode == "both" else [args.hairpin_mode]
+
+    payload = {
+        "temperatures": np.asarray(args.temperatures, dtype=np.float32),
+        "oligo_counts": oligo_counts,
+        "tilings_json": np.asarray(json.dumps(tilings)),
+    }
+
+    all_summaries = []
+
+    for mode in modes:
+        matrices, v_matrices, l_matrices, v_err, l_err, summary = compare_for_mode(args, tilings, mode)
+        payload[f"dimer_matrices_{mode}"] = matrices
+        if v_matrices is not None:
+            payload[f"vienna_matrices_{mode}"] = v_matrices
+            payload[f"error_vs_vienna_{mode}"] = v_err
+        if l_matrices is not None:
+            payload[f"legacy_matrices_{mode}"] = l_matrices
+            payload[f"error_vs_legacy_{mode}"] = l_err
+
+        for row in summary:
+            row_with_mode = {"hairpin_mode": mode, **row}
+            all_summaries.append(row_with_mode)
+
+        for label, errors in (("ViennaRNA", v_err), ("legacy matrix", l_err)):
+            finite = np.abs(errors[np.isfinite(errors)])
+            if finite.size:
+                maximum = float(finite.max())
+                print(f"[{mode}] {label}: max |error|={maximum:.4f}, mean |error|={finite.mean():.4f} kcal/mol")
+                if args.tolerance is not None and maximum > args.tolerance:
+                    raise SystemExit(
+                        f"[{mode}] {label} maximum error {maximum:.4f} exceeds tolerance {args.tolerance:.4f}"
+                    )
+
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        args.output,
-        temperatures=np.asarray(args.temperatures, dtype=np.float32),
-        error_vs_vienna=error_vs_vienna,
-        error_vs_legacy=error_vs_legacy,
-        oligo_counts=oligo_counts,
-        tilings_json=np.asarray(json.dumps(tilings)),
-    )
+    np.savez_compressed(args.output, **payload)
+
     summary_path = args.output.with_suffix(".summary.csv")
     fields = [
-        "temperature_c", "tiling", "oligo_count", "unordered_pairs",
+        "hairpin_mode", "temperature_c", "tiling", "oligo_count", "unordered_pairs",
         "vienna_max_abs_error", "vienna_mean_abs_error",
         "legacy_max_abs_error", "legacy_mean_abs_error",
     ]
     with summary_path.open("w", encoding="ascii", newline="") as destination:
         writer = csv.DictWriter(destination, fieldnames=fields)
         writer.writeheader()
-        writer.writerows(summary)
-    print(f"Saved error matrices to {args.output}")
+        writer.writerows(all_summaries)
+    print(f"Saved energy matrices and errors to {args.output}")
     print(f"Saved per-tiling summary to {summary_path}")
-    for label, errors in (("ViennaRNA", error_vs_vienna), ("legacy matrix", error_vs_legacy)):
-        finite = np.abs(errors[np.isfinite(errors)])
-        if finite.size:
-            maximum = float(finite.max())
-            print(f"{label}: max |error|={maximum:.4f}, mean |error|={finite.mean():.4f} kcal/mol")
-            if args.tolerance is not None and maximum > args.tolerance:
-                raise SystemExit(
-                    f"{label} maximum error {maximum:.4f} exceeds tolerance {args.tolerance:.4f}"
-                )
 
 
 def main():
@@ -217,15 +249,13 @@ def main():
     parser.add_argument("--temperatures", type=float, nargs="+", default=[37.0, 60.0])
     parser.add_argument("--threads", type=int, default=0)
     parser.add_argument("--vienna-workers", type=int, default=8)
-    parser.add_argument("--hairpin-mode", choices=("fast", "full"), default="fast")
+    parser.add_argument("--hairpin-mode", choices=("fast", "full", "both"), default="both")
     parser.add_argument("--tolerance", type=float)
     args = parser.parse_args()
     if args.cases < 1:
         parser.error("--cases must be positive")
     if any(temperature <= -273.15 for temperature in args.temperatures):
-        parser.error("temperatures must be above absolute zero")
-    if args.vienna_workers < 1:
-        parser.error("--vienna-workers must be positive")
+        parser.error("--temperatures must be well above absolute zero")
     compare(args)
 
 
