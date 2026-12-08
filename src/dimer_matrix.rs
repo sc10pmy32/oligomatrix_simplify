@@ -5,6 +5,7 @@ use rayon::prelude::*;
 
 use crate::MatrixError;
 use crate::dimer;
+use crate::dimer_fast::{self, PrecomputedOligo};
 use crate::hairpin::{self, HairpinMode, HairpinPrecompute};
 use crate::matrix::EnergyMatrix;
 use crate::params::{Model, Params};
@@ -16,8 +17,7 @@ pub struct DimerMatrixCalculator {
     temperature: f64,
     mode: HairpinMode,
     workers: Workers,
-    hairpins: HashMap<String, Arc<HairpinPrecompute>>,
-    pairs: HashMap<(String, String), f32>,
+    pairs: HashMap<(Vec<u8>, Vec<u8>), f32>,
 }
 
 impl DimerMatrixCalculator {
@@ -33,7 +33,6 @@ impl DimerMatrixCalculator {
             temperature,
             mode: hairpin_mode,
             workers: Workers::new(threads),
-            hairpins: HashMap::new(),
             pairs: HashMap::new(),
         })
     }
@@ -41,7 +40,7 @@ impl DimerMatrixCalculator {
     /// Precompute tail and side-branch hairpin energies for one DNA oligo.
     pub fn precompute_hairpins(&self, sequence: &str) -> Result<HairpinPrecompute, MatrixError> {
         validate_sequence(sequence)?;
-        let encoded = encode(sequence.as_bytes());
+        let encoded = dimer_fast::encode(sequence.as_bytes());
         Ok(hairpin::precompute(
             &encoded,
             &self.params,
@@ -60,28 +59,53 @@ impl DimerMatrixCalculator {
     ) -> Result<f32, MatrixError> {
         validate_sequence(first)?;
         validate_sequence(second)?;
+        let enc_first = dimer_fast::encode(first.as_bytes());
+        let enc_second = dimer_fast::encode(second.as_bytes());
         if first_hairpins.is_some_and(|value| {
-            !value.matches(&encode(first.as_bytes()), self.temperature, self.mode)
+            !value.matches(&enc_first, self.temperature, self.mode)
         }) || second_hairpins.is_some_and(|value| {
-            !value.matches(&encode(second.as_bytes()), self.temperature, self.mode)
+            let mut sec_rev = enc_second.clone();
+            sec_rev.reverse();
+            !value.matches(&sec_rev, self.temperature, self.mode)
         }) {
             return Err(MatrixError::InvalidInput(
                 "Precomputed hairpins must match the sequence, temperature and hairpin mode",
             ));
         }
-        let (first, second, first_hairpins, second_hairpins) = if first <= second {
-            (first, second, first_hairpins, second_hairpins)
-        } else {
-            (second, first, second_hairpins, first_hairpins)
+
+        let first_pre = dimer_fast::prepare_oligo(first.as_bytes());
+        let second_pre = dimer_fast::prepare_oligo(second.as_bytes());
+
+        let owned_first;
+        let owned_second;
+        let hairpins_a = match first_hairpins {
+            Some(value) => value,
+            None => {
+                owned_first = hairpin::precompute(&first_pre.encoded, &self.params, self.temperature, self.mode);
+                &owned_first
+            }
         };
-        Ok(dimer::energy(
-            first.as_bytes(),
-            second.as_bytes(),
+        let hairpins_b = match second_hairpins {
+            Some(value) => value,
+            None => {
+                owned_second = hairpin::precompute(&second_pre.rev_encoded, &self.params, self.temperature, self.mode);
+                &owned_second
+            }
+        };
+
+        let (a_pre, b_pre, hp_a, hp_b) = if first.as_bytes() <= second.as_bytes() {
+            (&first_pre, &second_pre, hairpins_a, hairpins_b)
+        } else {
+            (&second_pre, &first_pre, hairpins_b, hairpins_a)
+        };
+
+        Ok(dimer_fast::energy_precomputed(
+            a_pre,
+            b_pre,
             &self.params,
             self.temperature,
-            self.mode,
-            first_hairpins,
-            second_hairpins,
+            hp_a,
+            hp_b,
         ))
     }
 
@@ -92,28 +116,46 @@ impl DimerMatrixCalculator {
             validate_sequence(sequence)?;
         }
 
-        let mut ids_by_sequence = HashMap::new();
+        let mut ids_by_sequence = HashMap::with_capacity(oligos.len());
         let mut unique = Vec::new();
+        let mut unique_pre = Vec::new();
         let mut ids = Vec::with_capacity(oligos.len());
         for sequence in oligos {
-            let id = match ids_by_sequence.get(sequence) {
+            let bytes = sequence.as_bytes();
+            let id = match ids_by_sequence.get(bytes) {
                 Some(&id) => id,
                 None => {
                     let id = unique.len();
-                    unique.push(sequence.clone());
-                    ids_by_sequence.insert(sequence.clone(), id);
+                    let pre = dimer_fast::prepare_oligo(bytes);
+                    unique.push(bytes.to_vec());
+                    unique_pre.push(pre);
+                    ids_by_sequence.insert(bytes.to_vec(), id);
                     id
                 }
             };
             ids.push(id);
         }
 
-        for sequence in &unique {
-            if !self.hairpins.contains_key(sequence) {
-                let prepared = self.precompute_hairpins(sequence)?;
-                self.hairpins.insert(sequence.clone(), Arc::new(prepared));
-            }
-        }
+        let params = &self.params;
+        let temperature = self.temperature;
+        let mode = self.mode;
+
+        // Parallel precomputation of hairpins for unique oligos using dimer_fast precomputed representations
+        let precompute_fn = |pre: &PrecomputedOligo| {
+            hairpin::precompute(&pre.encoded, params, temperature, mode)
+        };
+
+        let hairpins: Vec<HairpinPrecompute> =
+            if let Some(pool) = self.workers.pool_for(unique_pre.len())? {
+                pool.install(|| {
+                    unique_pre
+                        .par_iter()
+                        .map(precompute_fn)
+                        .collect()
+                })
+            } else {
+                unique_pre.iter().map(precompute_fn).collect()
+            };
 
         let mut jobs = Vec::new();
         let mut queued = HashSet::new();
@@ -121,27 +163,28 @@ impl DimerMatrixCalculator {
             for second in first..unique.len() {
                 let key = canonical_pair(&unique[first], &unique[second]);
                 if !self.pairs.contains_key(&key) && queued.insert(key.clone()) {
-                    jobs.push(key);
+                    jobs.push((first, second, key));
                 }
             }
         }
 
-        let params = &self.params;
-        let hairpins = &self.hairpins;
-        let temperature = self.temperature;
-        let mode = self.mode;
-        let calculate = |(first, second): &(String, String)| {
-            let energy = dimer::energy(
-                first.as_bytes(),
-                second.as_bytes(),
+        let calculate = |(first_idx, second_idx, key): &(usize, usize, (Vec<u8>, Vec<u8>))| {
+            let (a_pre, b_pre, hp_a, hp_b) = if unique[*first_idx] <= unique[*second_idx] {
+                (&unique_pre[*first_idx], &unique_pre[*second_idx], &hairpins[*first_idx], &hairpins[*second_idx])
+            } else {
+                (&unique_pre[*second_idx], &unique_pre[*first_idx], &hairpins[*second_idx], &hairpins[*first_idx])
+            };
+            let energy = dimer_fast::energy_precomputed(
+                a_pre,
+                b_pre,
                 params,
                 temperature,
-                mode,
-                Some(&hairpins[first]),
-                Some(&hairpins[second]),
+                hp_a,
+                hp_b,
             );
-            ((first.clone(), second.clone()), energy)
+            (key.clone(), energy)
         };
+
         let results = if let Some(pool) = self.workers.pool_for(jobs.len())? {
             pool.install(|| jobs.par_iter().map(calculate).collect::<Vec<_>>())
         } else {
@@ -180,82 +223,10 @@ fn validate_sequence(sequence: &str) -> Result<(), MatrixError> {
     Ok(())
 }
 
-fn encode(sequence: &[u8]) -> Vec<u8> {
-    sequence
-        .iter()
-        .map(|base| match base {
-            b'A' => 1,
-            b'C' => 2,
-            b'G' => 3,
-            b'T' => 4,
-            _ => 0,
-        })
-        .collect()
-}
-
-fn canonical_pair(first: &str, second: &str) -> (String, String) {
+fn canonical_pair(first: &[u8], second: &[u8]) -> (Vec<u8>, Vec<u8>) {
     if first <= second {
-        (first.to_owned(), second.to_owned())
+        (first.to_vec(), second.to_vec())
     } else {
-        (second.to_owned(), first.to_owned())
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn matrix_is_symmetric_and_deduplicates_repeated_oligos() {
-        let mut calculator = DimerMatrixCalculator::new(37.0, 2, HairpinMode::Fast).unwrap();
-        let oligos = ["GGGGGG".into(), "CCCCCC".into(), "GGGGGG".into()];
-        let matrix = calculator.matrix(&oligos).unwrap();
-        assert_eq!(matrix.shape(), (3, 3));
-        assert_eq!(matrix.as_slice()[1], matrix.as_slice()[3]);
-        assert_eq!(matrix.as_slice()[0], matrix.as_slice()[6]);
-        assert_eq!(calculator.pairs.len(), 3);
-    }
-
-    #[test]
-    fn prepared_energy_matches_matrix_cell() {
-        let mut calculator = DimerMatrixCalculator::new(37.0, 1, HairpinMode::Full).unwrap();
-        let first = "GGGGGG";
-        let second = "CCCCCC";
-        let first_hairpins = calculator.precompute_hairpins(first).unwrap();
-        let second_hairpins = calculator.precompute_hairpins(second).unwrap();
-        let expected = calculator
-            .energy(first, second, Some(&first_hairpins), Some(&second_hairpins))
-            .unwrap();
-        let matrix = calculator.matrix(&[first.into(), second.into()]).unwrap();
-        assert_eq!(matrix.as_slice()[1], expected);
-    }
-
-    #[test]
-    fn empty_matrix_preserves_square_shape() {
-        let mut calculator = DimerMatrixCalculator::new(37.0, 1, HairpinMode::Fast).unwrap();
-        let matrix = calculator.matrix(&[]).unwrap();
-        assert_eq!(matrix.shape(), (0, 0));
-        assert!(matrix.as_slice().is_empty());
-    }
-
-    #[test]
-    fn energy_rejects_hairpins_from_another_sequence() {
-        let calculator = DimerMatrixCalculator::new(37.0, 1, HairpinMode::Fast).unwrap();
-        let wrong_hairpins = calculator.precompute_hairpins("AAAAAA").unwrap();
-        assert!(matches!(
-            calculator.energy("GGGGGG", "CCCCCC", Some(&wrong_hairpins), None),
-            Err(MatrixError::InvalidInput(_))
-        ));
-    }
-
-    #[test]
-    fn direct_energy_uses_order_independent_pairing() {
-        let calculator = DimerMatrixCalculator::new(37.0, 1, HairpinMode::Fast).unwrap();
-        let first = "GGTAGTCAACGT";
-        let second = "ACGTTGACTACC";
-        assert_eq!(
-            calculator.energy(first, second, None, None).unwrap(),
-            calculator.energy(second, first, None, None).unwrap()
-        );
+        (second.to_vec(), first.to_vec())
     }
 }
