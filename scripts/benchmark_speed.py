@@ -90,8 +90,7 @@ def benchmark(args):
     calc_fast = DimerEnergyCalculator(temperature=temperature, threads=threads, hairpin_mode="fast")
     start_time = time.perf_counter()
     for oligos in oligo_sets:
-        _ = [calc_fast.precompute_hairpins(ol) for ol in oligos]
-        _ = calc_fast.matrix(oligos)
+        calc_fast.matrix(oligos)
     elapsed_fast = time.perf_counter() - start_time
     results["oligomatrix_fast"] = {
         "total_time_sec": elapsed_fast,
