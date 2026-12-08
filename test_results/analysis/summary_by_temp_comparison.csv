@@ -1,0 +1,5 @@
+temperature_c,comparison,n_tilings,total_pairs,mean_mae_kcal_mol,mean_rmse_kcal_mol,max_mae_kcal_mol,max_rmse_kcal_mol,overall_mae_all_pairs_kcal_mol,overall_rmse_all_pairs_kcal_mol,n_errors_gt5
+37.0,vienna,100,24519,1.240746,1.548906,1.621212,1.981440,1.234989,1.549054,27
+37.0,legacy,100,24519,1.240746,1.548906,1.621212,1.981440,1.234989,1.549054,27
+60.0,vienna,100,24519,0.640754,0.875749,0.826238,1.170580,0.639989,0.882980,1
+60.0,legacy,100,24519,0.640754,0.875749,0.826238,1.170580,0.639989,0.882980,1

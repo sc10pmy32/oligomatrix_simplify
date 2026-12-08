@@ -1,0 +1,31 @@
+=== ОТЧЁТ ПО ОШИБКАМ МАТРИЦ СВЯЗЫВАНИЯ ДИВЕРОВ ===
+
+Тилинги: 100, температуры: [np.float64(37.0), np.float64(60.0)] °C
+Сравнения: новая−vienna, новая−legacy
+Матрица 26×26, учитываются только пары i<j<oligo_count
+
+--- T = 37 °C ---
+  vienna: tilings=100, пар=24519, MAE=1.2350, RMSE=1.5491, ошибок>5=27
+  legacy: tilings=100, пар=24519, MAE=1.2350, RMSE=1.5491, ошибок>5=27
+
+--- T = 60 °C ---
+  vienna: tilings=100, пар=24519, MAE=0.6400, RMSE=0.8830, ошибок>5=1
+  legacy: tilings=100, пар=24519, MAE=0.6400, RMSE=0.8830, ошибок>5=1
+
+Всего ошибок > 5 ккал/моль: 56
+Самые крупные:
+  T=37 tiling=65 vienna pair=(11,14) err=+7.0000 |err|=7.0000
+  T=37 tiling=65 legacy pair=(11,14) err=+7.0000 |err|=7.0000
+  T=37 tiling=13 vienna pair=(13,22) err=+6.5000 |err|=6.5000
+  T=37 tiling=13 legacy pair=(13,22) err=+6.5000 |err|=6.5000
+  T=37 tiling=98 vienna pair=(13,16) err=+6.2000 |err|=6.2000
+  T=37 tiling=98 legacy pair=(13,16) err=+6.2000 |err|=6.2000
+  T=37 tiling=96 vienna pair=(5,19) err=+6.2000 |err|=6.2000
+  T=37 tiling=96 legacy pair=(5,19) err=+6.2000 |err|=6.2000
+  T=37 tiling=4 vienna pair=(13,17) err=+6.1000 |err|=6.1000
+  T=37 tiling=4 legacy pair=(13,17) err=+6.1000 |err|=6.1000
+  T=37 tiling=32 vienna pair=(10,15) err=+5.7000 |err|=5.7000
+  T=37 tiling=32 legacy pair=(10,15) err=+5.7000 |err|=5.7000
+  T=37 tiling=96 vienna pair=(11,15) err=+5.7000 |err|=5.7000
+  T=37 tiling=96 legacy pair=(11,15) err=+5.7000 |err|=5.7000
+  T=37 tiling=41 vienna pair=(11,20) err=+5.7000 |err|=5.7000
