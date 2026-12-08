@@ -2,8 +2,8 @@ use crate::hairpin::{self, HairpinMode, HairpinPrecompute};
 use crate::params::Params;
 
 const INF: i32 = 10_000_000;
-const MAX_INTERIOR: usize = 30;
-const MAX_SIDE_LINKER: usize = 15;
+const MAX_INTERIOR: usize = 22;
+const MAX_SIDE_LINKER: usize = 12;
 const PAIR: [[u8; 5]; 5] = [
     [0, 0, 0, 0, 0],
     [0, 0, 0, 0, 5],

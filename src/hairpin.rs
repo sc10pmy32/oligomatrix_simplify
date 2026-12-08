@@ -18,11 +18,14 @@ pub enum HairpinMode {
     Full,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone , Debug)]
 pub struct HairpinPrecompute {
     best: Vec<Vec<i32>>,
     strong: Vec<(usize, usize, i32)>,
     reversed_strong: Vec<(usize, usize, i32)>,
+    // Новые поля — уже разложенные по правому концу
+    strong_by_right: Vec<Vec<(usize, i32)>>,
+    reversed_strong_by_right: Vec<Vec<(usize, i32)>>,
     sequence: Vec<u8>,
     temperature_bits: u64,
     mode: HairpinMode,
@@ -53,6 +56,14 @@ impl HairpinPrecompute {
 
     pub(crate) fn strong_reversed(&self) -> &[(usize, usize, i32)] {
         &self.reversed_strong
+    }
+
+    pub(crate) fn strong_by_right(&self) -> &[Vec<(usize, i32)>] {
+        &self.strong_by_right
+    }
+
+    pub(crate) fn reversed_strong_by_right(&self) -> &[Vec<(usize, i32)>] {
+        &self.reversed_strong_by_right
     }
 
     pub(crate) fn matches(&self, sequence: &[u8], temperature: f64, mode: HairpinMode) -> bool {
@@ -94,7 +105,8 @@ pub(crate) fn precompute(
                 };
                 let closed_energy = closed[left][right] + params.exterior(pair, flank5, flank3);
                 energy = energy.min(closed_energy);
-                if closed_energy < -50 {
+                // Более жёсткий порог — меньше кандидатов
+                if closed_energy < -150 {
                     strong.push((left, right, closed_energy));
                     reversed_strong.push((length - 1 - right, length - 1 - left, closed_energy));
                 }
@@ -107,10 +119,27 @@ pub(crate) fn precompute(
         }
     }
 
+    // Раскладываем strong по правому концу один раз
+    let mut strong_by_right = vec![Vec::new(); length];
+    for &(left, right, energy) in &strong {
+        if left > 0 && right < length {
+            strong_by_right[right].push((left, energy));
+        }
+    }
+
+    let mut reversed_strong_by_right = vec![Vec::new(); length];
+    for &(left, right, energy) in &reversed_strong {
+        if left > 0 && right < length {
+            reversed_strong_by_right[right].push((left, energy));
+        }
+    }
+
     HairpinPrecompute {
         best,
         strong,
         reversed_strong,
+        strong_by_right,
+        reversed_strong_by_right,
         sequence: sequence.to_vec(),
         temperature_bits: temperature.to_bits(),
         mode,
