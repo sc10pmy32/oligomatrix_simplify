@@ -2,6 +2,7 @@ use crate::params::Params;
 
 const INF: i32 = 10_000_000;
 const MAX_INTERIOR: usize = 30;
+//const MAX_SIDE_LINKER: usize = 15;
 const PAIR: [[u8; 5]; 5] = [
     [0, 0, 0, 0, 0],
     [0, 0, 0, 0, 5],
@@ -19,34 +20,39 @@ pub enum HairpinMode {
 
 #[derive(Clone, Debug)]
 pub struct HairpinPrecompute {
-    forward: HairpinTable,
-    reverse: HairpinTable,
+    best: Vec<Vec<i32>>,
+    strong: Vec<(usize, usize, i32)>,
+    reversed_strong: Vec<(usize, usize, i32)>,
     sequence: Vec<u8>,
     temperature_bits: u64,
     mode: HairpinMode,
 }
 
-#[derive(Clone, Debug)]
-struct HairpinTable {
-    best: Vec<Vec<i32>>,
-    strong: Vec<(usize, usize, i32)>,
-}
-
 impl HairpinPrecompute {
     pub(crate) fn best(&self, left: usize, right: usize) -> i32 {
-        table_best(&self.forward, left, right)
+        if left > right || right >= self.best.len() {
+            0
+        } else {
+            self.best[left][right]
+        }
     }
 
     pub(crate) fn best_reversed(&self, left: usize, right: usize) -> i32 {
-        table_best(&self.reverse, left, right)
+        let len = self.sequence.len();
+        if left > right || right >= len {
+            return 0;
+        }
+        let orig_left = len - 1 - right;
+        let orig_right = len - 1 - left;
+        self.best[orig_left][orig_right]
     }
 
     pub(crate) fn strong(&self) -> &[(usize, usize, i32)] {
-        &self.forward.strong
+        &self.strong
     }
 
     pub(crate) fn strong_reversed(&self) -> &[(usize, usize, i32)] {
-        &self.reverse.strong
+        &self.reversed_strong
     }
 
     pub(crate) fn matches(&self, sequence: &[u8], temperature: f64, mode: HairpinMode) -> bool {
@@ -56,42 +62,24 @@ impl HairpinPrecompute {
     }
 }
 
-fn table_best(table: &HairpinTable, left: usize, right: usize) -> i32 {
-    if left > right || right >= table.best.len() {
-        0
-    } else {
-        table.best[left][right]
-    }
-}
-
 pub(crate) fn precompute(
     sequence: &[u8],
     params: &Params,
     temperature: f64,
     mode: HairpinMode,
 ) -> HairpinPrecompute {
-    let mut reversed = sequence.to_vec();
-    reversed.reverse();
-    HairpinPrecompute {
-        forward: precompute_oriented(sequence, params, mode),
-        reverse: precompute_oriented(&reversed, params, mode),
-        sequence: sequence.to_vec(),
-        temperature_bits: temperature.to_bits(),
-        mode,
-    }
-}
-
-fn precompute_oriented(sequence: &[u8], params: &Params, mode: HairpinMode) -> HairpinTable {
     let length = sequence.len();
     let mut closed = vec![vec![INF; length]; length];
 
     match mode {
         HairpinMode::Fast => fill_fast(sequence, params, &mut closed),
-        HairpinMode::Full => fill_full(sequence, params, &mut closed),
+        HairpinMode::Full => fill_full(sequence, params, temperature, &mut closed),
     }
 
     let mut best = vec![vec![0; length]; length];
     let mut strong = Vec::new();
+    let mut reversed_strong = Vec::new();
+
     for span in 5..=length {
         for left in 0..=length - span {
             let right = left + span - 1;
@@ -108,6 +96,7 @@ fn precompute_oriented(sequence: &[u8], params: &Params, mode: HairpinMode) -> H
                 energy = energy.min(closed_energy);
                 if closed_energy < -50 {
                     strong.push((left, right, closed_energy));
+                    reversed_strong.push((length - 1 - right, length - 1 - left, closed_energy));
                 }
             }
             energy = energy.min(best[left + 1][right]).min(best[left][right - 1]);
@@ -118,7 +107,14 @@ fn precompute_oriented(sequence: &[u8], params: &Params, mode: HairpinMode) -> H
         }
     }
 
-    HairpinTable { best, strong }
+    HairpinPrecompute {
+        best,
+        strong,
+        reversed_strong,
+        sequence: sequence.to_vec(),
+        temperature_bits: temperature.to_bits(),
+        mode,
+    }
 }
 
 fn fill_fast(sequence: &[u8], params: &Params, closed: &mut [Vec<i32>]) {
@@ -155,48 +151,92 @@ fn fill_fast(sequence: &[u8], params: &Params, closed: &mut [Vec<i32>]) {
     }
 }
 
-fn fill_full(sequence: &[u8], params: &Params, closed: &mut [Vec<i32>]) {
+fn fill_full(sequence: &[u8], params: &Params, temperature: f64, closed: &mut [Vec<i32>]) {
     let length = sequence.len();
+    let scale = (temperature + 273.15) / 310.15;
+    let ml_base = (340.0 * scale) as i32;
+    let ml_unpaired = (10.0 * scale) as i32;
+    let ml_branch = (40.0 * scale) as i32;
+
+    let mut m1 = vec![vec![INF; length]; length];
+    let mut m = vec![vec![INF; length]; length];
+
     for span in 5..=length {
         for left in 0..=length - span {
             let right = left + span - 1;
             let pair = PAIR[usize::from(sequence[left])][usize::from(sequence[right])];
-            if pair == 0 {
-                continue;
-            }
-            let mut energy = params.hairpin(pair, &sequence[left..=right]);
-            let inner_left_min = left + 1;
-            let inner_left_max = (right - 4).min(left + MAX_INTERIOR + 1);
-            for inner_left in inner_left_min..=inner_left_max {
-                let unpaired_left = inner_left - left - 1;
-                let inner_right_min = (inner_left + 4).max(right.saturating_sub(MAX_INTERIOR + 1));
-                for inner_right in inner_right_min..right {
-                    let unpaired_right = right - inner_right - 1;
-                    if unpaired_left + unpaired_right == 0
-                        || unpaired_left + unpaired_right > MAX_INTERIOR
-                        || closed[inner_left][inner_right] >= INF
-                    {
-                        continue;
+
+            if pair != 0 {
+                let mut energy = params.hairpin(pair, &sequence[left..=right]);
+
+                let inner_left_min = left + 1;
+                let inner_left_max = (right - 4).min(left + MAX_INTERIOR + 1);
+                for inner_left in inner_left_min..=inner_left_max {
+                    let unpaired_left = inner_left - left - 1;
+                    let inner_right_min =
+                        (inner_left + 4).max(right.saturating_sub(MAX_INTERIOR + 1));
+                    for inner_right in inner_right_min..right {
+                        let unpaired_right = right - inner_right - 1;
+                        if unpaired_left + unpaired_right > MAX_INTERIOR
+                            || closed[inner_left][inner_right] >= INF
+                        {
+                            continue;
+                        }
+                        let inner_pair = PAIR[usize::from(sequence[inner_left])]
+                            [usize::from(sequence[inner_right])];
+                        if inner_pair == 0 {
+                            continue;
+                        }
+                        let loop_energy = params.internal(
+                            unpaired_left,
+                            unpaired_right,
+                            pair,
+                            REVERSE[usize::from(inner_pair)],
+                            sequence[left + 1],
+                            sequence[right - 1],
+                            sequence[inner_left - 1],
+                            sequence[inner_right + 1],
+                        );
+                        energy = energy.min(closed[inner_left][inner_right] + loop_energy);
                     }
-                    let inner_pair =
-                        PAIR[usize::from(sequence[inner_left])][usize::from(sequence[inner_right])];
-                    if inner_pair == 0 {
-                        continue;
+                }
+
+                if span >= 13 {
+                    for split in left + 5..right.saturating_sub(5) {
+                        if m1[left + 1][split] < INF && m[split + 1][right - 1] < INF {
+                            let ml_energy = ml_base
+                                + ml_branch
+                                + params.end_penalty(REVERSE[usize::from(pair)])
+                                + m1[left + 1][split]
+                                + m[split + 1][right - 1];
+                            energy = energy.min(ml_energy);
+                        }
                     }
-                    let loop_energy = params.internal(
-                        unpaired_left,
-                        unpaired_right,
-                        pair,
-                        REVERSE[usize::from(inner_pair)],
-                        sequence[left + 1],
-                        sequence[right - 1],
-                        sequence[inner_left - 1],
-                        sequence[inner_right + 1],
-                    );
-                    energy = energy.min(closed[inner_left][inner_right] + loop_energy);
+                }
+
+                closed[left][right] = energy;
+                if energy < INF {
+                    m1[left][right] = energy + ml_branch + params.end_penalty(pair);
                 }
             }
-            closed[left][right] = energy;
+
+            if left + 1 <= right {
+                if m1[left][right - 1] < INF {
+                    m1[left][right] = m1[left][right].min(m1[left][right - 1] + ml_unpaired);
+                }
+                if m[left + 1][right] < INF {
+                    m[left][right] = m[left][right].min(m[left + 1][right] + ml_unpaired);
+                }
+                if m[left][right - 1] < INF {
+                    m[left][right] = m[left][right].min(m[left][right - 1] + ml_unpaired);
+                }
+            }
+            m[left][right] = m[left][right].min(m1[left][right]);
+            for split in left + 4..right.saturating_sub(4) {
+                if m1[left][split] < INF && m[split + 1][right] < INF {
+                    m[left][right] = m[left][right].min(m1[left][split] + m[split + 1][right]);
+                }
+            }
         }
     }
 }

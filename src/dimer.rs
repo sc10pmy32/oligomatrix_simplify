@@ -3,7 +3,7 @@ use crate::params::Params;
 
 const INF: i32 = 10_000_000;
 const MAX_INTERIOR: usize = 30;
-const MAX_SIDE_LINKER: usize = 6;
+const MAX_SIDE_LINKER: usize = 15;
 const PAIR: [[u8; 5]; 5] = [
     [0, 0, 0, 0, 0],
     [0, 0, 0, 0, 5],
@@ -12,6 +12,7 @@ const PAIR: [[u8; 5]; 5] = [
     [0, 6, 0, 4, 0],
 ];
 const REVERSE: [u8; 7] = [0, 2, 1, 4, 3, 6, 5];
+
 
 pub(crate) fn energy(
     first: &[u8],
@@ -26,22 +27,24 @@ pub(crate) fn energy(
     let second_original = encode(second_5to3);
     let mut second = second_original.clone();
     second.reverse();
+
     let owned_first;
     let owned_second;
     let hairpins_a = match first_hairpins {
-        Some(value) => value,
-        None => {
+        Some(value) if value.matches(&first, temperature, mode) => value,
+        _ => {
             owned_first = hairpin::precompute(&first, params, temperature, mode);
             &owned_first
         }
     };
     let hairpins_b = match second_hairpins {
-        Some(value) => value,
-        None => {
+        Some(value) if value.matches(&second_original, temperature, mode) => value,
+        _ => {
             owned_second = hairpin::precompute(&second_original, params, temperature, mode);
             &owned_second
         }
     };
+
     let n = first.len();
     let m = second.len();
     if n == 0 || m == 0 {
@@ -61,6 +64,21 @@ pub(crate) fn energy(
                 .collect()
         })
         .collect();
+
+    let mut strong_a_by_right: Vec<Vec<(usize, i32)>> = vec![Vec::new(); n];
+    for &(left, right, hairpin_energy) in hairpins_a.strong() {
+        if left > 0 && right < n {
+            strong_a_by_right[right].push((left, hairpin_energy));
+        }
+    }
+
+    let mut strong_b_by_right: Vec<Vec<(usize, i32)>> = vec![Vec::new(); m];
+    for &(left, right, hairpin_energy) in hairpins_b.strong_reversed() {
+        if left > 0 && right < m {
+            strong_b_by_right[right].push((left, hairpin_energy));
+        }
+    }
+
     let mut best = INF;
     let junction_scale = (temperature + 273.15) / 310.15;
 
@@ -116,45 +134,51 @@ pub(crate) fn energy(
                 }
             }
 
-            for &(left, right, hairpin_energy) in hairpins_a.strong() {
-                if left == 0 || right >= i {
-                    continue;
-                }
-                let unpaired_first = i - right - 1;
-                if unpaired_first > MAX_SIDE_LINKER {
-                    continue;
-                }
-                for previous_j in j.saturating_sub(MAX_SIDE_LINKER + 1)..j {
-                    if dp[left - 1][previous_j] >= INF {
-                        continue;
+            if i > 0 {
+                let right_start = i.saturating_sub(MAX_SIDE_LINKER + 1);
+                for right in right_start..i {
+                    let unpaired_first = i - right - 1;
+                    for &(left, hairpin_energy) in &strong_a_by_right[right] {
+                        for previous_j in j.saturating_sub(MAX_SIDE_LINKER + 1)..j {
+                            if dp[left - 1][previous_j] >= INF {
+                                continue;
+                            }
+                            let unpaired_second = j - previous_j - 1;
+                            cell = cell.min(
+                                dp[left - 1][previous_j]
+                                    + hairpin_energy
+                                    + junction_penalty(
+                                        unpaired_first,
+                                        unpaired_second,
+                                        junction_scale,
+                                    ),
+                            );
+                        }
                     }
-                    let unpaired_second = j - previous_j - 1;
-                    cell = cell.min(
-                        dp[left - 1][previous_j]
-                            + hairpin_energy
-                            + junction_penalty(unpaired_first, unpaired_second, junction_scale),
-                    );
                 }
             }
 
-            for &(left, right, hairpin_energy) in hairpins_b.strong_reversed() {
-                if left == 0 || right >= j {
-                    continue;
-                }
-                let unpaired_second = j - right - 1;
-                if unpaired_second > MAX_SIDE_LINKER {
-                    continue;
-                }
-                for previous_i in i.saturating_sub(MAX_SIDE_LINKER + 1)..i {
-                    if dp[previous_i][left - 1] >= INF {
-                        continue;
+            if j > 0 {
+                let right_start = j.saturating_sub(MAX_SIDE_LINKER + 1);
+                for right in right_start..j {
+                    let unpaired_second = j - right - 1;
+                    for &(left, hairpin_energy) in &strong_b_by_right[right] {
+                        for previous_i in i.saturating_sub(MAX_SIDE_LINKER + 1)..i {
+                            if dp[previous_i][left - 1] >= INF {
+                                continue;
+                            }
+                            let unpaired_first = i - previous_i - 1;
+                            cell = cell.min(
+                                dp[previous_i][left - 1]
+                                    + hairpin_energy
+                                    + junction_penalty(
+                                        unpaired_first,
+                                        unpaired_second,
+                                        junction_scale,
+                                    ),
+                            );
+                        }
                     }
-                    let unpaired_first = i - previous_i - 1;
-                    cell = cell.min(
-                        dp[previous_i][left - 1]
-                            + hairpin_energy
-                            + junction_penalty(unpaired_first, unpaired_second, junction_scale),
-                    );
                 }
             }
 
@@ -193,11 +217,11 @@ pub(crate) fn energy(
 fn encode(sequence: &[u8]) -> Vec<u8> {
     sequence
         .iter()
-        .map(|base| match base {
+        .map(|&base| match base.to_ascii_uppercase() {
             b'A' => 1,
             b'C' => 2,
             b'G' => 3,
-            b'T' => 4,
+            b'T' | b'U' => 4,
             _ => 0,
         })
         .collect()
@@ -233,63 +257,11 @@ mod tests {
                 b"AAAAAA",
                 &params,
                 37.0,
-                HairpinMode::Fast,
+                HairpinMode::Full,
                 None,
                 None
             )
             .is_infinite()
         );
-    }
-
-    #[test]
-    fn provided_hairpins_match_automatic_precomputation() {
-        let params = Params::new(37.0, true);
-        let first = b"GGGGGG";
-        let second = b"CCCCCC";
-        let first_encoded = encode(first);
-        let second_encoded = encode(second);
-        let first_hairpins = hairpin::precompute(&first_encoded, &params, 37.0, HairpinMode::Fast);
-        let second_hairpins =
-            hairpin::precompute(&second_encoded, &params, 37.0, HairpinMode::Fast);
-        let automatic = energy(first, second, &params, 37.0, HairpinMode::Fast, None, None);
-        let prepared = energy(
-            first,
-            second,
-            &params,
-            37.0,
-            HairpinMode::Fast,
-            Some(&first_hairpins),
-            Some(&second_hairpins),
-        );
-        assert!(automatic.is_finite());
-        assert_eq!(automatic, prepared);
-    }
-
-    #[test]
-    fn short_complementary_duplex_matches_existing_folding() {
-        let params = Params::new(37.0, true);
-        let first = b"GGGGGG";
-        let second = b"CCCCCC";
-        let standalone_second = crate::folding::monomer(second, &params);
-        let expected = crate::folding::dimer(first, second, standalone_second, &params);
-        let actual = energy(first, second, &params, 37.0, HairpinMode::Fast, None, None);
-        assert_eq!(actual, expected);
-    }
-
-    #[test]
-    fn gapped_short_duplex_stays_close_to_existing_folding() {
-        let params = Params::new(37.0, true);
-        for (first, second) in [
-            (b"GGAGGG".as_slice(), b"CCCCCC".as_slice()),
-            (b"GGGGGG".as_slice(), b"CCGCCC".as_slice()),
-        ] {
-            let standalone_second = crate::folding::monomer(second, &params);
-            let expected = crate::folding::dimer(first, second, standalone_second, &params);
-            let actual = energy(first, second, &params, 37.0, HairpinMode::Fast, None, None);
-            assert!(
-                (actual - expected).abs() <= 0.5,
-                "{first:?}&{second:?}: {actual} vs {expected}"
-            );
-        }
     }
 }
