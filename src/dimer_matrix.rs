@@ -51,63 +51,75 @@ impl DimerMatrixCalculator {
 
     /// Compute one duplex energy. Missing hairpin tables are precomputed here.
     pub fn energy(
-        &self,
-        first: &str,
-        second: &str,
-        first_hairpins: Option<&HairpinPrecompute>,
-        second_hairpins: Option<&HairpinPrecompute>,
+    &self,
+    first: &str,
+    second: &str,
+    first_hairpins: Option<&HairpinPrecompute>,
+    second_hairpins: Option<&HairpinPrecompute>,
     ) -> Result<f32, MatrixError> {
-        validate_sequence(first)?;
-        validate_sequence(second)?;
-        let enc_first = dimer_fast::encode(first.as_bytes());
-        let enc_second = dimer_fast::encode(second.as_bytes());
-        if first_hairpins.is_some_and(|value| {
-            !value.matches(&enc_first, self.temperature, self.mode)
-        }) || second_hairpins.is_some_and(|value| {
-            let mut sec_rev = enc_second.clone();
-            sec_rev.reverse();
-            !value.matches(&sec_rev, self.temperature, self.mode)
-        }) {
-            return Err(MatrixError::InvalidInput(
-                "Precomputed hairpins must match the sequence, temperature and hairpin mode",
-            ));
-        }
+    validate_sequence(first)?;
+    validate_sequence(second)?;
 
-        let first_pre = dimer_fast::prepare_oligo(first.as_bytes());
-        let second_pre = dimer_fast::prepare_oligo(second.as_bytes());
+    let first_pre = dimer_fast::prepare_oligo(first.as_bytes());
+    let second_pre = dimer_fast::prepare_oligo(second.as_bytes());
 
-        let owned_first;
-        let owned_second;
-        let hairpins_a = match first_hairpins {
-            Some(value) => value,
-            None => {
-                owned_first = hairpin::precompute(&first_pre.encoded, &self.params, self.temperature, self.mode);
-                &owned_first
-            }
-        };
-        let hairpins_b = match second_hairpins {
-            Some(value) => value,
-            None => {
-                owned_second = hairpin::precompute(&second_pre.rev_encoded, &self.params, self.temperature, self.mode);
-                &owned_second
-            }
-        };
-
-        let (a_pre, b_pre, hp_a, hp_b) = if first.as_bytes() <= second.as_bytes() {
-            (&first_pre, &second_pre, hairpins_a, hairpins_b)
-        } else {
-            (&second_pre, &first_pre, hairpins_b, hairpins_a)
-        };
-
-        Ok(dimer_fast::energy_precomputed(
-            a_pre,
-            b_pre,
-            &self.params,
-            self.temperature,
-            hp_a,
-            hp_b,
-        ))
+    // Проверяем переданные hairpin строго против прямой последовательности
+    if first_hairpins.is_some_and(|v| {
+        !v.matches(&first_pre.encoded, self.temperature, self.mode)
+    }) || second_hairpins.is_some_and(|v| {
+        !v.matches(&second_pre.encoded, self.temperature, self.mode)
+    }) {
+        return Err(MatrixError::InvalidInput(
+            "Precomputed hairpins must match the sequence, temperature and hairpin mode",
+        ));
     }
+
+    let owned_first;
+    let owned_second;
+
+    let hairpins_a = match first_hairpins {
+        Some(v) => v,
+        None => {
+            owned_first = hairpin::precompute(
+                &first_pre.encoded,
+                &self.params,
+                self.temperature,
+                self.mode,
+            );
+            &owned_first
+        }
+    };
+
+    let hairpins_b = match second_hairpins {
+        Some(v) => v,
+        None => {
+            // Важно: всегда на прямой последовательности!
+            owned_second = hairpin::precompute(
+                &second_pre.encoded,
+                &self.params,
+                self.temperature,
+                self.mode,
+            );
+            &owned_second
+        }
+    };
+
+    // Канонический порядок (чтобы кэш и результаты были симметричными)
+    let (a_pre, b_pre, hp_a, hp_b) = if first.as_bytes() <= second.as_bytes() {
+        (&first_pre, &second_pre, hairpins_a, hairpins_b)
+    } else {
+        (&second_pre, &first_pre, hairpins_b, hairpins_a)
+    };
+
+    Ok(dimer_fast::energy_precomputed(
+        a_pre,
+        b_pre,
+        &self.params,
+        self.temperature,
+        hp_a,
+        hp_b,
+    ))
+}
 
     /// Return a symmetric square matrix, computing each unordered sequence
     /// pair at most once. Repeated input sequences reuse the same cache entry.

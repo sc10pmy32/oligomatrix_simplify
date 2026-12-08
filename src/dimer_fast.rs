@@ -4,6 +4,7 @@ use crate::params::Params;
 const INF: i32 = 10_000_000;
 const MAX_INTERIOR: usize = 30;
 const MAX_SIDE_LINKER: usize = 15;
+
 const PAIR: [[u8; 5]; 5] = [
     [0, 0, 0, 0, 0],
     [0, 0, 0, 0, 5],
@@ -19,50 +20,46 @@ fn dangle5(params: &Params, pair: u8, flank: u8) -> i32 {
 }
 
 #[inline]
-fn junction_penalty(unpaired_first: usize, unpaired_second: usize, junction_scale: f32) -> i32 {
-    let raw = (unpaired_first + unpaired_second) as f32 * 1.2;
-    (raw * junction_scale) as i32
+fn dangle3(params: &Params, pair: u8, flank: u8) -> i32 {
+    params.exterior(pair, 0, flank) - params.end_penalty(pair)
+}
+
+#[inline]
+fn junction_penalty(unpaired_first: usize, unpaired_second: usize, scale: f64) -> i32 {
+    let coaxial = if unpaired_first == 0 && unpaired_second == 0 {
+        -100
+    } else {
+        0
+    };
+    ((460 + 20 * (unpaired_first + unpaired_second)) as f64 * scale) as i32 + coaxial
 }
 
 pub(crate) fn encode(sequence: &[u8]) -> Vec<u8> {
     sequence
         .iter()
-        .map(|base| match base {
+        .map(|&base| match base.to_ascii_uppercase() {
             b'A' => 1,
             b'C' => 2,
             b'G' => 3,
-            b'T' => 4,
+            b'T' | b'U' => 4,
             _ => 0,
         })
         .collect()
 }
 
+/// Предподсчитанный олигомер (только то, что не зависит от партнёра)
 pub struct PrecomputedOligo {
     pub(crate) encoded: Vec<u8>,
     pub(crate) rev_encoded: Vec<u8>,
-    pub(crate) pair_columns_by_row: Vec<Vec<usize>>,
 }
 
 pub(crate) fn prepare_oligo(sequence: &[u8]) -> PrecomputedOligo {
     let encoded = encode(sequence);
     let mut rev_encoded = encoded.clone();
     rev_encoded.reverse();
-    let pair_columns_by_row: Vec<Vec<usize>> = encoded
-        .iter()
-        .map(|&first_base| {
-            rev_encoded
-                .iter()
-                .enumerate()
-                .filter_map(|(j, &second_base)| {
-                    (PAIR[usize::from(first_base)][usize::from(second_base)] != 0).then_some(j)
-                })
-                .collect()
-        })
-        .collect();
     PrecomputedOligo {
         encoded,
         rev_encoded,
-        pair_columns_by_row,
     }
 }
 
@@ -75,14 +72,28 @@ pub(crate) fn energy_precomputed(
     hairpins_b: &HairpinPrecompute,
 ) -> f32 {
     let first = &first_pre.encoded;
-    let second = &second_pre.rev_encoded;
-    let pair_columns_by_row = &first_pre.pair_columns_by_row;
+    let second = &second_pre.rev_encoded;          // вторая цепь уже в 3'→5'
+    let second_original = &second_pre.encoded;     // нужна для self-complementary
 
     let n = first.len();
     let m = second.len();
     if n == 0 || m == 0 {
         return f32::INFINITY;
     }
+
+    // pair_columns строится между конкретными двумя последовательностями
+    let pair_columns_by_row: Vec<Vec<usize>> = first
+        .iter()
+        .map(|&first_base| {
+            second
+                .iter()
+                .enumerate()
+                .filter_map(|(j, &second_base)| {
+                    (PAIR[usize::from(first_base)][usize::from(second_base)] != 0).then_some(j)
+                })
+                .collect()
+        })
+        .collect();
 
     let mut dp = vec![vec![INF; m]; n];
 
@@ -101,7 +112,7 @@ pub(crate) fn energy_precomputed(
     }
 
     let mut best = INF;
-    let junction_scale = ((temperature + 273.15) / 310.15) as f32;
+    let junction_scale = (temperature + 273.15) / 310.15;
 
     for i in 0..n {
         for j in 0..m {
@@ -109,6 +120,7 @@ pub(crate) fn energy_precomputed(
             if pair == 0 {
                 continue;
             }
+
             let terminal = params.end_penalty(pair);
             let left_hp_a = if i == 0 { 0 } else { hairpins_a.best(0, i - 1) };
             let left_hp_b = if j == 0 {
@@ -116,7 +128,9 @@ pub(crate) fn energy_precomputed(
             } else {
                 hairpins_b.best_reversed(0, j - 1)
             };
+
             let mut cell = params.duplex_init + terminal + left_hp_a + left_hp_b;
+
             if left_hp_a == 0 && i > 0 {
                 cell += dangle5(params, pair, first[i - 1]);
             }
@@ -124,10 +138,12 @@ pub(crate) fn energy_precomputed(
                 cell += dangle5(params, REVERSE[usize::from(pair)], second[j - 1]);
             }
 
+            // --- внутренние петли ---
             let first_start = i.saturating_sub(MAX_INTERIOR + 1);
             for previous_i in first_start..i {
                 let unpaired_first = i - previous_i - 1;
                 let min_previous_j = j.saturating_sub(MAX_INTERIOR - unpaired_first + 1);
+
                 for &previous_j in &pair_columns_by_row[previous_i] {
                     if previous_j >= j {
                         break;
@@ -135,12 +151,14 @@ pub(crate) fn energy_precomputed(
                     if previous_j < min_previous_j {
                         continue;
                     }
-                    let unpaired_second = j - previous_j - 1;
                     if dp[previous_i][previous_j] >= INF {
                         continue;
                     }
+
+                    let unpaired_second = j - previous_j - 1;
                     let previous_pair =
                         PAIR[usize::from(first[previous_i])][usize::from(second[previous_j])];
+
                     let loop_energy = params.internal(
                         unpaired_first,
                         unpaired_second,
@@ -155,6 +173,7 @@ pub(crate) fn energy_precomputed(
                 }
             }
 
+            // --- боковые шпильки на первой цепи ---
             if i > 0 {
                 let right_start = i.saturating_sub(MAX_SIDE_LINKER + 1);
                 for right in right_start..i {
@@ -168,17 +187,14 @@ pub(crate) fn energy_precomputed(
                             cell = cell.min(
                                 dp[left - 1][previous_j]
                                     + hairpin_energy
-                                    + junction_penalty(
-                                        unpaired_first,
-                                        unpaired_second,
-                                        junction_scale,
-                                    ),
+                                    + junction_penalty(unpaired_first, unpaired_second, junction_scale),
                             );
                         }
                     }
                 }
             }
 
+            // --- боковые шпильки на второй цепи ---
             if j > 0 {
                 let right_start = j.saturating_sub(MAX_SIDE_LINKER + 1);
                 for right in right_start..j {
@@ -192,11 +208,7 @@ pub(crate) fn energy_precomputed(
                             cell = cell.min(
                                 dp[previous_i][left - 1]
                                     + hairpin_energy
-                                    + junction_penalty(
-                                        unpaired_first,
-                                        unpaired_second,
-                                        junction_scale,
-                                    ),
+                                    + junction_penalty(unpaired_first, unpaired_second, junction_scale),
                             );
                         }
                     }
@@ -205,6 +217,7 @@ pub(crate) fn energy_precomputed(
 
             dp[i][j] = cell;
 
+            // --- закрытие дуплекса справа ---
             let right_hp_a = if i + 1 == n {
                 0
             } else {
@@ -215,13 +228,27 @@ pub(crate) fn energy_precomputed(
             } else {
                 hairpins_b.best_reversed(j + 1, m - 1)
             };
-            best = best.min(cell + right_hp_a + right_hp_b);
+
+            let mut total = cell + terminal + right_hp_a + right_hp_b;
+
+            if right_hp_a == 0 && i + 1 < n {
+                total += dangle3(params, pair, first[i + 1]);
+            }
+            if right_hp_b == 0 && j + 1 < m {
+                total += dangle3(params, REVERSE[usize::from(pair)], second[j + 1]);
+            }
+
+            best = best.min(total);
         }
     }
 
-    let tail_hp_a = hairpins_a.best(0, n - 1);
-    let tail_hp_b = hairpins_b.best_reversed(0, m - 1);
-    best = best.min(tail_hp_a).min(tail_hp_b);
-
-    (best as f32) / 100.0
+    if best >= INF {
+        f32::INFINITY
+    } else {
+        // штраф за самокомплементарность
+        if first == second_original {
+            best += 40;
+        }
+        best as f32 / 100.0
+    }
 }
