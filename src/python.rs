@@ -7,7 +7,10 @@ use pyo3::{
     prelude::*,
 };
 
-use crate::{MatrixCalculator, MatrixError};
+use crate::{
+    DimerMatrixCalculator as RustDimerMatrixCalculator, HairpinMode, HairpinPrecompute,
+    MatrixCalculator, MatrixError,
+};
 
 struct GroupInput {
     groups: Vec<Vec<String>>,
@@ -60,6 +63,26 @@ impl From<MatrixError> for PyErr {
 #[pyclass]
 struct EnergyCalculator {
     inner: MatrixCalculator,
+}
+
+#[pyclass]
+struct HairpinData {
+    inner: HairpinPrecompute,
+}
+
+#[pyclass]
+struct DimerEnergyCalculator {
+    inner: RustDimerMatrixCalculator,
+}
+
+fn read_hairpin_mode(value: &str) -> PyResult<HairpinMode> {
+    match value {
+        "fast" => Ok(HairpinMode::Fast),
+        "full" => Ok(HairpinMode::Full),
+        _ => Err(PyValueError::new_err(
+            "Expected hairpin_mode='fast' or 'full'",
+        )),
+    }
 }
 
 #[pymethods]
@@ -130,6 +153,53 @@ impl EnergyCalculator {
     }
 }
 
+#[pymethods]
+impl DimerEnergyCalculator {
+    #[new]
+    #[pyo3(signature = (*, temperature=37.0, threads=0, hairpin_mode="fast"))]
+    fn new(temperature: f64, threads: u16, hairpin_mode: &str) -> PyResult<Self> {
+        let mode = read_hairpin_mode(hairpin_mode)?;
+        let inner = RustDimerMatrixCalculator::new(temperature, threads.into(), mode)?;
+        Ok(Self { inner })
+    }
+
+    fn precompute_hairpins(&self, sequence: String) -> PyResult<HairpinData> {
+        let inner = self.inner.precompute_hairpins(&sequence)?;
+        Ok(HairpinData { inner })
+    }
+
+    #[pyo3(signature = (first, second, *, first_hairpins=None, second_hairpins=None))]
+    fn energy(
+        &self,
+        first: String,
+        second: String,
+        first_hairpins: Option<PyRef<'_, HairpinData>>,
+        second_hairpins: Option<PyRef<'_, HairpinData>>,
+    ) -> PyResult<f32> {
+        let first_hairpins = first_hairpins.map(|value| value.inner.clone());
+        let second_hairpins = second_hairpins.map(|value| value.inner.clone());
+        self.inner
+            .energy(
+                &first,
+                &second,
+                first_hairpins.as_ref(),
+                second_hairpins.as_ref(),
+            )
+            .map_err(Into::into)
+    }
+
+    fn matrix<'py>(
+        &mut self,
+        py: Python<'py>,
+        oligos: Vec<String>,
+    ) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        let result = py.detach(|| self.inner.matrix(&oligos))?;
+        let array = Array2::from_shape_vec(result.shape(), result.into_values())
+            .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        Ok(array.into_pyarray(py))
+    }
+}
+
 /// Build one matrix. Reuse EnergyCalculator to cache pairs across calls.
 #[pyfunction]
 #[pyo3(signature = (rows, columns, *, temperature=37.0, min_loop_size=0, model="turner2004", threads=0, backend="cpu"))]
@@ -175,6 +245,8 @@ fn energy_matrices<'py>(
 fn oligomatrix(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("OPENMP_ENABLED", false)?;
     m.add_class::<EnergyCalculator>()?;
+    m.add_class::<DimerEnergyCalculator>()?;
+    m.add_class::<HairpinData>()?;
     m.add_function(wrap_pyfunction!(energy_matrix, m)?)?;
     m.add_function(wrap_pyfunction!(energy_matrices, m)?)?;
     Ok(())

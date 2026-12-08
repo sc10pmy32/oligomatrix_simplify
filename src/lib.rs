@@ -1,8 +1,11 @@
 //! Pairwise minimum-free-energy matrices. The Python adapter is optional.
 mod cuda;
+mod dimer;
+mod dimer_matrix;
 mod error;
 mod folding;
 mod gpu;
+mod hairpin;
 mod matrix;
 #[cfg(all(feature = "metal", target_os = "macos", target_arch = "aarch64"))]
 mod metal;
@@ -11,6 +14,8 @@ mod params;
 mod python;
 mod workers;
 
+pub use dimer_matrix::DimerMatrixCalculator;
 pub use error::MatrixError;
+pub use hairpin::{HairpinMode, HairpinPrecompute};
 pub use matrix::{Backend, EnergyMatrix, MatrixCalculator};
 pub use params::Model;

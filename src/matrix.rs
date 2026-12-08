@@ -42,6 +42,10 @@ pub struct EnergyMatrix {
 }
 
 impl EnergyMatrix {
+    pub(crate) fn from_values(shape: (usize, usize), values: Vec<f32>) -> Self {
+        Self { shape, values }
+    }
+
     pub fn shape(&self) -> (usize, usize) {
         self.shape
     }

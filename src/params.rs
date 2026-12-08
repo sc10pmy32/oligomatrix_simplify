@@ -359,7 +359,7 @@ impl Params {
     }
 
     #[inline]
-    fn end_penalty(&self, pair: u8) -> i32 {
+    pub(crate) fn end_penalty(&self, pair: u8) -> i32 {
         if pair > 2 { self.terminal_au } else { 0 }
     }
 
