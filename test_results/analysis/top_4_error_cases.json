@@ -1,0 +1,29 @@
+[
+  {
+    "tag": "T37_tiling65",
+    "temperature": 37.0,
+    "tiling_idx": 65,
+    "max_abs_error": 7.000000953674316,
+    "cell_i": 11,
+    "cell_j": 14,
+    "description": "T = 37.0 \u00b0C, Tiling 65 (max |err| fast = 7.00 kcal/mol)"
+  },
+  {
+    "tag": "T37_tiling13",
+    "temperature": 37.0,
+    "tiling_idx": 13,
+    "max_abs_error": 6.5,
+    "cell_i": 13,
+    "cell_j": 22,
+    "description": "T = 37.0 \u00b0C, Tiling 13 (max |err| fast = 6.50 kcal/mol)"
+  },
+  {
+    "tag": "T60_tiling74",
+    "temperature": 60.0,
+    "tiling_idx": 74,
+    "max_abs_error": 5.029999732971191,
+    "cell_i": 7,
+    "cell_j": 14,
+    "description": "T = 60.0 \u00b0C, Tiling 74 (max |err| fast = 5.03 kcal/mol)"
+  }
+]

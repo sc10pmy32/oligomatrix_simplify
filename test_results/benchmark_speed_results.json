@@ -1,0 +1,20 @@
+{
+  "cases": 100,
+  "temperature_c": 37.0,
+  "threads": 8,
+  "vienna_workers": 8,
+  "results": {
+    "oligomatrix_fast": {
+      "total_time_sec": 3.80372086600255,
+      "avg_time_per_case_sec": 0.038037208660025495
+    },
+    "oligomatrix_full": {
+      "total_time_sec": 5.071415541002352,
+      "avg_time_per_case_sec": 0.050714155410023526
+    },
+    "vienna_mfe_dimer": {
+      "total_time_sec": 58.58772759600106,
+      "avg_time_per_case_sec": 0.5858772759600106
+    }
+  }
+}
